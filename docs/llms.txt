@@ -1,0 +1,69 @@
+# AMD Instinct MI50 xGMI (230-pin) Bridge Research
+
+> Open, measurement-based reverse-engineering notes and a complete 230-pin
+> power-off diode map for the AMD Instinct MI50 (Vega 20, gfx906) top-edge
+> xGMI / Infinity Fabric Link connector, with the goal of publishing a
+> 6-layer KiCad hard bridge that replaces the rare factory bridge 102-D24403.
+> Status: Stage 0 complete, WIP. Every number here is measured on owned
+> hardware; anything unmeasured is explicitly marked TBD.
+
+Key identifiers: AMD Instinct MI50 (Vega 20, gfx906, 215-0914174), main card
+PCB 109-D16387-10_02 (Model D163), reference xGMI bridge 102-D24403
+(P/N 102D2440300 000001, Model D244, 2-slot), mating receptacle Amphenol ICC
+Slim Cool Edge SET023023101011 (0.65 mm pitch, 75+40 keyed, 230-pin SMT,
+1.60 mm card thickness), on-card connector designator xGMI_CON1, component
+references U1, U50, U101, R127, R128, R142, TP4004.
+MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
+199-999764 are unverified.
+
+## Confirmed (Stage 0, power-off multimeter, all 230 fingers)
+
+- Pin inventory: 230 pins = 82 GND (41 front + 41 back) + 148 non-GND
+  (34 differential pairs front + 34 differential pairs back + 6 special
+  sideband pins per face).
+- Front and back high-speed arrays are two different circuits: front
+  (Class A) asymmetric diode drop 0.397-0.402 V / 0.854-0.855 V with a
+  pair-private ~1.54-1.56 kOhm branch (cross-pair reads OL); back (Class B)
+  symmetric 0.271-0.277 V / 0.277-0.279 V, ~2.07 kOhm to GND, ~4.69-4.79
+  kOhm intra-pair and cross-pair, i.e. one shared internal rail. This
+  strongly supports cross-face mating (Card A front <-> Card B back).
+- No series AC-coupling capacitors on the MI50 card itself for those 68
+  pairs: every finger reads a finite DC diode drop, never OL.
+- 68 differential pairs vs the 64 required by 2 x 16-lane bidirectional
+  links, split 21 + 13 by the keying notch instead of 16 + 16.
+
+## Help needed (four actions, no shipping required)
+
+1. High-resolution photo of the 102-D24403 backside (looking for 0201
+   series AC-coupling capacitor banks, a clock buffer/crystal, or EEPROM).
+2. Oblique macro photo of the 24-pin TSSOP-24 IC "U50" and the adjacent
+   SOT-5/6 package so the laser markings can be read.
+3. Five minutes of continuity checks on L1, L16-L18, S1, S13 and the
+   special pins k=1..12. If the bridge carries series AC caps, probe from
+   connector pin to the nearest 0201 pad, not straight across.
+4. Caliper measurement of the 102-D24403 receptacle center-to-center pitch
+   and PCB outline.
+
+## Files
+
+- README.md: full English research notes, electrical classification, FAQ.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.md
+- README.zh-CN.md: Chinese version with identical facts.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md
+- pinout_230.csv: all 230 pins, 231 rows (1 header + 230 data rows).
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/pinout_230.csv
+- This file:
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/llms.txt
+- GitHub Pages mirror: https://gch762.github.io/mi50-xgmi-bridge-research/
+- Issues (help wanted): https://github.com/gch762/mi50-xgmi-bridge-research/issues
+- Contributing section:
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.md#how-you-can-help
+
+## Terms
+
+Documentation and dataset: CC-BY-SA-4.0. Polarity inside a differential pair
+is not recoverable with a power-off multimeter, so pins are labelled SIG_A /
+SIG_B rather than P/N. "AC coupling" here means a series DC-blocking
+capacitor inside the differential line, not a shunt decoupling capacitor to
+ground. Do not cite this project as evidence for any unmeasured pin function,
+part number, or mechanical dimension.

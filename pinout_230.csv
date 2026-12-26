@@ -1,0 +1,231 @@
+side,segment,group,pos_axis,pos_index,pin,class,role,diode_fwd_V,diode_rev_V,R_to_GND,R_intra_pair,status,notes
+Front,Long,Edge_k1,k,1,1,A_prime,SIG_A,0.422,0.906,TBD,TBD,Stage0 exact,Near U101/R142
+Back,Long,Edge_k1,k,1,2,GND,GND,0.002,0.002,,,Stage0 exact,Ground
+Front,Long,Edge_k2,k,2,3,A_prime,SIG_B,0.422,0.905,TBD,TBD,Stage0 exact,Near U101/R142
+Back,Long,Edge_k2,k,2,4,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Front,Long,Edge_k3,k,3,5,GND,GND,0.002,0.002,,,Stage0 exact,Ground shield
+Back,Long,Edge_k3,k,3,6,E,SE_1,0.400,1.084,TBD,N/A,Stage0 exact,Faces U50; check R127/R128
+Front,Long,Edge_k4,k,4,7,GND,GND,0.001,0.002,,,Stage0 exact,Ground shield
+Back,Long,Edge_k4,k,4,8,E,SE_2,0.700,2.122,TBD,N/A,Stage0 exact,Logic I/O-like; faces U50
+Front,Long,Edge_k5,k,5,9,GND,GND,0.001,0.002,,,Stage0 exact,Ground shield
+Back,Long,Edge_k5,k,5,10,E,SE_3,2.921,OL,TBD,N/A,Stage0 exact,High-Z / divider / sense?
+Front,Long,Edge_k6,k,6,11,D,OPEN_A,OL,OL,TBD (20M),TBD,Stage0 exact,Only DC-open pair; NC or series cap
+Back,Long,Edge_k6,k,6,12,E,SE_4,0.794,1.193,TBD,N/A,Stage0 exact,Faces U50; check R127/R128
+Front,Long,Edge_k7,k,7,13,D,OPEN_B,OL,OL,TBD (20M),TBD,Stage0 exact,Only DC-open pair; NC or series cap
+Back,Long,Edge_k7,k,7,14,GND,GND,0.001,0.002,,,Stage0 exact,Ground shield
+Front,Long,Edge_k8,k,8,15,GND,GND,0.001,0.002,,,Stage0 exact,Dual-side GND wall
+Back,Long,Edge_k8,k,8,16,GND,GND,0.001,0.002,,,Stage0 exact,Dual-side GND wall
+Front,Long,Edge_k9,k,9,17,GND,GND,0.001,0.002,,,Stage0 exact,Ground shield
+Back,Long,Edge_k9,k,9,18,A_iso,SIG_A,0.392,0.856,Red:4.78k/Blk:33.61k,40.81k,Stage0 exact,No 1.55k branch; not main lane
+Front,Long,Edge_k10,k,10,19,C,SIG_A,0.442,2.160,4.54k (pol TBD),6.63k,Stage0 exact,HV isolated pair; GND-shielded
+Back,Long,Edge_k10,k,10,20,A_iso,SIG_B,0.394,0.856,Red:4.78k/Blk:33.61k,40.81k,Stage0 exact,No 1.55k branch; not main lane
+Front,Long,Edge_k11,k,11,21,C,SIG_B,0.441,2.160,4.54k (pol TBD),6.63k,Stage0 exact,HV isolated pair; GND-shielded
+Back,Long,Edge_k11,k,11,22,GND,GND,0.001,0.002,,,Stage0 exact,Ground shield
+Front,Long,Edge_k12,k,12,23,GND,GND,0.001,0.002,,,Stage0 exact,Dual-side GND wall before array
+Back,Long,Edge_k12,k,12,24,GND,GND,0.001,0.002,,,Stage0 exact,Dual-side GND wall before array
+Front,Long,L1,k,13,25,A,SIG_A,0.397,0.854,Red:4.71k/Blk:33.61k (rep L/S),TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L1,k,13,26,B,SIG_A,0.271,0.278,2.07k sym (rep),TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L1,k,14,27,A,SIG_B,0.398,0.855,Red:4.71k/Blk:33.61k (rep L/S),TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L1,k,14,28,B,SIG_B,0.272,0.278,2.07k sym (rep),TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L1,k,15,29,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Long,L1,k,15,30,GND,GND,0.002,0.002,,,Stage0 exact,Ground
+Front,Long,L2,k,16,31,A,SIG_A,0.398,0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L2,k,16,32,B,SIG_A,0.272,0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L2,k,17,33,A,SIG_B,0.398,0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L2,k,17,34,B,SIG_B,0.272,0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L2,k,18,35,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Long,L2,k,18,36,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Front,Long,L3,k,19,37,A,SIG_A,0.398,0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L3,k,19,38,B,SIG_A,0.272,0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L3,k,20,39,A,SIG_B,0.399,0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L3,k,20,40,B,SIG_B,0.272,0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L3,k,21,41,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Long,L3,k,21,42,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Front,Long,L4,k,22,43,A,SIG_A,0.399,0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L4,k,22,44,B,SIG_A,0.273,0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L4,k,23,45,A,SIG_B,0.399,0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L4,k,23,46,B,SIG_B,0.274,0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L4,k,24,47,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Long,L4,k,24,48,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Front,Long,L5,k,25,49,A,SIG_A,0.399,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L5,k,25,50,B,SIG_A,0.275,0.279,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L5,k,26,51,A,SIG_B,0.399,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L5,k,26,52,B,SIG_B,0.274,0.277,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L5,k,27,53,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Long,L5,k,27,54,GND,GND,0.002,0.002,,,Stage0 exact,Ground
+Front,Long,L6,k,28,55,A,SIG_A,0.399,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L6,k,28,56,B,SIG_A,0.274,0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L6,k,29,57,A,SIG_B,0.399,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L6,k,29,58,B,SIG_B,0.275,~0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L6,k,30,59,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Long,L6,k,30,60,GND,GND,0.002,0.002,,,Stage0 exact,Ground
+Front,Long,L7,k,31,61,A,SIG_A,0.399,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L7,k,31,62,B,SIG_A,0.275,~0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L7,k,32,63,A,SIG_B,0.399,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Stage0 exact,Polarities P/N TBD
+Back,Long,L7,k,32,64,B,SIG_B,0.275,~0.278,TBD,TBD (rep: 4.69k),Stage0 exact,Polarities P/N TBD
+Front,Long,L7,k,33,65,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Long,L7,k,33,66,GND,GND,GND,0.002,,,Stage0 exact,Ground
+Front,Long,L8,k,34,67,A,SIG_A,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L8,k,34,68,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L8,k,35,69,A,SIG_B,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L8,k,35,70,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L8,k,36,71,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L8,k,36,72,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L9,k,37,73,A,SIG_A,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L9,k,37,74,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L9,k,38,75,A,SIG_B,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L9,k,38,76,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L9,k,39,77,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L9,k,39,78,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L10,k,40,79,A,SIG_A,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L10,k,40,80,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L10,k,41,81,A,SIG_B,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L10,k,41,82,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L10,k,42,83,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L10,k,42,84,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L11,k,43,85,A,SIG_A,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L11,k,43,86,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L11,k,44,87,A,SIG_B,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L11,k,44,88,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L11,k,45,89,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L11,k,45,90,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L12,k,46,91,A,SIG_A,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L12,k,46,92,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L12,k,47,93,A,SIG_B,0.399-0.400,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L12,k,47,94,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L12,k,48,95,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L12,k,48,96,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L13,k,49,97,A,SIG_A,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L13,k,49,98,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L13,k,50,99,A,SIG_B,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L13,k,50,100,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L13,k,51,101,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L13,k,51,102,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L14,k,52,103,A,SIG_A,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L14,k,52,104,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L14,k,53,105,A,SIG_B,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L14,k,53,106,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L14,k,54,107,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L14,k,54,108,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L15,k,55,109,A,SIG_A,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L15,k,55,110,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L15,k,56,111,A,SIG_B,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L15,k,56,112,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L15,k,57,113,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L15,k,57,114,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L16,k,58,115,A,SIG_A,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L16,k,58,116,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L16,k,59,117,A,SIG_B,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L16,k,59,118,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L16,k,60,119,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L16,k,60,120,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L17,k,61,121,A,SIG_A,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L17,k,61,122,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L17,k,62,123,A,SIG_B,0.400-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L17,k,62,124,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L17,k,63,125,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L17,k,63,126,GND,GND,GND,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L18,k,64,127,A,SIG_A,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L18,k,64,128,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L18,k,65,129,A,SIG_B,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L18,k,65,130,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L18,k,66,131,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L18,k,66,132,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L19,k,67,133,A,SIG_A,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L19,k,67,134,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L19,k,68,135,A,SIG_B,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L19,k,68,136,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L19,k,69,137,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L19,k,69,138,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L20,k,70,139,A,SIG_A,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L20,k,70,140,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L20,k,71,141,A,SIG_B,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L20,k,71,142,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L20,k,72,143,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Long,L20,k,72,144,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Front,Long,L21,k,73,145,A,SIG_A,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L21,k,73,146,B,SIG_A,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L21,k,74,147,A,SIG_B,~0.401-0.402,~0.855,TBD,TBD (rep S1: 1.54-1.56k),Summarized; TBD exact,Polarities P/N TBD
+Back,Long,L21,k,74,148,B,SIG_B,~0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact,Polarities P/N TBD
+Front,Long,L21,k,75,149,GND,GND,0.001,0.002,,,Summarized; TBD exact,Tail GND
+Back,Long,L21,k,75,150,GND,GND,0.001,0.002,,,Summarized; TBD exact,Tail GND
+Front,Short,Short_start,m,1,151,GND,GND,0.001,0.002,,,Stage0 exact,Start GND after notch
+Back,Short,Short_start,m,1,152,GND,GND,0.002,0.002,,,Stage0 exact,Start GND after notch
+Front,Short,S1,m,2,153,A,SIG_A,0.400,0.854,TBD,1.54-1.56k (sym),Stage0 exact,Polarities P/N TBD
+Back,Short,S1,m,2,154,B,SIG_A,0.276,0.277,TBD,TBD (rep: 4.69k),Stage0 exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S1,m,3,155,A,SIG_B,0.400,0.854,TBD,1.54-1.56k (sym),Stage0 exact,Polarities P/N TBD
+Back,Short,S1,m,3,156,B,SIG_B,0.276,0.277,TBD,TBD (rep: 4.69k),Stage0 exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S1,m,4,157,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Short,S1,m,4,158,GND,GND,0.003,0.002,,,Stage0 exact (re-indexed 152->230),Ground
+Front,Short,S2,m,5,159,A,SIG_A,0.400,0.854,TBD,TBD,Stage0 exact,Polarities P/N TBD
+Back,Short,S2,m,5,160,B,SIG_A,0.276,0.278,TBD,TBD (rep: 4.69k),Stage0 exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S2,m,6,161,A,SIG_B,0.400,0.854,TBD,TBD,Stage0 exact,Polarities P/N TBD
+Back,Short,S2,m,6,162,B,SIG_B,0.276,~0.278,TBD,TBD (rep: 4.69k),Stage0 exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S2,m,7,163,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Short,S2,m,7,164,GND,GND,0.002,0.002,,,Stage0 exact (re-indexed 152->230),Ground
+Front,Short,S3,m,8,165,A,SIG_A,0.400,0.855,TBD,TBD,Stage0 exact,Polarities P/N TBD
+Back,Short,S3,m,8,166,B,SIG_A,0.275,~0.278,TBD,TBD (rep: 4.69k),Stage0 exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S3,m,9,167,A,SIG_B,0.400,0.855,TBD,TBD,Stage0 exact,Polarities P/N TBD
+Back,Short,S3,m,9,168,B,SIG_B,0.275,~0.278,TBD,TBD (rep: 4.69k),Stage0 exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S3,m,10,169,GND,GND,0.001,0.002,,,Stage0 exact,Ground
+Back,Short,S3,m,10,170,GND,GND,0.002,0.002,,,Stage0 exact (re-indexed 152->230),Ground
+Front,Short,S4,m,11,171,A,SIG_A,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S4,m,11,172,B,SIG_A,0.275-0.277,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S4,m,12,173,A,SIG_B,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S4,m,12,174,B,SIG_B,0.275-0.277,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S4,m,13,175,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S4,m,13,176,GND,GND,0.002,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S5,m,14,177,A,SIG_A,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S5,m,14,178,B,SIG_A,0.275-0.277,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S5,m,15,179,A,SIG_B,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S5,m,15,180,B,SIG_B,0.275-0.277,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S5,m,16,181,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S5,m,16,182,GND,GND,0.002,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S6,m,17,183,A,SIG_A,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S6,m,17,184,B,SIG_A,0.275-0.277,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S6,m,18,185,A,SIG_B,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S6,m,18,186,B,SIG_B,0.275-0.277,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S6,m,19,187,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S6,m,19,188,GND,GND,0.002,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S7,m,20,189,A,SIG_A,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S7,m,20,190,B,SIG_A,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S7,m,21,191,A,SIG_B,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S7,m,21,192,B,SIG_B,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S7,m,22,193,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S7,m,22,194,GND,GND,0.002,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S8,m,23,195,A,SIG_A,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S8,m,23,196,B,SIG_A,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S8,m,24,197,A,SIG_B,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S8,m,24,198,B,SIG_B,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S8,m,25,199,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S8,m,25,200,GND,GND,0.002,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S9,m,26,201,A,SIG_A,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S9,m,26,202,B,SIG_A,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S9,m,27,203,A,SIG_B,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S9,m,27,204,B,SIG_B,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S9,m,28,205,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S9,m,28,206,GND,GND,0.002,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S10,m,29,207,A,SIG_A,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S10,m,29,208,B,SIG_A,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S10,m,30,209,A,SIG_B,0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S10,m,30,210,B,SIG_B,0.273-0.275,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S10,m,31,211,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S10,m,31,212,GND,GND,0.002,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S11,m,32,213,A,SIG_A,~0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S11,m,32,214,B,SIG_A,0.272-0.274,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S11,m,33,215,A,SIG_B,~0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S11,m,33,216,B,SIG_B,0.272-0.274,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S11,m,34,217,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S11,m,34,218,GND,GND,0.001,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S12,m,35,219,A,SIG_A,~0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S12,m,35,220,B,SIG_A,0.272-0.274,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S12,m,36,221,A,SIG_B,~0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S12,m,36,222,B,SIG_B,0.272-0.274,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S12,m,37,223,GND,GND,0.001,0.002,,,Summarized; TBD exact,Ground
+Back,Short,S12,m,37,224,GND,GND,0.001,0.002,,,Summarized; TBD exact (re-indexed 152->230),Ground
+Front,Short,S13,m,38,225,A,SIG_A,~0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S13,m,38,226,B,SIG_A,0.272-0.274,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S13,m,39,227,A,SIG_B,~0.400,~0.855,TBD,TBD,Summarized; TBD exact,Polarities P/N TBD
+Back,Short,S13,m,39,228,B,SIG_B,0.272-0.274,~0.278,TBD,TBD (rep: 4.69k),Summarized; TBD exact (re-indexed 152->230),Polarities P/N TBD
+Front,Short,S13,m,40,229,GND,GND,0.001,0.002,,,Summarized; TBD exact,Tail GND
+Back,Short,S13,m,40,230,GND,GND,0.001,0.002,,,Summarized; TBD exact (re-indexed 152->230),Tail GND

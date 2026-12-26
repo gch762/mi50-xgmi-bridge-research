@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMD Instinct MI50 xGMI 230-pin Bridge (102-D24403) — Stage 0 pinout research</title>
+<meta name="description" content="Power-off multimeter map of all 230 MI50 xGMI edge fingers: 82 GND, 34 front + 34 back differential pairs, no series AC-coupling caps on the card, and a 68-vs-64 pair anomaly. Open reverse-engineering notes toward a 6-layer KiCad bridge for the 102-D24403 xGMI / Infinity Fabric Link.">
+<meta name="keywords" content="MI50 xGMI, 102-D24403, AMD Instinct MI50 bridge, Infinity Fabric Link, 230-pin, SET023023101011, gfx906, Vega 20, pinout, KiCad, reverse engineering">
+<meta name="author" content="gch762">
+<link rel="canonical" href="https://gch762.github.io/mi50-xgmi-bridge-research/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MI50 xGMI 230-pin bridge research">
+<meta property="og:title" content="AMD Instinct MI50 xGMI 230-pin Bridge (102-D24403) — Stage 0 pinout research">
+<meta property="og:description" content="All 230 MI50 xGMI fingers measured: 82 GND, 68 differential pairs, no series AC-coupling caps on the card, 68 vs 64 pairs unexplained. Open notes aiming at a 6-layer KiCad hard bridge.">
+<meta property="og:url" content="https://gch762.github.io/mi50-xgmi-bridge-research/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AMD Instinct MI50 xGMI 230-pin Bridge (102-D24403) — Stage 0 pinout research">
+<meta name="twitter:description" content="230 pins measured. 82 GND, 68 differential pairs, 68 vs 64 anomaly, no AC-coupling caps on the MI50 card. Seeking a backside photo of a 102-D24403 bridge.">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1b1f23;
+    --muted: #5b6470;
+    --line: #d8dee4;
+    --card: #f6f8fa;
+    --accent: #0b6bcb;
+    --warn: #b45309;
+    --warnbg: #fff7ed;
+    --code: #eef1f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --fg: #e6edf3;
+      --muted: #9aa7b4;
+      --line: #30363d;
+      --card: #161b22;
+      --accent: #58a6ff;
+      --warn: #f0b429;
+      --warnbg: #1f1a10;
+      --code: #1c2128;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    padding: 0 1.15rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 62rem; margin: 0 auto; }
+  header { padding: 2.2rem 0 1rem; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 1.72rem; line-height: 1.25; margin: 0 0 .55rem; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 1rem; font-size: .95rem; }
+  .badges { display: flex; flex-wrap: wrap; gap: .45rem; margin: .8rem 0 0; }
+  .badge {
+    font-size: .78rem; letter-spacing: .02em; text-transform: uppercase;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: .18rem .6rem; color: var(--muted); background: var(--card);
+  }
+  .badge.wip { color: var(--warn); border-color: var(--warn); background: var(--warnbg); }
+  h2 { font-size: 1.22rem; margin: 2.4rem 0 .8rem; padding-bottom: .35rem; border-bottom: 1px solid var(--line); }
+  h3 { font-size: 1rem; margin: 1.7rem 0 .45rem; }
+  p { margin: .6rem 0; }
+  ul, ol { padding-left: 1.25rem; }
+  li { margin: .35rem 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: .88em; background: var(--code); border-radius: 4px; padding: .1em .35em;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 1.1rem 0; }
+  .card { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: .95rem 1rem; }
+  .card h3 { margin: 0 0 .4rem; font-size: .95rem; }
+  .card p { margin: 0; font-size: .9rem; color: var(--muted); }
+  .note { border-left: 3px solid var(--warn); background: var(--warnbg); padding: .75rem .95rem; border-radius: 0 8px 8px 0; margin: 1.1rem 0; font-size: .93rem; }
+  .tablewrap { overflow-x: auto; margin: 1rem 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; min-width: 40rem; }
+  th, td { border: 1px solid var(--line); padding: .45rem .55rem; text-align: left; vertical-align: top; }
+  th { background: var(--card); font-weight: 600; }
+  tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--card) 55%, transparent); }
+  footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+  .langswitch { font-size: .88rem; margin: 0 0 1.1rem; }
+  @media print {
+    body { background: #fff; color: #000; }
+    .card, .note { background: #fff; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="langswitch"><strong>English</strong> | <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md">简体中文</a></p>
+  <h1>AMD Instinct MI50 xGMI (230-pin) bridge research — <code>102-D24403</code></h1>
+  <p class="sub">Open, measurement-based reverse-engineering notes for the MI50 top-edge xGMI / Infinity Fabric Link connector. Goal: a published 6-layer KiCad hard bridge. No factory schematic, no guesswork presented as fact.</p>
+  <div class="badges">
+    <span class="badge wip">Stage 0 complete · WIP</span>
+    <span class="badge">230 pins measured</span>
+    <span class="badge">82 GND / 68 diff pairs</span>
+    <span class="badge">CC-BY-SA-4.0</span>
+    <span class="badge">Help wanted</span>
+  </div>
+</header>
+
+<main>
+
+<h2>Status, what is known, and what is blocking</h2>
+<p>Every number on this page comes from a power-off diode/resistance sweep of all 230 edge fingers on a physically owned MI50 (Vega 20, <code>gfx906</code>, <code>215-0914174</code>, PCB <code>109-D16387-10_02</code>). Anything not measured is marked <code>TBD</code>.</p>
+
+<div class="grid">
+  <div class="card">
+    <h3>① Pin inventory (confirmed)</h3>
+    <p>230 pins = <strong>82 GND</strong> (41 front + 41 back) + <strong>148 non-GND</strong>: 34 differential pairs front, 34 back, 6 special sideband pins per face.</p>
+  </div>
+  <div class="card">
+    <h3>② Two different circuits (confirmed)</h3>
+    <p>Front pairs: asymmetric drop with a pair-private <code>~1.55 kΩ</code> branch. Back pairs: symmetric drop on one shared <code>~2.07 kΩ</code> rail. Strongly supports cross-face mating (A front ↔ B back).</p>
+  </div>
+  <div class="card">
+    <h3>③ No series AC caps on the card (confirmed)</h3>
+    <p>All 68 high-speed fingers read a finite DC diode/resistance value, never <code>OL</code>. The DC-blocking caps are therefore on the <code>102-D24403</code> backside, or the link is DC-coupled.</p>
+  </div>
+</div>
+
+<div class="note">
+  <strong>Blockers (why no KiCad files are released yet):</strong>
+  ① lane order / swizzle and the extra 2 pairs per face (<strong>68 vs. 64</strong>);
+  ② AC-coupling vs. DC and the real role of the <code>U50</code> TSSOP-24 on the factory bridge;
+  ③ the <code>k = 1–12</code> sideband protocol;
+  ④ exact receptacle pitch / PCB length for a controlled-impedance layout.
+</div>
+
+<h2>Four ways to unblock this — no shipping required</h2>
+<ol>
+  <li><strong>Backside photo of a <code>102-D24403</code></strong> — looking for 0201 series AC-coupling cap banks, a clock buffer/crystal, or an EEPROM.</li>
+  <li><strong>Oblique macro of <code>U50</code></strong> (TSSOP-24) and the adjacent SOT-5/6, so the laser markings can be read.</li>
+  <li><strong>Five minutes of continuity checks</strong> on <code>L1</code>, <code>L16–L18</code>, <code>S1</code>, <code>S13</code> and the special pins <code>k=1–12</code>. If the bridge carries series caps, probe connector pin → nearest 0201 pad, not straight across.</li>
+  <li><strong>Caliper measurement</strong> of the receptacle center-to-center pitch and PCB outline.</li>
+</ol>
+<p>Each item maps 1:1 to a <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues">help-wanted issue</a>; full instructions are in <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.md#how-you-can-help">How You Can Help</a>.</p>
+
+<h2>Target hardware</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Item</th><th>Detail</th></tr></thead>
+  <tbody>
+    <tr><td>GPU</td><td>AMD Instinct MI50 (Vega 20, <code>gfx906</code>, <code>215-0914174</code>); <code>MI60</code> is <strong>unverified</strong></td></tr>
+    <tr><td>Main card PCB</td><td><code>109-D16387-10_02</code> (Model <code>D163</code>), connector designator <code>xGMI_CON1</code>, SerDes fanout under <code>U1</code></td></tr>
+    <tr><td>Reference bridge</td><td><code>102-D24403</code> (P/N <code>102D2440300 000001</code>, Model <code>D244</code>, 2-slot)</td></tr>
+    <tr><td>Matching receptacle</td><td>Amphenol ICC Slim Cool Edge <code>SET023023101011</code> — 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm ears</td></tr>
+    <tr><td>Rated bandwidth</td><td><code>2 × 100 GB/s</code> bidirectional (~23–25 Gbps/lane theoretical)</td></tr>
+  </tbody>
+</table>
+</div>
+<p><strong>Connector compatibility:</strong> 0.65 mm pitch / 75+40 keyed / 230-pin parts fit; <strong>0.60 mm</strong> <code>SFF-TA-1002</code>, common 0.60 mm OCP/EDSFF receptacles and NVIDIA's 0.60 mm 124-pin NVLink connector do <strong>not</strong>. Some distributor listings for <code>SET023023101011</code> also mention <code>SFF-TA-1034</code>/<code>EDSFF</code>, so verify the four hard numbers rather than a family name.</p>
+
+<h2>Electrical classification (Stage 0)</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>Class</th><th>Pins</th><th>Fwd / Rev (V)</th><th>R to GND</th><th>Intra-pair / cross-pair</th><th>Status</th></tr></thead>
+  <tbody>
+    <tr><td>A (main array)</td><td>Front <code>L1–L21</code>, <code>S1–S13</code> (34 pr)</td><td>0.397–0.402 / 0.854–0.855</td><td>Red GND 4.71 kΩ; Blk GND 33.61 kΩ</td><td><code>S1</code>: 1.54–1.56 kΩ; cross-pair OL</td><td>SerDes bank #1; <code>L8–L21</code>/<code>S4–S13</code> sweep TBD</td></tr>
+    <tr><td>B (main array)</td><td>Back <code>L1–L21</code>, <code>S1–S13</code> (34 pr)</td><td>0.271–0.277 / 0.277–0.279</td><td>2.07 kΩ (symmetric)</td><td>pair 4.69 kΩ; adj 4.76 kΩ; short–long 4.79 kΩ</td><td>SerDes bank #2 on a common rail; full sweep TBD</td></tr>
+    <tr><td>A' (aux pair)</td><td>Front <code>k=1–2</code> (1, 3)</td><td>0.422 / 0.905–0.906</td><td>TBD</td><td>TBD</td><td>Near <code>U101</code>/<code>R142</code></td></tr>
+    <tr><td>A (isolated)</td><td>Back <code>k=9–10</code> (18, 20)</td><td>0.392–0.394 / 0.856</td><td>Red 4.78 kΩ; Blk 33.61 kΩ</td><td>40.81 kΩ (no 1.55 kΩ branch)</td><td>GND-shielded, not a normal data lane</td></tr>
+    <tr><td>C (HV isolated)</td><td>Front <code>k=10–11</code> (19, 21)</td><td>0.441–0.442 / 2.160</td><td>4.54 kΩ (polarity TBD)</td><td>6.63 kΩ</td><td>Possible REFCLK / sideband I/O</td></tr>
+    <tr><td>D (open pair)</td><td>Front <code>k=6–7</code> (11, 13)</td><td>OL / OL</td><td>20 MΩ check TBD</td><td>TBD</td><td>Only DC-open pair</td></tr>
+    <tr><td>E (single-ended)</td><td>Back <code>k=3–6</code> (6, 8, 10, 12)</td><td>0.400 / 0.700 / 2.921 / 0.794</td><td>TBD (<code>R127</code>/<code>R128</code>)</td><td>n/a</td><td>Faces <code>U50</code>; power / Presence / I²C / Reset</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Sideband &amp; isolation zone (<code>k = 1–12</code>, pins 1–24)</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>k</th><th>Front pin</th><th>Front Fwd/Rev</th><th>Back pin</th><th>Back Fwd/Rev</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>1</td><td>0.422 / 0.906</td><td>2</td><td>0.002 / 0.002</td><td>A' #1; back GND</td></tr>
+    <tr><td>2</td><td>3</td><td>0.422 / 0.905</td><td>4</td><td>0.001 / 0.002</td><td>A' #2; back GND</td></tr>
+    <tr><td>3</td><td>5</td><td>0.002 / 0.002</td><td>6</td><td>0.400 / 1.084</td><td>E #1 (faces <code>U50</code>)</td></tr>
+    <tr><td>4</td><td>7</td><td>0.001 / 0.002</td><td>8</td><td>0.700 / 2.122</td><td>E #2, logic-I/O-like</td></tr>
+    <tr><td>5</td><td>9</td><td>0.001 / 0.002</td><td>10</td><td>2.921 / OL</td><td>E #3, high-Z / sense</td></tr>
+    <tr><td>6</td><td>11</td><td>OL / OL</td><td>12</td><td>0.794 / 1.193</td><td>D #1; E #4</td></tr>
+    <tr><td>7</td><td>13</td><td>OL / OL</td><td>14</td><td>0.001 / 0.002</td><td>D #2; back GND</td></tr>
+    <tr><td>8</td><td>15</td><td>0.001 / 0.002</td><td>16</td><td>0.001 / 0.002</td><td>GND wall</td></tr>
+    <tr><td>9</td><td>17</td><td>0.001 / 0.002</td><td>18</td><td>0.392 / 0.856</td><td>A isolated #1</td></tr>
+    <tr><td>10</td><td>19</td><td>0.442 / 2.160</td><td>20</td><td>0.394 / 0.856</td><td>C #1; A isolated #2</td></tr>
+    <tr><td>11</td><td>21</td><td>0.441 / 2.160</td><td>22</td><td>0.001 / 0.002</td><td>C #2; back GND</td></tr>
+    <tr><td>12</td><td>23</td><td>0.001 / 0.002</td><td>24</td><td>0.001 / 0.002</td><td>GND wall before main array</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>FAQ</h2>
+
+<h3>Does the AMD Instinct MI50 xGMI bridge (102-D24403) have a public pinout?</h3>
+<p>No. There is no published pinout, schematic or KiCad design for <code>102-D24403</code> (<code>102D24403</code>, <code>D244</code>) that this project could find. What is public here is a power-off multimeter map of all 230 fingers on the MI50 side plus the electrical classification derived from it. The bridge-side net-to-net order is still <code>TBD</code>.</p>
+
+<h3>Which connector fits the MI50 230-pin xGMI edge fingers?</h3>
+<p>The known-good mating part is the Amphenol ICC Slim Cool Edge <code>SET023023101011</code>: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm mounting ears. 0.60 mm pitch parts — <code>SFF-TA-1002</code>, common OCP/EDSFF receptacles, and NVIDIA's 0.60 mm 124-pin NVLink connector — do not fit, because the pitch error accumulates to millimetres across 115 pins per side.</p>
+
+<h3>Are the xGMI AC-coupling capacitors on the MI50 card or on the 102-D24403 bridge?</h3>
+<p>Not on the MI50 card. All 68 high-speed fingers read finite DC diode/resistance values and never <code>OL</code>, so there is no series DC-blocking capacitor in those differential lines on the MI50 PCB, including under the <code>U1</code> package. The remaining possibilities are 0201 series caps on the <code>102-D24403</code> backside, or a DC-coupled link. One backside photo settles it.</p>
+
+<h3>Why does MI50 xGMI have 68 differential pairs instead of 64?</h3>
+<p>Two 16-lane bidirectional links need 2 × (16 TX + 16 RX) = 64 pairs, but the sweep found 34 pairs per face, 68 total, and the keying notch splits the banks 21 + 13 rather than 16 + 16. The extra 2 pairs per face are unidentified: candidates are a forwarded clock, spare/redundancy lanes, or sideband signalling. No measurement yet separates those hypotheses, so treat any claim about them as unverified.</p>
+
+<h3>Is 102-D24403 passive or active, and what is the U50 IC?</h3>
+<p>It cannot be shown to be passive. Listing photos show a 24-pin TSSOP-24/SSOP-24 device silkscreened <code>U50</code> (marking unread) beside the <code>k=1–12</code> sideband pins, flanked by dense R/C arrays and a 5/6-pin SOT. That suits a level shifter, bus buffer, I²C mux or I/O expander (addresses to probe: 0x20–0x27, 0x70–0x77, 0x50), power-sequencing glue or a small MCU far better than a 3–8 pin crypto chip. The exact part number and function stay <code>TBD</code> until someone photographs the laser marking.</p>
+
+<h3>How can I help if I own a 102-D24403 (working or broken)?</h3>
+<p>No shipping, loaning or disassembly needed. Any single item unblocks the layout: a high-resolution backside photo, an oblique macro of <code>U50</code> and the adjacent SOT, five minutes of continuity checks on a handful of pairs, or a caliper measurement of the receptacle pitch and PCB outline. Probe points and the AC-cap caveat are listed in the repository's How You Can Help section.</p>
+
+<h2>Repository and data</h2>
+<ul>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research">Source repository</a> — notes, measurement data, roadmap, disclaimer</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/pinout_230.csv">pinout_230.csv</a> — all 230 pins, 231 rows (1 header + 230 data)</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md">README.zh-CN.md</a> — 简体中文版（事实与英文版一致）</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/llms.txt">llms.txt</a> — machine-readable summary · <a href="https://gch762.github.io/mi50-xgmi-bridge-research/llms.txt">mirror</a></li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues">Issues / help wanted</a> — four ready-to-fill requests</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/LICENSE">LICENSE</a> — docs and dataset under CC-BY-SA-4.0</li>
+</ul>
+
+<div class="note">
+  <strong>Terms:</strong> pins inside a differential pair are labelled <code>SIG_A</code> / <code>SIG_B</code> because a power-off multimeter cannot establish <code>P/N</code> polarity. "AC coupling" here means a series DC-blocking capacitor in the differential line, not a shunt decoupling capacitor to ground. Do not cite this page as evidence for any unmeasured pin function, part number or mechanical dimension; <code>MI60</code>, <code>102-D24301</code>, <code>199-999762</code> and <code>199-999764</code> remain unverified.
+</div>
+
+</main>
+
+<footer>
+  <p>Independent hardware interoperability research based on measurements of legally owned hardware and public connector datasheets. No NDA schematics or proprietary firmware are included. Probing a powered GPU can destroy it — verify pin alignment in diode mode first.</p>
+  <p>Documentation and dataset: CC-BY-SA-4.0. Last updated 2026-12-26.</p>
+</footer>
+
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://gch762.github.io/mi50-xgmi-bridge-research/#article",
+      "headline": "AMD Instinct MI50 xGMI 230-pin bridge (102-D24403) reverse-engineering notes",
+      "description": "Power-off multimeter map of all 230 MI50 xGMI edge fingers: 82 GND, 34 front plus 34 back differential pairs, no series AC-coupling caps on the card, and an unexplained 68-vs-64 pair count. Notes toward an open 6-layer KiCad hard bridge.",
+      "url": "https://gch762.github.io/mi50-xgmi-bridge-research/",
+      "mainEntityOfPage": "https://gch762.github.io/mi50-xgmi-bridge-research/",
+      "inLanguage": "en",
+      "datePublished": "2026-12-26",
+      "dateModified": "2026-12-26",
+      "author": { "@type": "Person", "name": "gch762", "url": "https://github.com/gch762" },
+      "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "keywords": "AMD Instinct MI50, xGMI, Infinity Fabric Link, 102-D24403, 230-pin, SET023023101011, gfx906, Vega 20, pinout, reverse engineering, KiCad",
+      "about": [
+        { "@type": "Thing", "name": "AMD Instinct MI50 xGMI bridge 102-D24403" },
+        { "@type": "Thing", "name": "Amphenol ICC Slim Cool Edge SET023023101011" }
+      ],
+      "isPartOf": { "@type": "WebSite", "@id": "https://gch762.github.io/mi50-xgmi-bridge-research/#website", "name": "MI50 xGMI 230-pin bridge research", "url": "https://gch762.github.io/mi50-xgmi-bridge-research/" }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://gch762.github.io/mi50-xgmi-bridge-research/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the AMD Instinct MI50 xGMI bridge (102-D24403) have a public pinout?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. No published pinout, schematic or KiCad design for 102-D24403 exists that this project could find. What is public here is a power-off multimeter map of all 230 edge fingers on the MI50 side plus the electrical classification derived from it; the bridge-side net-to-net order is still TBD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which connector fits the MI50 230-pin xGMI edge fingers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Amphenol ICC Slim Cool Edge SET023023101011: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm mounting ears. 0.60 mm parts such as SFF-TA-1002, common OCP/EDSFF receptacles and NVIDIA's 0.60 mm 124-pin NVLink connector do not fit because the pitch error accumulates to millimetres across 115 pins per side."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are the xGMI AC-coupling capacitors on the MI50 card or on the 102-D24403 bridge?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not on the MI50 card. All 68 high-speed fingers read finite DC diode and resistance values and never open circuit, so there is no series DC-blocking capacitor in those differential lines on the MI50 PCB, including under the U1 package. The caps are either on the 102-D24403 backside or the link is DC-coupled; one backside photo resolves it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does MI50 xGMI have 68 differential pairs instead of 64?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two 16-lane bidirectional links require 64 pairs, but the measured count is 34 pairs per face, 68 in total, and the keying notch splits the banks 21 plus 13 instead of 16 plus 16. The extra two pairs per face are unidentified: forwarded clock, spare lanes or sideband are all unverified hypotheses."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 102-D24403 passive or active, and what is the U50 IC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It cannot be shown to be passive. Photos show a 24-pin TSSOP-24 or SSOP-24 device marked U50 beside the k=1-12 sideband pins, surrounded by dense resistor and capacitor arrays and a 5 or 6 pin SOT. That footprint fits a level shifter, bus buffer, I2C mux or I/O expander, power sequencing glue or a small MCU better than a 3 to 8 pin crypto chip; the exact part number stays TBD."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I help if I own a 102-D24403 (working or broken)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No shipping, loaning or disassembly is needed. Any one of these unblocks the layout: a high-resolution backside photo, an oblique macro of U50 and the adjacent SOT, five minutes of continuity checks on a few pairs, or a caliper measurement of the receptacle pitch and PCB outline."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>

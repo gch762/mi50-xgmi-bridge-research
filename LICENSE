@@ -1,0 +1,50 @@
+License
+
+Documentation and measurement data in this repository
+(including README.md, README.zh-CN.md, llms.txt, docs/, and pinout_230.csv)
+are licensed under the Creative Commons Attribution-ShareAlike 4.0
+International License (CC-BY-SA-4.0).
+
+You are free to share (copy and redistribute the material in any medium or
+format) and to adapt (remix, transform, and build upon the material) for any
+purpose, even commercially, under the following terms:
+
+  Attribution — You must give appropriate credit, provide a link to the
+  license, and indicate if changes were made. You may do so in any reasonable
+  manner, but not in any way that suggests the licensor endorses you or your
+  use.
+
+  ShareAlike — If you remix, transform, or build upon the material, you must
+  distribute your contributions under the same license as the original.
+
+  No additional restrictions — You may not apply legal terms or technological
+  measures that legally restrict others from doing anything the license
+  permits.
+
+Full license text (canonical, authoritative):
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode
+Human-readable summary:
+  https://creativecommons.org/licenses/by-sa/4.0/
+
+Suggested attribution line:
+  "MI50 xGMI 230-pin bridge research" — CC-BY-SA-4.0,
+  https://github.com/gch762/mi50-xgmi-bridge-research
+
+=====================================================================
+Scope note (future components)
+=====================================================================
+This license covers the written documentation and the pin measurement
+dataset only.
+
+When scripts and the KiCad hardware design are released in later stages,
+they are intended to be licensed separately:
+
+  * Scripts / analysis tooling ......... MIT
+  * KiCad hardware design files (PCB,
+    schematic, fabrication data) ....... CERN-OHL-W-2.0
+                                          (CERN Open Hardware Licence
+                                           Version 2 — Weakly Reciprocal)
+
+Those license files will be added to the repository when the corresponding
+artifacts are first published. Until then, no script or hardware design file
+is released under any license.

@@ -1,0 +1,21 @@
+# =====================================================================
+# Internal / local-only files — DO NOT UPLOAD / DO NOT COMMIT
+# 内部与本地留用文件：严禁上传、严禁提交（README 与 llms.txt 中同步声明）
+# =====================================================================
+HANDOFF.md
+POSTS.md
+ISSUES_DRAFT.md
+OUTREACH.md
+
+# Unwatermarked original captures only; raw camera dumps stay local
+raw_photos/
+
+# Local overrides / scratch files
+*.local.*
+*.tmp
+*.bak
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
