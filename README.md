@@ -16,6 +16,15 @@
 
 ---
 
+## Scope and Related Work
+
+This repository covers the **hardware** side only: the 230-pin xGMI / Infinity Fabric interface on the MI50 (`102-D24403` bridge, `SET023023101011` receptacle) and its power-off diode map.
+
+- **Software side (making models actually run):** see [`nlzy/vllm-gfx906`](https://github.com/nlzy/vllm-gfx906) — a vLLM fork pinned to ROCm 6.3, now **archived**, but still the most-cited `gfx906` inference path. Its README does not cover xGMI, `102-D24403`, or connector pinouts.
+- **Not covered here:** drivers, ROCm versions, quantization, or inference performance. Nothing in this repository will make a model run faster.
+
+---
+
 ## Target Hardware
 
 | Item | Detail |
