@@ -27,6 +27,7 @@
 | [`pairs.csv`](docs/pairs.csv)：68 个差分对逐对给出，P/N 以 `SIG_A` / `SIG_B` 命名 | lane 顺序、TX/RX 方向、极性 |
 | [`pinout_230.csv`](pinout_230.csv)：每针分类与二极管压降 | 两条 link 的归属划分 |
 | [`NETS.md`](docs/NETS.md)：连接模型与未知项清单 | AC 耦合位置、`U50` / `U60` 身份 |
+| [`SIDEBAND.md`](docs/SIDEBAND.md)：12 根边带针的实测值，不含任何信号名 | 任何功能命名（在位/复位/时钟/总线） |
 
 建议流程：先用 `pairs.csv` 建 230P 连接器符号，`link` / `lane` / 极性一律留 `TODO`，
 AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。

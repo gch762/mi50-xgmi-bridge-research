@@ -25,6 +25,7 @@ This is a **Stage 0 measurement set**, not a finished schematic.
 | [`pairs.csv`](docs/pairs.csv) - all 68 differential pairs, P/N named `SIG_A` / `SIG_B` | lane order, TX/RX direction, polarity |
 | [`pinout_230.csv`](pinout_230.csv) - per-pin class and diode drops | link 0 / link 1 split |
 | [`NETS.md`](docs/NETS.md) - connection model and the list of unknowns | AC-coupling placement, `U50` / `U60` identity |
+| [`SIDEBAND.md`](docs/SIDEBAND.md) - the 12 sideband pins, measured values only, no signal names | any functional name (presence, reset, clock, bus) |
 
 Suggested workflow: build the 230P connector symbol from `pairs.csv`, leave
 `link` / `lane` / polarity as `TODO` nets, and keep any AC-coupling footprint
