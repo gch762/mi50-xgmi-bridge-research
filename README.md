@@ -16,6 +16,20 @@
 
 ---
 
+## For PCB Designers (start here)
+
+This is a **Stage 0 measurement set**, not a finished schematic.
+
+| Usable now | Do not use yet |
+|---|---|
+| [`pairs.csv`](docs/pairs.csv) - all 68 differential pairs, P/N named `SIG_A` / `SIG_B` | lane order, TX/RX direction, polarity |
+| [`pinout_230.csv`](pinout_230.csv) - per-pin class and diode drops | link 0 / link 1 split |
+| [`NETS.md`](docs/NETS.md) - connection model and the list of unknowns | AC-coupling placement, `U50` / `U60` identity |
+
+Suggested workflow: build the 230P connector symbol from `pairs.csv`, leave
+`link` / `lane` / polarity as `TODO` nets, and keep any AC-coupling footprint
+unfitted until the V0 continuity measurements are done.
+
 ## Scope and Related Work
 
 This repository covers the **hardware** side only: the 230-pin xGMI / Infinity Fabric interface on the MI50 (`102-D24403` bridge, `SET023023101011` receptacle) and its power-off diode map.
@@ -169,6 +183,23 @@ Do **not** commit watermarked marketplace photos. Recommended original captures 
 - `mi50_back_pin230_macro.jpg` — rear short-bank (pin `230` end) showing `G-P-N-G` dumbbell double-via fanout (note: this end is near power inductors / `TP4004`, **not** the `k=1–12` sideband end)
 
 ---
+
+## Original Photos (2026-12-28)
+
+Author's own captures of an **MI100** bridge board - not the MI50 bridge. They
+establish the family relationship and the mechanical layout; they do not replace
+an MI50 specimen.
+
+![MI100 bridge PCB, underside: one large centre mounting hole plus two flanking holes, U5 TSSOP-24 at the right edge, U6 at the top, U2 marked 1.5T, dense 0201 arrays along both long edges](docs/images/mi100-bridge-board-mounting-holes.jpg)
+
+- `docs/images/mi100-bridge-board-mounting-holes.jpg` - underside of the bridge PCB:
+  one large centre mounting hole with two flanking holes, `U5` (`TSSOP-24`) at the
+  right edge, `U6` near the top, `U2` marked `1.5T`, and dense `0201` arrays along
+  both long edges.
+- `docs/images/mi100-bridge-u5-macro-blurry.jpg` - the same `U5` at higher
+  magnification; the laser marking is **not** legible in this capture.
+
+Both images are the author's own and licensed `CC BY-SA 4.0`.
 
 ## Major Open Questions
 
