@@ -25,6 +25,16 @@ This repository covers the **hardware** side only: the 230-pin xGMI / Infinity F
 
 ---
 
+## Open Hypotheses (unverified)
+
+Nothing in this section has been confirmed on an MI50 `102-D24403` bridge. It is kept separate from the measured Stage 0 data so that no reader (human or model) mistakes a hypothesis for a fact.
+
+- **`U50` (`TSSOP-24`) is most likely a 4-output differential clock generator** — onsemi `NB3N51054` / IDT `841S104` family: `~80–90%` on the family, based on package, position and the adjacent `25 MHz` can; `~50–70%` on it being exactly the `NB3N51054`. Evidence: the MI100 bridge carries an identically placed `U5` whose laser marking reads `NB3N51054G`, and rotating it `180°` matches the MI50 `U50` footprint. **Not yet confirmed on an MI50 bridge** — an I²C probe at `0x69`, plus a check for `~475 Ω` on `Pin 12` (`IREF`), would settle it.
+- **`68` differential pairs versus the `64` needed for two 16-lane links** — still unexplained. These 4 extra pairs are the largest open question in the Stage 0 data, and they are also what makes a 4-card topology electrically plausible.
+- **`U60` (`SC-70-5`) is unidentified.** Any claim that it is an EEPROM, or a mandatory validation device, is speculation. There is **no measurement behind it**: the `0x50–0x57` I²C range appears in this project only as a *planned* probe address.
+
+---
+
 ## Target Hardware
 
 | Item | Detail |
@@ -141,7 +151,7 @@ Two 16-lane bidirectional links need `2 × (16 TX + 16 RX) = 64` pairs, but the 
 
 ### Is 102-D24403 passive or active, and what is the U50 IC?
 
-It is **not provably passive**. Public listing photos show a **24-pin TSSOP-24 / SSOP-24** device silkscreened `U50` (exact marking unread), flanked by dense resistor/capacitor arrays and a 5/6-pin SOT package, next to the `k = 1–12` sideband pins. That footprint fits a level shifter, bus buffer, I²C mux / I/O expander (probe candidates `0x20–0x27`, `0x70–0x77`, `0x50`), power-sequencing glue, or a small MCU far better than a 3–8 pin crypto/auth chip. Until someone photographs the laser marking, `U50`'s exact part number and function remain **TBD**.
+It is **not provably passive**. Public listing photos show a **24-pin TSSOP-24 / SSOP-24** device silkscreened `U50` (exact marking unread), flanked by dense resistor/capacitor arrays and a 5/6-pin SOT package, next to the `k = 1–12` sideband pins. That footprint fits a level shifter, bus buffer, I²C mux / I/O expander (probe candidates `0x20–0x27`, `0x70–0x77`, `0x50`), power-sequencing glue, or a small MCU far better than a 3–8 pin crypto/auth chip. Until someone photographs the laser marking, `U50`'s exact part number and function remain **TBD**; a stronger lead is recorded under *Open Hypotheses*.
 
 ### How can I help if I own a 102-D24403 (working or broken)?
 
@@ -164,7 +174,7 @@ Do **not** commit watermarked marketplace photos. Recommended original captures 
 
 1. **Lane mapping / swizzle / dual-link boundary:** Is the main array straight-through (`Card A Front(k) <-> Card B Back(k)`), or is there lane reversal, local swizzle, or Link 0/1 crossover? What are the extra 2 pairs per side (`68` vs. `64`)?
 2. **TX / RX assignment & AC coupling:** Which face is TX vs. RX (confirmable by powered-on bias/scope probing, though passive cross-face straight-through wiring works symmetrically either way), and does `102-D24403` carry series AC-coupling caps on its back side?
-3. **Sideband protocol & `U50`:** Exact part number and role of `U50` (TSSOP-24) and the adjacent SOT-5/6 part; functions/voltages (1.8 V vs. 3.3 V) of `k=1–12`.
+3. **Sideband protocol & `U50`:** Exact part number and role of `U50` (TSSOP-24) and the adjacent SOT-5/6 part (leading candidate: a 4-output differential clock generator, `NB3N51054`; see *Open Hypotheses*); functions/voltages (1.8 V vs. 3.3 V) of `k=1–12`.
 4. **Remaining Stage 0 measurements:** Full per-pair `SIG_A↔SIG_B` resistance sweep across `L8–L21` and `S4–S13`; resistances on `A'`, `C` (fixed polarity), `D` (`20 MΩ`), and `E`; exact dual-slot center-to-center pitch and total board length (with `SET023023101011` mounting ears vs. 100 mm budget-fab limit).
 
 ---
