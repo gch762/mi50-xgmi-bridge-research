@@ -242,6 +242,30 @@ Only the whitelisted files above are pushed. Internal notes are excluded by `.gi
 
 ---
 
+## WIP Experimental Test Rig (V1 — Untested, Do Not Fab)
+
+> **Important disclaimer:** Nothing in this section is confirmed on a factory `102-D24403` or tested on powered GPUs. **Production Gerbers are intentionally withheld** until Stage 1 low-speed sideband capture is complete. Schematics are published separately under **`CERN-OHL-W-2.0`** inside [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/) (`0` KiCad `9.0.8` ERC errors/warnings).
+
+### Conceptual Photorealistic Test-State Renders (NOT real photos)
+
+*AI-assisted studio visualizations grounded in WIP V1 CAD geometry — **not** photographs of soldered hardware, **not** final design, and **not** official AMD CAD. Package tops are intentionally left blank so no unverified IC marking is implied.*
+
+| State 1 — Low-speed sideband probe (`SUB-3` + `24M` LA) | State 2 — Dual-card `P=24 mm` sweep rig (`SUB-1` + dual U-bend) |
+| :---: | :---: |
+| ![Conceptual render: State 1 low-speed sideband probe setup](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![Conceptual render: State 2 dual-card active test rig](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
+
+### Wired KiCad 9 Schematics (`CERN-OHL-W-2.0`, `ERC: 0 errors`)
+
+- **Passive 4L FPC Bridge Rev 4.1 (`99 × 99 × 0.20 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.svg) — `Row 1` (`51.5 mm` straight) + `Row 2` (`46.0 mm` tight-coupled reversal), `12P` sideband soft tails (`Ø1.20 mm` tear-stop holes), `L2` anti-pad pullback.
+- **2L FR-4 Control & Debug 4-in-1 Panel (`100 × 100 × 1.60 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) — `4× 12P` bottom-contact ZIFs, unconfirmed `U50` placeholder + universal clock terminations, `U40` 3.3 V LDO, safe `1 kΩ / 10 kΩ` `PRSNT#` header, `U60`/`SUB-2` (`DNP`), and `SUB-3/4` probe strips.
+
+![V1-FPC Rev 4.1 WIP schematic preview](docs/images/v1-fpc-bridge-wip-schematic.png)
+![V1-CTRL Test Rig WIP schematic preview](docs/images/v1-ctrl-testrig-schematic.png)
+
+*(All `U50`, `CLK`, `I²C 0x69`, `PRSNT#`, lane-order, and Laplace `78–91.5 Ω` labels in these WIP schematics are unverified hypotheses / estimates.)*
+
+---
+
 ## Planned Roadmap
 
 - **Stage 1 (`$0`):** Finish `L8–L21` / `S4–S13` intra-pair resistance sweep, photograph `k=1–12` pin-1/pin-2 ends + IC markings, collect Linux dual-card baseline (`dmesg`, `/sys/class/drm/card*/device/xgmi_*`, `amd-smi xgmi`, `amd-smi metric --xgmi-err`), and optionally X-ray a bare MI50 PCB to inspect fanout under `U1`.

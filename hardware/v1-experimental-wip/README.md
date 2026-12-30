@@ -1,0 +1,42 @@
+# V1 Experimental Test Rig `[WIP / UNTESTED / DO NOT FAB]`
+
+[English](#english) | [简体中文](#简体中文)
+
+---
+
+## English
+
+> **Status: Experimental work-in-progress — NOT tested on powered hardware, NOT confirmed against a factory `102-D24403`, and NOT ready for fabrication.** Production Gerbers and EasyEDA import archives are intentionally **withheld** until Stage 1 low-speed sideband capture confirms `k=1–12` voltages, `I²C` addresses, and AC/DC coupling.
+
+### What Is Included (`CERN-OHL-W-2.0`)
+
+These hardware schematics and notes are licensed separately under **`CERN-OHL-W-2.0`** (the Stage 0 measurement dataset and Markdown docs remain **`CC-BY-SA-4.0`**).
+
+| File | Description | KiCad 9.0.8 ERC |
+| :--- | :--- | :--- |
+| [`v1_fpc_bridge_wip.kicad_sch`](v1_fpc_bridge_wip.kicad_sch) / [`v1_fpc_bridge_wip.svg`](v1_fpc_bridge_wip.svg) | Passive 4-layer `0.20 mm` PI flex bridge architecture (`99 × 99 mm` asymmetric: `51.5 mm` straight `Row 1` + `1.5 mm` cut lane + `46.0 mm` reversal `Row 2`, `0` ICs, `12P` sideband soft tails with `Ø1.20 mm` tear-stop holes, `L2` anti-pad pullback). | `0` errors, `0` warnings |
+| [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg) | 2-layer `1.60 mm` FR-4 4-in-1 bench control & debug rig (`100 × 100 mm`): `4× 12P` bottom-contact flip-lock ZIF breakouts (`SUB-1`), unconfirmed `U50` clock-gen placeholder + `4×` universal termination banks (`0 Ω/33 Ω`, `DNP/49.9 Ω`, `100 nF/0 Ω`), `U40` 3.3 V LDO + safe `1 kΩ / 10 kΩ` `PRSNT#` pull-down header, `U60` (`DNP`), `SUB-2` universal `TSSOP-24` breakout (`DNP`), and `SUB-3/4` `12P` logic-analyzer probe strips. | `0` errors, `0` warnings |
+
+### Measured Facts vs. Unverified Hypotheses
+
+- **Grounded in Stage 0 measurements:** `230P` pin classes (`A`, `B`, `A'`, `A_iso`, `C`, `D`, `E`, `GND`), `0.325 mm` front/back stagger, zero on-card series AC caps on the 68 high-speed pairs, and `1.0 mm 12P` bottom-contact ZIF mechanical fanout.
+- **Unverified hypotheses (DO NOT assume confirmed):** `U50 = NB3N51054DTR2G / 841S104`, `I²C 0x69`, `CLK0–CLK3` assignment to `F-K6/K7`, `PRSNT#` / `RESET#` roles, `U60` identity, exact lane ordering (`Row 1` vs `Row 2` vs swizzle), and the `2D` Laplace impedance estimate (`W = 0.080 / S = 0.120 mm → 78–91.5 Ω @ H1 = 36–50 µm`, **not** fab-measured).
+
+### Safety Warnings
+
+- **Never** dead-short unknown `k=1–12` pins to `GND` (use `10 kΩ` / `1 kΩ` series probes only after measuring live `V_DC`).
+- Auto-scan excitation must stay clamped to **`≤ 1.0–1.2 V / ≤ 0.5–1 mA`**; check true shorts in `Ω` mode **`≤ 2 Ω`** (not buzzer mode).
+- `U50`, `I²C` pull-ups (`4.7 kΩ`), `U60`, and `U_BRK` default to **DNP / isolated** until Stage 1 confirms voltage rails and device IDs.
+
+---
+
+## 简体中文
+
+> **状态：WIP 实验性测试方案 —— 尚未在带电硬件验证，未与原厂 `102-D24403` 实锤核对，请勿直接投产。** 在第 1 关低速抓包确认 `k=1–12` 电压、`I²C` 地址与 AC/DC 耦合之前，**暂不公开生产 Gerber 与一键打板压缩包**。
+
+### 文件清单（独立许可证 `CERN-OHL-W-2.0`）
+
+- [`v1_fpc_bridge_wip.kicad_sch`](v1_fpc_bridge_wip.kicad_sch) / [`v1_fpc_bridge_wip.svg`](v1_fpc_bridge_wip.svg)：4 层 `0.20 mm` PI 无源柔性桥架构图（`99 × 99 mm` 非对称：`R1 = 51.5 mm` 直连 + `1.5 mm` 剪道 + `R2 = 46.0 mm` 倒序，`0` 颗 IC，`Ø1.20 mm` 止裂圆孔 + `12P` 侧边软尾，`L2` 金手指区挖空）。
+- [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg)：2 层 `1.60 mm` FR-4 四合一电控测试板原理图（`100 × 100 mm`：`4× 12P` 下接翻盖 ZIF 转 `2×6P`、`U50` 假设占位时钟发生器与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60` 与 `SUB-2 TSSOP-24` 转接板默认 DNP、`SUB-3/4` 抓包点测小条）。
+
+两份原理图均通过 **KiCad `9.0.8` `kicad-cli sch erc`（`0` 错误、`0` 警告）**；所有未实锤信号名（`NB3N51054`、`0x69`、`CLK`、`PRSNT#`）及 `85 Ω`（`78–91.5 Ω` 拉普拉斯估算）均已显式标注为假设/待核实。

@@ -240,6 +240,30 @@ AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。
 
 ---
 
+## WIP 实验性测试方案（V1 —— 未实测、请勿投产）
+
+> **重要声明：** 本节内容**尚未**在原厂 `102-D24403` 或带电双卡上证实。在第 1 关低速边带抓包完成前，**暂不公开生产 Gerber**。原理图源文件单独放在 [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/)，采用 **`CERN-OHL-W-2.0`** 许可（已通过 KiCad `9.0.8` ERC：`0` 错误、`0` 警告）。
+
+### 两种测试状态写实概念渲染（非实拍）
+
+*基于 WIP V1 测试治具 CAD 几何的 AI 辅助棚拍可视化——**非**实物焊装照片、**非**最终版设计、**非** AMD 原厂图纸；芯片顶面刻意留白，避免误示未确认的 `U50` 丝印。*
+
+| 状态 1 — 低速边带点测 / `24M` 抓包排雷 | 状态 2 — 双卡 `P=24 mm` 联调扫参 |
+| :---: | :---: |
+| ![概念写实渲染：状态 1 低速边带点测](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![概念写实渲染：状态 2 双卡联调扫参](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
+
+### 已连线 KiCad 9 原理图（`CERN-OHL-W-2.0`，`ERC: 0` 错误）
+
+- **无源 4 层柔性桥 Rev 4.1（`99 × 99 × 0.20 mm`）：** [`.kicad_sch`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.svg) —— `R1=51.5 mm` 直连 + `R2=46.0 mm` 紧耦合倒序、`Ø1.20 mm` 止裂圆孔与 `12P` 侧边软尾、`L2` 金手指区挖空。
+- **2 层 FR-4 四合一电控测试板（`100 × 100 × 1.60 mm`）：** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) —— `4× 12P` 下接翻盖 ZIF、未实锤 `U50` 占位与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60`/`SUB-2`（默认 DNP）与 `SUB-3/4` 点测小条。
+
+![V1-FPC Rev 4.1 WIP 原理图预览](docs/images/v1-fpc-bridge-wip-schematic.png)
+![V1-CTRL 测试板 WIP 原理图预览](docs/images/v1-ctrl-testrig-schematic.png)
+
+*（图中 `U50`、`CLK`、`I²C 0x69`、`PRSNT#`、线序及 `78–91.5 Ω` 拉普拉斯值均为未实锤假设/估算。）*
+
+---
+
 ## 路线图
 
 - **阶段 1（`$0`）：** 补完 `L8–L21` / `S4–S13` 逐对电阻；补拍 `k=1–12` 的 `1` 脚端与 `2` 脚端 + IC 打标；采 Linux 双卡空插基线（`dmesg`、`/sys/class/drm/card*/device/xgmi_*`、`amd-smi xgmi`、`amd-smi metric --xgmi-err`）；有条件则对空板做 X 光，观察 `U1` 下方扇出。
