@@ -6,7 +6,11 @@
 
 ## English
 
-> **Status: Experimental work-in-progress — NOT tested on powered hardware, NOT confirmed against a factory `102-D24403`, and NOT ready for fabrication.** Production Gerbers and EasyEDA import archives are intentionally **withheld** until Stage 1 low-speed sideband capture confirms `k=1–12` voltages, `I²C` addresses, and AC/DC coupling.
+> **Status: Experimental work-in-progress — NOT tested on powered hardware, NOT confirmed against a factory `102-D24403`, NOT finalized even as a test rig, and NOT ready for fabrication.** Fab stackup (`H1`), mechanical clamps, ZIF/connector selection, and sideband routing may all still change before Stage 1 sign-off. Production Gerbers and EasyEDA import archives are intentionally **withheld** until Stage 1 low-speed sideband capture confirms `k=1–12` voltages, `I²C` addresses, and AC/DC coupling.
+
+### Why Clamped 4L FPC Instead of `SET023023101011` for V1?
+
+`SET023023101011` remains the confirmed compatible mating receptacle for a **final** 6-layer hard bridge. V1 temporarily uses a passive clamped FPC (`0` ICs) to (1) avoid paying for `2× SET023023101011` + SMT on every speculative lane-order spin before Stage 1 is solved, (2) swap straight/reversed strips and attach `SUB-3/4` probe strips or `SUB-1` via cheap `1.0 mm` ZIF tails without desoldering receptacles, and (3) fit a custom **`P = 24.0 mm`** slim water-cooled card pitch (vs. factory `40.64 mm`). **Trade-off:** weaker impedance control and higher contact/reflection risk than a commercial spring receptacle — rigid corner standoffs are required, and a production bridge should return to `SET023023101011`.
 
 ### What Is Included (`CERN-OHL-W-2.0`)
 
@@ -32,7 +36,11 @@ These hardware schematics and notes are licensed separately under **`CERN-OHL-W-
 
 ## 简体中文
 
-> **状态：WIP 实验性测试方案 —— 尚未在带电硬件验证，未与原厂 `102-D24403` 实锤核对，请勿直接投产。** 在第 1 关低速抓包确认 `k=1–12` 电压、`I²C` 地址与 AC/DC 耦合之前，**暂不公开生产 Gerber 与一键打板压缩包**。
+> **状态：WIP 实验性测试方案 —— 尚未在带电硬件验证，未与原厂 `102-D24403` 实锤核对，即使作为测试版也未必是最终定型（叠层 `H1`、夹具、连接器/ZIF 选型与边带接线均可能继续调整），请勿直接投产。** 在第 1 关低速抓包确认 `k=1–12` 电压、`I²C` 地址与 AC/DC 耦合之前，**暂不公开生产 Gerber 与一键打板压缩包**。
+
+### 为什么 V1 测试板暂不选 `SET023023101011` 而用压接 FPC？
+
+`SET023023101011` 仍是最终 6 层硬桥的已知兼容母座。V1 临时使用 `0` 颗 IC 的压接 FPC，是为了：（1）避免线序实锤前每版试错都花掉 `2× SET023023101011` + SMT 成本；（2）便于松开压条换直连/倒序条带，并通过 `1.0 mm` ZIF 软尾灵活切换 `SUB-3/4` 点测与 `SUB-1` 电控；（3）零拉力适配 **`P = 24.0 mm`** 非标超薄水冷卡距（vs. 原厂 `40.64 mm`）。**代价：** 阻抗管控和压接反射劣于商业母座，必须用刚性铜柱锁紧；线序与协议实锤后最终硬桥仍回归 `SET023023101011`。
 
 ### 文件清单（独立许可证 `CERN-OHL-W-2.0`）
 

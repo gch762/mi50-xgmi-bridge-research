@@ -225,10 +225,32 @@
 <h3>How can I help if I own a 102-D24403 (working or broken)?</h3>
 <p>No shipping, loaning or disassembly needed. Any single item unblocks the layout: a high-resolution backside photo, an oblique macro of <code>U50</code> and the adjacent SOT, five minutes of continuity checks on a handful of pairs, or a caliper measurement of the receptacle pitch and PCB outline. Probe points and the AC-cap caveat are listed in the repository's How You Can Help section.</p>
 
+<h2>WIP Experimental Test Rig (V1 — not tested, not finalized)</h2>
+<div class="note">
+  <strong>Disclaimer:</strong> Nothing in this section is confirmed on a factory <code>102-D24403</code> or tested on powered GPUs. <strong>Even as an experimental test rig, this V1 layout is NOT finalized</strong> — stackup <code>H1</code>, clamps, ZIF/connector choices and sideband wiring may all still change. Production Gerbers are withheld until Stage 1 low-speed capture finishes. Schematics are licensed separately under <strong>CERN-OHL-W-2.0</strong> (KiCad <code>9.0.8</code> ERC: <code>0</code> errors, <code>0</code> warnings).
+</div>
+<p><strong>Why clamped 4L FPC instead of <code>SET023023101011</code> for V1 testing?</strong> Amphenol <code>SET023023101011</code> remains the confirmed mating receptacle for a final 6-layer hard bridge. V1 uses a passive clamped <code>0</code>-IC FPC strictly as a temporary exploration fixture to: (1) avoid paying for <code>2× SET023023101011</code> + SMT on every speculative lane-order spin; (2) swap straight/reversed strips and attach <code>SUB-3/4</code> probe strips or <code>SUB-1</code> via cheap <code>1.0 mm</code> ZIF tails without desoldering receptacles; and (3) bridge a custom <code>P = 24.0 mm</code> slim water-cooled spacing (vs. factory <code>40.64 mm</code>). Trade-off: looser impedance control and higher contact/reflection risk than a spring receptacle — rigid corner standoffs are mandatory, and the final hard bridge plans to return to <code>SET023023101011</code>.</p>
+<div class="grid">
+  <div class="card">
+    <h3>State 1 — Low-speed sideband probe (conceptual render)</h3>
+    <p><img src="images/v1-test-state1-sideband-probe-concept.jpg" alt="Conceptual render of V1 State 1 low-speed sideband probe setup" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
+  </div>
+  <div class="card">
+    <h3>State 2 — Dual-card sweep rig (conceptual render)</h3>
+    <p><img src="images/v1-test-state2-dualcard-sweep-concept.jpg" alt="Conceptual render of V1 State 2 dual-card active test rig" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
+  </div>
+</div>
+<p style="font-size:.86rem;color:var(--muted);"><em>AI-assisted studio visualizations grounded in WIP V1 CAD — not real photographs, not final hardware, not official AMD CAD; IC tops are intentionally blank.</em></p>
+<ul>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip"><code>hardware/v1-experimental-wip/</code></a> — wired KiCad 9 schematics (<code>v1_fpc_bridge_wip</code> &amp; <code>v1_ctrl_testrig</code>, <code>.kicad_sch</code> + <code>.svg</code>)</li>
+  <li><a href="images/v1-fpc-bridge-wip-schematic.png">V1-FPC Rev 4.1 WIP schematic PNG</a> · <a href="images/v1-ctrl-testrig-schematic.png">V1-CTRL Test Rig WIP schematic PNG</a></li>
+</ul>
+
 <h2>Repository and data</h2>
 <ul>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research">Source repository</a> — notes, measurement data, roadmap, disclaimer</li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/pinout_230.csv">pinout_230.csv</a> — all 230 pins, 231 rows (1 header + 230 data)</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip">hardware/v1-experimental-wip/</a> — WIP KiCad 9 schematics (<code>CERN-OHL-W-2.0</code>, not finalized, no Gerbers)</li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md">README.zh-CN.md</a> — 简体中文版（事实与英文版一致）</li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/llms.txt">llms.txt</a> — machine-readable summary · <a href="https://gch762.github.io/mi50-xgmi-bridge-research/llms.txt">mirror</a></li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues">Issues / help wanted</a> — four ready-to-fill requests</li>
@@ -243,7 +265,7 @@
 
 <footer>
   <p>Independent hardware interoperability research based on measurements of legally owned hardware and public connector datasheets. No NDA schematics or proprietary firmware are included. Probing a powered GPU can destroy it — verify pin alignment in diode mode first.</p>
-  <p>Documentation and dataset: CC-BY-SA-4.0. Last updated 2026-12-26.</p>
+  <p>Documentation and dataset: CC-BY-SA-4.0. WIP schematics under CERN-OHL-W-2.0. Last updated 2026-12-30.</p>
 </footer>
 
 </div>
@@ -261,7 +283,7 @@
       "mainEntityOfPage": "https://gch762.github.io/mi50-xgmi-bridge-research/",
       "inLanguage": "en",
       "datePublished": "2026-12-26",
-      "dateModified": "2026-12-26",
+      "dateModified": "2026-12-30",
       "author": { "@type": "Person", "name": "gch762", "url": "https://github.com/gch762" },
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "keywords": "AMD Instinct MI50, xGMI, Infinity Fabric Link, 102-D24403, 230-pin, SET023023101011, gfx906, Vega 20, pinout, reverse engineering, KiCad",

@@ -52,6 +52,17 @@ MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md
 - pinout_230.csv: all 230 pins, 231 rows (1 header + 230 data rows).
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/pinout_230.csv
+- hardware/v1-experimental-wip/: WIP experimental KiCad 9 schematics (.kicad_sch
+  and .svg, ERC 0 errors, CERN-OHL-W-2.0) — NOT tested, NOT finalized even as
+  a test rig, no Gerbers. Uses a passive clamped 4L FPC temporarily instead of
+  SET023023101011 to cut multi-spin trial cost, allow strip swapping + cheap
+  1.0 mm ZIF probing, and fit a custom P=24.0 mm slim water-cooled stack (final
+  6-layer hard bridge still returns to SET023023101011).
+  https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip
+- docs/images/v1-test-state1-sideband-probe-concept.jpg &
+  docs/images/v1-test-state2-dualcard-sweep-concept.jpg: conceptual
+  photorealistic renders grounded in WIP V1 CAD (NOT real photos, NOT AMD CAD,
+  blank IC tops).
 - This file:
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/llms.txt
 - GitHub Pages mirror: https://gch762.github.io/mi50-xgmi-bridge-research/

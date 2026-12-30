@@ -235,6 +235,8 @@ Please open an **Issue** (or a **PR** with data/photos) with anything you can sh
 | `llms.txt` | Machine-readable project summary for AI crawlers | Yes |
 | `docs/` | GitHub Pages single-page site, `robots.txt`, `sitemap.xml` | Yes |
 | `LICENSE` | CC-BY-SA-4.0 for docs + dataset | Yes |
+| `hardware/v1-experimental-wip/` | WIP KiCad 9 `.kicad_sch` / `.svg` test-rig schematics (**`CERN-OHL-W-2.0`**, **not** finalized even as a test rig; no Gerbers) | Yes |
+| `docs/images/v1-*` | Conceptual photorealistic renders + schematic previews for WIP V1 | Yes |
 | `HANDOFF.md`, `POSTS.md`, `ISSUES_DRAFT.md`, `OUTREACH.md` | Internal working notes and outreach drafts | **No — git-ignored, never published** |
 | `raw_photos/` | Unedited/raw captures | **No** |
 
@@ -244,7 +246,17 @@ Only the whitelisted files above are pushed. Internal notes are excluded by `.gi
 
 ## WIP Experimental Test Rig (V1 — Untested, Do Not Fab)
 
-> **Important disclaimer:** Nothing in this section is confirmed on a factory `102-D24403` or tested on powered GPUs. **Production Gerbers are intentionally withheld** until Stage 1 low-speed sideband capture is complete. Schematics are published separately under **`CERN-OHL-W-2.0`** inside [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/) (`0` KiCad `9.0.8` ERC errors/warnings).
+> **Important disclaimer:** Nothing in this section is confirmed on a factory `102-D24403` or tested on powered GPUs. **Even as an experimental test bench, this V1 design is NOT finalized** — stackup dielectric height (`H1`), mechanical clamp clearances, connector/ZIF choices, and sideband wiring may all change after Stage 1 measurements and fab review. **Production Gerbers are intentionally withheld** until Stage 1 low-speed sideband capture is complete. Schematics are published separately under **`CERN-OHL-W-2.0`** inside [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/) (`0` KiCad `9.0.8` ERC errors/warnings).
+
+### Why FPC + Clamp Instead of `SET023023101011` for V1 Testing?
+
+Although Amphenol **`SET023023101011`** remains the confirmed compatible mating receptacle, V1 uses a passive clamped 4-layer FPC strictly as a **temporary exploration fixture** for three practical reasons:
+
+1. **Multi-iteration trial cost:** While lane order (`straight` / `reversal` / `swizzle`), `U50`, and AC/DC coupling are still unverified, fitting every experimental PCB spin with `2× SET023023101011` plus SMT quickly approaches the cost of sourcing a used factory `102-D24403`. A passive `0`-IC `99 × 99 mm` FPC panel yields both straight and reversed strips on one spin.
+2. **Modular swapping & staged debugging:** Unbolting the clamp swaps lane-order strips without desoldering receptacles, and the side `12P` soft tails plug straight into cheap `1.0 mm` bottom-contact ZIFs — starting on the `SUB-3/4` logic-analyzer probe strips and moving to the `SUB-1` controller board once voltages/protocols are known.
+3. **Non-standard slim water-cooled spacing (`P = 24.0 mm`):** The author's water-cooled stack sits at **`24.0 mm`** center-to-center (not the factory `40.64 mm` 2-slot `D244` pitch). A `0.20 mm` polyimide U-bend (`Row 1 = 51.5 mm`) bridges `P = 24.0 mm` tension-free without receptacle body/ear height constraints.
+
+**Honest trade-off:** Clamped FPC is **not** a production replacement — impedance tolerance is looser, contact consistency and high-speed reflections are worse than a commercial `SET023023101011` spring receptacle, and rigid corner standoffs are mandatory. **Once lane order and sideband behavior are proven, the final 6-layer hard bridge is still planned to return to `SET023023101011`.**
 
 ### Conceptual Photorealistic Test-State Renders (NOT real photos)
 
