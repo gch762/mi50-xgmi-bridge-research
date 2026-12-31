@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMD Instinct MI50 xGMI 230-pin Bridge (102-D24403) — Stage 0 pinout research</title>
 <meta name="description" content="Power-off multimeter map of all 230 MI50 xGMI edge fingers: 82 GND, 34 front + 34 back differential pairs, no series AC-coupling caps on the card, and a 68-vs-64 pair anomaly. Open reverse-engineering notes toward a 6-layer KiCad bridge for the 102-D24403 xGMI / Infinity Fabric Link.">
-<meta name="keywords" content="MI50 xGMI, 102-D24403, AMD Instinct MI50 bridge, Infinity Fabric Link, 230-pin, SET023023101011, gfx906, Vega 20, pinout, KiCad, reverse engineering">
+<meta name="keywords" content="MI50 xGMI, 102-D24403, 102-D24401, D24401, D24403, AMD Instinct MI50 bridge, Infinity Fabric Link, 230-pin, SET023023101011, NB3N51054, U50, U60, gfx906, Vega 20, pinout, KiCad, reverse engineering">
 <meta name="author" content="gch762">
 <link rel="canonical" href="https://gch762.github.io/mi50-xgmi-bridge-research/">
 <meta property="og:type" content="article">
@@ -152,8 +152,8 @@
   <tbody>
     <tr><td>GPU</td><td>AMD Instinct MI50 (Vega 20, <code>gfx906</code>, <code>215-0914174</code>); <code>MI60</code> is <strong>unverified</strong></td></tr>
     <tr><td>Main card PCB</td><td><code>109-D16387-10_02</code> (Model <code>D163</code>), connector designator <code>xGMI_CON1</code>, SerDes fanout under <code>U1</code></td></tr>
-    <tr><td>Reference bridge</td><td><code>102-D24403</code> (P/N <code>102D2440300 000001</code>, Model <code>D244</code>, 2-slot)</td></tr>
-    <tr><td>Matching receptacle</td><td>Amphenol ICC Slim Cool Edge <code>SET023023101011</code> — 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm ears</td></tr>
+    <tr><td>Reference bridges</td><td><code>102-D24403</code> (blue, Radeon Pro VII, <code>2007</code>) &amp; <code>102-D24401</code> (black, MI50/MI60, <code>P/N 102D2440100 000001</code>, <code>1910</code>); both <code>MODEL: D244</code>, UL <code>E154871</code>, KC <code>R-R-ATI-102-D24401</code> (see <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/3">Issue #3</a>)</td></tr>
+    <tr><td>Matching receptacle</td><td>Amphenol ICC Slim Cool Edge <code>SET023023101011</code> — 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm ears · customer drawing <code>C SET02302310101X rev. 6</code> (<a href="https://media.digikey.com/pdf/Data%20Sheets/Amphenol%20PDFs/SET02302310101X-6.pdf">DigiKey</a>, link only; <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/4">Issue #4</a>)</td></tr>
     <tr><td>Rated bandwidth</td><td><code>2 × 100 GB/s</code> bidirectional (~23–25 Gbps/lane theoretical)</td></tr>
   </tbody>
 </table>
@@ -219,8 +219,8 @@
 <h3>Why does MI50 xGMI have 68 differential pairs instead of 64?</h3>
 <p>Two 16-lane bidirectional links need 2 × (16 TX + 16 RX) = 64 pairs, but the sweep found 34 pairs per face, 68 total, and the keying notch splits the banks 21 + 13 rather than 16 + 16. The extra 2 pairs per face are unidentified: candidates are a forwarded clock, spare/redundancy lanes, or sideband signalling. No measurement yet separates those hypotheses, so treat any claim about them as unverified.</p>
 
-<h3>Is 102-D24403 passive or active, and what is the U50 IC?</h3>
-<p>It cannot be shown to be passive. Listing photos show a 24-pin TSSOP-24/SSOP-24 device silkscreened <code>U50</code> (marking unread) beside the <code>k=1–12</code> sideband pins, flanked by dense R/C arrays and a 5/6-pin SOT. That suits a level shifter, bus buffer, I²C mux or I/O expander (addresses to probe: 0x20–0x27, 0x70–0x77, 0x50), power-sequencing glue or a small MCU far better than a 3–8 pin crypto chip. The exact part number and function stay <code>TBD</code> until someone photographs the laser marking.</p>
+<h3>Is 102-D24403 / 102-D24401 passive or active, and what are U50 / U60?</h3>
+<p>It cannot be shown to be passive. The sharper black <code>D24401</code> photo (<a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/3">Issue #3</a>) resolves four left-side designators beside <code>k=1–12</code>: <code>U40</code> (<code>SOT-23-5</code>, unverified LDO candidate <code>TLV70033DDCR</code>), <code>U50</code> (<code>TSSOP-24</code>, laser marking unreadable), <code>U60</code> (<code>SC-70-5</code>, <strong>populated — not DNP</strong>, completely unidentified), and <code>Y40</code> (crystal/oscillator footprint, frequency unverified). <strong>Inferred <code>U50</code> candidates (unverified on MI50):</strong> primary 4-output differential clock generator <code>NB3N51054DTR2G</code> / <code>841S104EGILF</code> (~80–90% family / ~50–70% exact, from the MI100 <code>U5</code> capture showing <code>NB3N5 / 1054G</code>; check <code>Pin 12 = 475 Ω</code> and planned I²C probe <code>0x69</code>); alternatives <code>TCA9535PWR</code> (<code>0x20–0x27</code>), <code>TCA9548APWR</code> (<code>0x70–0x77</code>), <code>SN74LVC8T245PW</code>, <code>SN74CBT3384APW</code>, or <code>LPC804M101JDH24</code>. <strong>Unverified <code>U60</code> candidates (no measurement supports EEPROM/auth claims; <code>0x50–0x57</code> is planned-only):</strong> <code>24AA02T-I/LT</code>, <code>SN74LVC1G125DCKR</code>, or <code>TPS3801</code>.</p>
 
 <h3>How can I help if I own a 102-D24403 (working or broken)?</h3>
 <p>No shipping, loaning or disassembly needed. Any single item unblocks the layout: a high-resolution backside photo, an oblique macro of <code>U50</code> and the adjacent SOT, five minutes of continuity checks on a handful of pairs, or a caliper measurement of the receptacle pitch and PCB outline. Probe points and the AC-cap caveat are listed in the repository's How You Can Help section.</p>
@@ -265,7 +265,7 @@
 
 <footer>
   <p>Independent hardware interoperability research based on measurements of legally owned hardware and public connector datasheets. No NDA schematics or proprietary firmware are included. Probing a powered GPU can destroy it — verify pin alignment in diode mode first.</p>
-  <p>Documentation and dataset: CC-BY-SA-4.0. WIP schematics under CERN-OHL-W-2.0. Last updated 2026-12-30.</p>
+  <p>Documentation and dataset: CC-BY-SA-4.0. WIP schematics under CERN-OHL-W-2.0. Last updated 2026-12-31.</p>
 </footer>
 
 </div>
@@ -283,7 +283,7 @@
       "mainEntityOfPage": "https://gch762.github.io/mi50-xgmi-bridge-research/",
       "inLanguage": "en",
       "datePublished": "2026-12-26",
-      "dateModified": "2026-12-30",
+      "dateModified": "2026-12-31",
       "author": { "@type": "Person", "name": "gch762", "url": "https://github.com/gch762" },
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "keywords": "AMD Instinct MI50, xGMI, Infinity Fabric Link, 102-D24403, 230-pin, SET023023101011, gfx906, Vega 20, pinout, reverse engineering, KiCad",
@@ -331,10 +331,10 @@
         },
         {
           "@type": "Question",
-          "name": "Is 102-D24403 passive or active, and what is the U50 IC?",
+          "name": "Is 102-D24403 / 102-D24401 passive or active, and what are U50 and U60?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It cannot be shown to be passive. Photos show a 24-pin TSSOP-24 or SSOP-24 device marked U50 beside the k=1-12 sideband pins, surrounded by dense resistor and capacitor arrays and a 5 or 6 pin SOT. That footprint fits a level shifter, bus buffer, I2C mux or I/O expander, power sequencing glue or a small MCU better than a 3 to 8 pin crypto chip; the exact part number stays TBD."
+            "text": "It cannot be shown to be passive. D24401 photos show U40 (SOT-23-5), U50 (TSSOP-24, laser marking unreadable), U60 (SC-70-5, populated and unidentified), and Y40 (crystal/oscillator footprint, frequency unverified). Unverified U50 candidates: primary NB3N51054DTR2G / 841S104EGILF clock generator (from MI100 U5 capture; check Pin 12 = 475 ohm and planned I2C 0x69), plus TCA9535PWR, TCA9548APWR, SN74LVC8T245PW, SN74CBT3384APW, or LPC804M101JDH24. Unverified U60 candidates (0x50-0x57 is planned-only, no measurement supports EEPROM claims): 24AA02T-I/LT, SN74LVC1G125DCKR, or TPS3801."
           }
         },
         {

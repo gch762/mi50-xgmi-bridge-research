@@ -57,8 +57,9 @@ Measured: **68**. The extra 4 pairs are unexplained.
 3. **Link split** - which of the 68 pairs belong to link 0 and which to link 1.
 4. **Sideband** - `k = 1-12`: `A_prime`, `A_iso`, `C`, `D`, `E`, `PRSNT#`, SMBus/I2C, clock, reset.
 5. **AC coupling location** - no series caps measured on the card; bridge backside unverified.
-6. **`U50` (TSSOP-24)** - clock-generator candidate (`NB3N51054` / `841S104`), unconfirmed.
-7. **`U60` (SC-70-5)** - unidentified.
+6. **`U50` (`TSSOP-24`, unreadable laser marking)** - unverified candidates: primary 4-output differential clock generator (`NB3N51054DTR2G` / `841S104EGILF`, `~80–90%` family / `~50–70%` exact, from MI100 `U5` capture; check `Pin 12 = 475 Ω` & I²C `0x69`); alternatives `TCA9535PWR`, `TCA9548APWR`, `SN74LVC8T245PW`, `SN74CBT3384APW`, `LPC804M101JDH24`.
+7. **`U60` (`SC-70-5`, confirmed populated on `D24401`/`D24403`, NOT DNP)** - completely unidentified; no measurement supports EEPROM/validation claims. Unverified package-compatible candidates only: `24AA02T-I/LT` (I²C EEPROM), `SN74LVC1G125DCKR` (buffer), `TPS3801` (supervisor/reset).
+8. **`U40` (`SOT-23-5`) & `Y40` (crystal/oscillator footprint)** - confirmed silkscreens on `D24401`; `U40` candidate `TLV70033DDCR` (unverified); `Y40` frequency unverified.
 
 ## 6. Suggested schematic skeleton
 
@@ -74,13 +75,13 @@ Measured: **68**. The extra 4 pairs are unexplained.
 |---|---|---|
 | V0-1 | Continuity on a factory bridge, pin-to-pin across the two receptacles | mating map, pair-to-pair mapping |
 | V0-2 | Same, both mating orientations | cross-mating hypothesis |
-| V0-3 | I2C scan at `0x69` / `0x50-0x57` | `U50` identity, `U60` presence |
+| V0-3 | Planned I2C scan at `0x69` / `0x20-0x27` / `0x70-0x77` / `0x50-0x57` (none detected yet!) | Test `U50` / `U60` hypotheses |
 | V0-4 | Backside photo of `102-D24403` | AC coupling location |
 
 ## 8. 中文摘要
 
 - 已测：230 针的电气分类；68 个差分对已在 `pairs.csv` 中逐对给出（P/N 按 `SIG_A` / `SIG_B` 命名）。
-- 未测：lane 顺序、极性、两条 link 的归属、边带协议、AC 耦合位置、`U50` / `U60` 身份。
+- 未测：lane 顺序、极性、两条 link 的归属、边带协议、AC 耦合位置、`U50` / `U60` / `U40` 真实型号及 `Y40` 频率（`D24401` 确认 `U60` 已贴装但身份完全未知；`0x69` 与 `0x50–0x57` 均仅为计划探测地址）。
 - 画板建议：先用 `pairs.csv` 建连接器符号，`link` / `lane` / 极性留空并标 `TODO`，不要按本文假设填死网络名。
 - 风险点：若按未验证的 lane 顺序画死，板子做出来要改的是走线，不是固件。
 

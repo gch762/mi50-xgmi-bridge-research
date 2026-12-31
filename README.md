@@ -40,13 +40,17 @@ This repository covers the **hardware** side only: the 230-pin xGMI / Infinity F
 
 ---
 
-## Open Hypotheses (unverified)
+## Open Hypotheses (unverified — `U50`, `U60`, `U40`, `Y40`)
 
-Nothing in this section has been confirmed on an MI50 `102-D24403` bridge. It is kept separate from the measured Stage 0 data so that no reader (human or model) mistakes a hypothesis for a fact.
+Nothing in this section has been electrically confirmed on an MI50 `102-D24401` / `102-D24403` bridge. It is kept separate from the measured Stage 0 data so that no reader (human or model) mistakes a hypothesis for a fact.
 
-- **`U50` (`TSSOP-24`) is most likely a 4-output differential clock generator** — onsemi `NB3N51054` / IDT `841S104` family: `~80–90%` on the family, based on package, position and the adjacent `25 MHz` can; `~50–70%` on it being exactly the `NB3N51054`. Evidence: the MI100 bridge carries an identically placed `U5` whose laser marking reads `NB3N51054G`, and rotating it `180°` matches the MI50 `U50` footprint. **Not yet confirmed on an MI50 bridge** — an I²C probe at `0x69`, plus a check for `~475 Ω` on `Pin 12` (`IREF`), would settle it.
+- **Confirmed reference designators & populate state (from `D24401`/`D24403` photos, see [Issue #3](https://github.com/gch762/mi50-xgmi-bridge-research/issues/3)):** Left-side cluster contains **`U40`** (`SOT-23-5`), **`U50`** (`TSSOP-24`, laser marking unreadable), **`U60`** (`SC-70-5`, **physically populated — not DNP**), and **`Y40`** (crystal/oscillator footprint; **frequency unverified**).
+- **`U50` (`TSSOP-24`) — inferred candidates (unverified on MI50):**
+  - **Primary hypothesis (~80–90% family, ~50–70% exact part):** 4-output differential clock generator (`100 MHz` HCSL/LVDS) — **`NB3N51054DTR2G`** (onsemi, active, no encrypted firmware; preferred) or **`841S104EGILF`** (Renesas/IDT, active; `-02` variants EOL). **Basis:** `MI100` bridge `U5` capture (`mi100-bridge-u5-macro-blurry.jpg`), where `NB3N5 / 1054G` is faintly legible, and rotating it `180°` matches the MI50 `U50` / `Y40` placement. **Key checks to confirm/falsify:** `Pin 12 = IREF` (`475 Ω ±1%` to GND), `VDD = 4/10/17/22`, `VDDA = 14`, `VSS = 3/9/11/13/16`, `XTAL = 18/19`, `SCLK/SDATA = 20/21`, outputs `1/2, 5/6, 7/8, 23/24`, **7-bit I²C `0x69`** (`0xD2/0xD3`). *Open tension:* `F-K6/K7` (`P11/P13`, `Class D`) is the only DC-open pair in `k = 1–12` (1 pair per card = 2 outputs total, not 4), and the `7×2` passive bank sits near `Pins 12→~6` rather than right beside `1/2, 23/24`.
+  - **Alternative unverified `U50` candidates** (kept until ruled out by `Pin 12` / I²C / macro): `TCA9535PWR` (I/O expander, `0x20–0x27`), `TCA9548APWR` (I²C mux, `0x70–0x77`), `SN74LVC8T245PW` (level shifter), `SN74CBT3384APW` (bus switch), or `LPC804M101JDH24` (MCU).
+- **`U60` (`SC-70-5`) — populated, identity completely unknown:** There is **no measurement** behind any claim that `U60` is an EEPROM or a mandatory validation/auth device. The `0x50–0x57` I²C range appears in this project **strictly as a planned probe range**, not a detected response. Unverified package-compatible candidates only: **`24AA02T-I/LT`** (small I²C EEPROM, `0x50–0x57`), **`SN74LVC1G125DCKR`** (single bus buffer), or **`TPS3801`** (voltage supervisor/reset).
+- **`U40` (`SOT-23-5`) — unverified:** Candidate is a 3.3 V LDO such as **`TLV70033DDCR`** (`1=IN, 2=GND, 3=EN, 4=NC, 5=OUT`) or a small load switch.
 - **`68` differential pairs versus the `64` needed for two 16-lane links** — still unexplained. These 4 extra pairs are the largest open question in the Stage 0 data, and they are also what makes a 4-card topology electrically plausible.
-- **`U60` (`SC-70-5`) is unidentified.** Any claim that it is an EEPROM, or a mandatory validation device, is speculation. There is **no measurement behind it**: the `0x50–0x57` I²C range appears in this project only as a *planned* probe address.
 
 ---
 
@@ -56,17 +60,18 @@ Nothing in this section has been confirmed on an MI50 `102-D24403` bridge. It is
 | :--- | :--- |
 | GPU | AMD Instinct MI50 (Vega 20, `gfx906`, `215-0914174`) — `MI60` is **unverified**, do not assume pin compatibility |
 | Main Card PCB | `109-D16387-10_02` (Model: `D163`), on-card connector designator `xGMI_CON1`, SerDes fanout under `U1` |
-| Reference Bridge | `102-D24403` (P/N `102D2440300 000001`, Model `D244`, 2-slot) |
-| Matching Receptacle | **Amphenol ICC Slim Cool Edge `SET023023101011`** (0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm mounting ears) |
+| Reference Bridge | `102-D24403` (blue shroud, Radeon Pro VII, `MODEL: D244`, `2007`) and `102-D24401` (black shroud, MI50/MI60, `P/N 102D2440100 000001`, `MODEL: D244`, `1910`; both share UL `E154871` and KC `R-R-ATI-102-D24401`, visually identical IC layout — subtle BOM/strap/firmware differences not yet ruled out electrically) |
+| Matching Receptacle | **Amphenol ICC Slim Cool Edge `SET023023101011`** (0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm mounting ears — verify ear/peg details against the [customer drawing](#connector-compatibility-read-this-before-buying-anything)) |
 | Rated Link Bandwidth | `2 x 100 GB/s` bidirectional (~23–25 Gbps/lane theoretical) |
-| Search aliases (same parts, other spellings) | `102-D24403`, `102D24403`, `102D2440300 000001`, `D244`, `109-D16387-10_02`, `D163`, `215-0914174`, `gfx906`, `MI50`, `MI60 (unverified)`, `SET023023101011`, `xGMI_CON1`, `U50`, `U101`, `R127`, `R128`, `R142`, `TP4004` |
-| Reference designators seen | `U1` (main SerDes die/package), `U50` (TSSOP-24 on `102-D24403`), `U101`/`R142` (front `k=1–2`), `R127`/`R128` (back `k=1–12`), `TP4004` (near the `230`-pin end) |
+| Search aliases (same parts, other spellings) | `102-D24403`, `102D24403`, `102D2440300 000001`, `102-D24401`, `102D24401`, `102D2440100 000001`, `D24401`, `D24403`, `D244`, `109-D16387-10_02`, `D163`, `215-0914174`, `gfx906`, `MI50`, `MI60 (unverified)`, `SET023023101011`, `xGMI_CON1`, `U40`, `U50`, `U60`, `Y40`, `U101`, `R127`, `R128`, `R142`, `TP4004` |
+| Reference designators seen | `U1` (main SerDes die/package), `U40`/`U50`/`U60`/`Y40` (`D24401` left-side cluster: `SOT-23-5`, `TSSOP-24`, populated `SC-70-5`, crystal/oscillator footprint), `U101`/`R142` (front `k=1–2`), `R127`/`R128` (back `k=1–12`), `TP4004` (near the `230`-pin end) |
 
 ### Connector compatibility (read this before buying anything)
 
 - **Compatible:** any connector that is **0.65 mm pitch, 75 + 40 keyed, 230-pin** — the known-good part is **Amphenol ICC Slim Cool Edge `SET023023101011`** (1.60 mm card thickness, 3.74 mm mounting ears).
 - **NOT compatible:** **0.60 mm pitch** `SFF-TA-1002` and the common **0.60 mm OCP / EDSFF** connector family, and the **NVIDIA 0.60 mm 124-pin NVLink** bridge connector. The pitch mismatch accumulates to several millimetres across 115 pins per side, so these cannot be adapted on a multi-layer high-speed PCB.
 - **Caveat on the word "EDSFF":** do not use "EDSFF is incompatible" as a blanket statement. Some distributor catalogue text for `SET023023101011` also mentions `SFF-TA-1034` / `EDSFF` wording. The hard incompatibility is the **0.60 mm pitch OCP / `SFF-TA-1002` family and the 0.60 mm 124-pin NVLink connector**; the deciding numbers are **0.65 mm pitch, 75 + 40 keying, 230 pins, 1.60 mm board**.
+- **Public customer drawing (`C SET02302310101X`, rev. 6, April 2017 — linked, not redistributed):** Thanks to [@CELIANVF](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4) for locating publicly hosted distributor copies: [DigiKey](https://media.digikey.com/pdf/Data%20Sheets/Amphenol%20PDFs/SET02302310101X-6.pdf) · [Unikeyic](https://www.unikeyic.com/media/datasheet/e9/fb/a4af/e9/81c838e53b248b100947032f3625e30a.pdf) · [Suntronic](https://www.suntronic.org/datasheet/48/SET023023101011.pdf). *(Amphenol confidentiality notice forbids redistribution, so the PDF itself is not committed here.)* Reported highlights from Issue #4 (verify directly on the PDF before fab): `0.65 mm` pitch, `230` pins (`115/row`, `40+75`), keying `3.92 mm` (`2.125 + 1.800`), row face-to-face `4.32 mm`, recommended footprint pad `0.40 ± 0.025 mm`, total length `92.80 mm` (ref. `93.80`), `Key → left end 28.70 +0.05 mm`, `Key → right pin 51.45 +0.05 mm` (other view `52.50 +0.05` — **pending page-2 verification against STEP peg `(52.5, -1.0)`**), mating-card pin height `2.85 +0.03 mm`, `0.76 µm Au` (`-1` suffix), `0.5 A/pin`, `6` standoffs, `UL94-V0`.
 
 ---
 
@@ -85,9 +90,10 @@ Nothing in this section has been confirmed on an MI50 `102-D24403` bridge. It is
   - Therefore, series AC coupling caps are either **on the backside of `102-D24403`**, or the link is **DC-coupled**.
 - **`68` vs. `64` pairs anomaly:**
   - Two 16-lane bidirectional links require `2 x (16 TX + 16 RX) = 64` pairs. We measured **`68` pairs** (`34` per side = **+2 extra pairs per face**), and the keying notch splits them `21 + 13` (not `16 + 16`). Whether the extra pairs are forwarded clock, redundancy/spare, or sideband is **TBD**.
-- **Reference bridge `U50` observation (from public listing photos):**
-  - On `102-D24403` (both receptacles oriented identically: long bank left, notch + short bank right), the main IC on the left near `k=1..12` is a **24-pin TSSOP-24 / SSOP-24** (`12+12`, silkscreen appears to read `U50`, exact marking TBD) flanked by dense resistor/cap arrays and a 5/6-pin SOT package.
-  - That footprint looks much more like a level shifter, bus switch/buffer, I²C mux / I/O expander (addresses to probe: `0x20–0x27`, `0x70–0x77`, plus `0x50`), power sequencing glue, or small MCU than a typical 3–8 pin crypto auth IC.
+- **Reference bridge `U40`/`U50`/`U60`/`Y40` observation (from `D24401`/`D24403` photos, see [Issue #3](https://github.com/gch762/mi50-xgmi-bridge-research/issues/3) & [source Bilibili post](https://m.bilibili.com/opus/1176695321174999048)):**
+  - On both black `D24401` (`P/N 102D2440100 000001`, `1910`) and blue `D24403` (`2007`) — which share `MODEL: D244`, UL `E154871`, and KC `R-R-ATI-102-D24401` — both receptacles sit identically oriented (long bank left, notch + short bank right). The left-side IC cluster near `k=1..12` resolves four designators: **`U40`** (`SOT-23-5`), **`U50`** (`TSSOP-24`, `12+12`, laser marking still unreadable), **`U60`** (`SC-70-5`, **physically populated — not DNP**, identity unknown), and **`Y40`** (crystal/oscillator footprint, frequency unverified), flanked by dense passive arrays.
+  - On the same post, a blue `D24403` mounted on `2× MI50 32G` (flashed/recognized as `Radeon Pro VII`, `Pro 25.Q4` Win11 driver) brings up `GPU 0 (Link 0)` / `GPU 1 (Link 0)` in Windows Task Manager (`GPU-Z CrossFire: Disabled (Available)`), confirming the physical `Link 0` handshake works — FurMark/3DMark/Windows LLM paths show no gain because xGMI is a GPU↔GPU P2P interconnect, not unified Windows VRAM pooling.
+  - That footprint strongly favors a clock generator, level shifter, bus switch/buffer, I²C mux / I/O expander, power-sequencing glue, or small MCU over a 3–8 pin crypto auth IC (see [*Open Hypotheses*](#open-hypotheses-unverified--u50-u60-u40-y40) for inferred candidates and planned probe addresses `0x69`, `0x20–0x27`, `0x70–0x77`, `0x50–0x57`).
 - **Note on prior assumptions ruled out:**
   - Back-side `~0.274 V` is a symmetric kΩ-level common network, **not** a low-Vf diode or a hard-wired 50 Ω DC termination.
   - Polarity (`P` vs `N`) inside each differential pair **cannot** be distinguished by power-off multimeter readings; `pinout_230.csv` labels them `SIG_A` / `SIG_B` instead of assuming `P/N`.
@@ -164,9 +170,9 @@ They are **not** on the MI50 card. Every one of the 68 high-speed fingers reads 
 
 Two 16-lane bidirectional links need `2 × (16 TX + 16 RX) = 64` pairs, but the sweep found **34 pairs per face = 68 total**, and the keying notch splits the long/short banks `21 + 13` instead of `16 + 16`. The extra 2 pairs per face are **unidentified**: candidates are a forwarded clock, spare/redundancy lanes, or sideband signalling. There is no measurement yet that separates these hypotheses, so treat any claim about the extra pairs as **unverified**.
 
-### Is 102-D24403 passive or active, and what is the U50 IC?
+### Is 102-D24403 / 102-D24401 passive or active, and what are U50 / U60?
 
-It is **not provably passive**. Public listing photos show a **24-pin TSSOP-24 / SSOP-24** device silkscreened `U50` (exact marking unread), flanked by dense resistor/capacitor arrays and a 5/6-pin SOT package, next to the `k = 1–12` sideband pins. That footprint fits a level shifter, bus buffer, I²C mux / I/O expander (probe candidates `0x20–0x27`, `0x70–0x77`, `0x50`), power-sequencing glue, or a small MCU far better than a 3–8 pin crypto/auth chip. Until someone photographs the laser marking, `U50`'s exact part number and function remain **TBD**; a stronger lead is recorded under *Open Hypotheses*.
+It is **not provably passive**. The sharper black `D24401` photo ([Issue #3](https://github.com/gch762/mi50-xgmi-bridge-research/issues/3)) shows four silkscreened positions near `k = 1–12`: **`U40`** (`SOT-23-5`), **`U50`** (`TSSOP-24`, laser marking unreadable), **`U60`** (`SC-70-5`, **populated — not DNP**), and **`Y40`** (crystal/oscillator footprint, frequency unverified). That cluster fits a clock generator, level shifter, bus buffer, I²C mux / I/O expander, power-sequencing glue, or small MCU far better than a 3–8 pin crypto/auth chip. Until someone photographs the laser markings or probes the bus, exact part numbers remain **TBD**; inferred candidates (leading: `U50` = `NB3N51054` / `841S104`; `U60` unidentified — `24AA02T` / `SN74LVC1G125` / `TPS3801` unverified) are listed under [*Open Hypotheses*](#open-hypotheses-unverified--u50-u60-u40-y40).
 
 ### How can I help if I own a 102-D24403 (working or broken)?
 
@@ -191,23 +197,25 @@ Author's own captures of an **MI100** bridge board - not the MI50 bridge. They
 establish the family relationship and the mechanical layout; they do not replace
 an MI50 specimen.
 
-![MI100 bridge PCB, underside: one large centre mounting hole plus two flanking holes, U5 TSSOP-24 at the right edge, U6 at the top, U2 marked 1.5T, dense 0201 arrays along both long edges](docs/images/mi100-bridge-board-mounting-holes.jpg)
+![MI100 bridge PCB, underside: one large centre mounting hole plus two flanking holes, U5 TSSOP-24 at the right edge showing NB3N5 / 1054G, U6 above, U2 next to 4R7 inductor, small passive clusters](docs/images/mi100-bridge-board-mounting-holes.jpg)
 
 - `docs/images/mi100-bridge-board-mounting-holes.jpg` - underside of the bridge PCB:
   one large centre mounting hole with two flanking holes, `U5` (`TSSOP-24`) at the
-  right edge, `U6` near the top, `U2` marked `1.5T`, and dense `0201` arrays along
-  both long edges.
-- `docs/images/mi100-bridge-u5-macro-blurry.jpg` - the same `U5` at higher
-  magnification; the laser marking is **not** legible in this capture.
+  right edge, `U6` near the top, `U2` beside the `4R7` inductor, and surrounding
+  decoupling/passive arrays *(not confirmed as series xGMI AC-coupling caps — the
+  card-to-bridge DC-coupling question remains open)*.
+- `docs/images/mi100-bridge-u5-macro-blurry.jpg` - zoomed crop of the same `U5`:
+  despite the historical filename, **`NB3N5 / 1054G`** (onsemi `NB3N51054G`) is
+  faintly legible (bottom lot/date line remains soft).
 
 Both images are the author's own and licensed `CC BY-SA 4.0`.
 
 ## Major Open Questions
 
 1. **Lane mapping / swizzle / dual-link boundary:** Is the main array straight-through (`Card A Front(k) <-> Card B Back(k)`), or is there lane reversal, local swizzle, or Link 0/1 crossover? What are the extra 2 pairs per side (`68` vs. `64`)?
-2. **TX / RX assignment & AC coupling:** Which face is TX vs. RX (confirmable by powered-on bias/scope probing, though passive cross-face straight-through wiring works symmetrically either way), and does `102-D24403` carry series AC-coupling caps on its back side?
-3. **Sideband protocol & `U50`:** Exact part number and role of `U50` (TSSOP-24) and the adjacent SOT-5/6 part (leading candidate: a 4-output differential clock generator, `NB3N51054`; see *Open Hypotheses*); functions/voltages (1.8 V vs. 3.3 V) of `k=1–12`.
-4. **Remaining Stage 0 measurements:** Full per-pair `SIG_A↔SIG_B` resistance sweep across `L8–L21` and `S4–S13`; resistances on `A'`, `C` (fixed polarity), `D` (`20 MΩ`), and `E`; exact dual-slot center-to-center pitch and total board length (with `SET023023101011` mounting ears vs. 100 mm budget-fab limit).
+2. **TX / RX assignment & AC coupling:** Which face is TX vs. RX (confirmable by powered-on bias/scope probing, though passive cross-face straight-through wiring works symmetrically either way), and does `102-D24403` / `102-D24401` carry series AC-coupling caps on its back side?
+3. **Sideband protocol, `U50`, `U60`, `U40`, `Y40`:** Exact part numbers and roles of `U50` (`TSSOP-24`, leading candidate `NB3N51054` / `841S104`), `U60` (`SC-70-5`, populated, unidentified), `U40` (`SOT-23-5`), and `Y40` frequency (see [*Open Hypotheses*](#open-hypotheses-unverified--u50-u60-u40-y40)); functions/voltages (1.8 V vs. 3.3 V) of `k=1–12`.
+4. **Remaining Stage 0 measurements & connector drawing cross-check:** Full per-pair `SIG_A↔SIG_B` resistance sweep across `L8–L21` and `S4–S13`; resistances on `A'`, `C` (fixed polarity), `D` (`20 MΩ`), and `E`; confirm `SET02302310101X` rev. 6 page-2 peg details (`51.45` vs. `52.50`, round vs. oval slot, ear tabs) plus factory `D244` receptacle pitch and PCB outline.
 
 ---
 
@@ -281,8 +289,8 @@ Although Amphenol **`SET023023101011`** remains the confirmed compatible mating 
 ## Planned Roadmap
 
 - **Stage 1 (`$0`):** Finish `L8–L21` / `S4–S13` intra-pair resistance sweep, photograph `k=1–12` pin-1/pin-2 ends + IC markings, collect Linux dual-card baseline (`dmesg`, `/sys/class/drm/card*/device/xgmi_*`, `amd-smi xgmi`, `amd-smi metric --xgmi-err`), and optionally X-ray a bare MI50 PCB to inspect fanout under `U1`.
-- **Stage 2 (Low-cost probe):** 2-layer staggered **P50 pogo-pin breakout** covering `k=1–15` (~9.1 mm span, 3 staggered rows at 1.95 mm pitch) + 3D-printed edge clamp; powered-on voltage, I²C/SMBus capture, and `L1` DC bias / scope checks.
-- **Stage 3 (V1 Experimental 6-layer bridge):** Straight-through cross-face main array (`A_back <-> B_front` on connector-side outer layer, `A_front <-> B_back` on opposite outer layer to eliminate through-hole via stubs), **0201 series pads** on every differential pair (populate `100 nF` first, swap to `0 Ω` if needed), and **`k=1–12` broken out to 2.54 mm headers** for external jumper/MCU testing.
+- **Stage 2 (Low-cost probe — current WIP direction):** Temporary passive clamped 4-layer FPC (`V1-FPC`, `Row 1` straight + `Row 2` reversed) paired with an external 2-layer FR-4 control/probe board (`V1-CTRL` + `SUB-3/4` `1.0 mm 12P` ZIF strips) — supersedes the earlier staggered `P50` pogo-pin concept — for single-ended `230`-pin sweeping, powered-on `k=1–12` voltage checks, and I²C capture (`0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57` planned). *(See [WIP Experimental Test Rig](#wip-experimental-test-rig-v1--untested-do-not-fab); not finalized even as a test rig.)*
+- **Stage 3 (6-layer rigid bridge returning to `SET023023101011`):** Once Stage 1 settles lane order, `U50`, `U60`, and AC/DC coupling, verify the `C SET02302310101X` rev. 6 footprint (pad `0.40 ± 0.025 mm`, peg `51.45` vs. `52.50`, mounting ears) and build a straight-through cross-face 6-layer hard bridge with `0201` series pads (populate `100 nF` or `0 Ω` as proven) and `k=1–12` breakout/clock support.
 - **Stage 4 (Once verified):** Tune SI for 23–25 Gbps (taking layout inspiration from [`Open-NVHS-Bridge`](https://github.com/xrosslink-labs/Open-NVHS-Bridge) — thinner 1.2 mm 6-layer controlled-impedance stackup, VIPPO/antipads, glass-weave skew mitigation, dense GND stitching), publish complete KiCad project & BOM, and explore 3-slot / 4-GPU ring (`Link 0`/`Link 1` split) options.
 
 ---

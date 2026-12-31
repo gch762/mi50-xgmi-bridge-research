@@ -8,13 +8,31 @@
 > hardware; anything unmeasured is explicitly marked TBD.
 
 Key identifiers: AMD Instinct MI50 (Vega 20, gfx906, 215-0914174), main card
-PCB 109-D16387-10_02 (Model D163), reference xGMI bridge 102-D24403
-(P/N 102D2440300 000001, Model D244, 2-slot), mating receptacle Amphenol ICC
-Slim Cool Edge SET023023101011 (0.65 mm pitch, 75+40 keyed, 230-pin SMT,
-1.60 mm card thickness), on-card connector designator xGMI_CON1, component
-references U1, U50, U101, R127, R128, R142, TP4004.
+PCB 109-D16387-10_02 (Model D163), reference xGMI bridges 102-D24403 (blue
+shroud, Radeon Pro VII, MODEL D244, 2007) and 102-D24401 (black shroud,
+MI50/MI60, P/N 102D2440100 000001, MODEL D244, 1910; both share UL E154871
+and KC R-R-ATI-102-D24401), mating receptacle Amphenol ICC Slim Cool Edge
+SET023023101011 (0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card
+thickness; customer drawing C SET02302310101X rev. 6 linked via DigiKey in
+Issue #4, PDF not redistributed), on-card connector designator xGMI_CON1,
+component references U1, U40, U50, U60, Y40, U101, R127, R128, R142, TP4004.
 MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
 199-999764 are unverified.
+
+## Open hypotheses (unverified on MI50 bridges)
+
+- D24401 left-side silkscreens confirmed populated (Issue #3): U40 (SOT-23-5),
+  U50 (TSSOP-24, marking unreadable), U60 (SC-70-5, populated, not DNP), Y40
+  (crystal/oscillator footprint, frequency unverified).
+- U50 candidates (unverified): leading 4-output diff clock generator
+  NB3N51054DTR2G / 841S104EGILF (~80-90% family / ~50-70% exact, based on
+  MI100 U5 capture showing NB3N5 / 1054G; check Pin 12 = 475 ohm & planned
+  I2C 0x69); alternatives TCA9535PWR (0x20-0x27), TCA9548APWR (0x70-0x77),
+  SN74LVC8T245PW, SN74CBT3384APW, LPC804M101JDH24.
+- U60 (SC-70-5, unidentified): no measurement supports EEPROM/auth claims;
+  0x50-0x57 is a planned probe range only. Unverified package-compatible
+  candidates: 24AA02T-I/LT, SN74LVC1G125DCKR, TPS3801.
+- U40 (SOT-23-5, unverified): TLV70033DDCR 3.3 V LDO or load switch.
 
 ## Confirmed (Stage 0, power-off multimeter, all 230 fingers)
 
