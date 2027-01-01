@@ -18,7 +18,7 @@
 1. **只接了一半针脚**：单片仅连 `115 / 230` 针（`卡 0 背 ↔ 卡 1 正`）；完整双向需要两片一内一外。
 2. **线序与极性仍未证实**：Issue #2 仍无原厂桥通断回传；直连（R1）、整段倒序（R2）、局部重排及 `P/N` 极性都未排除，**勿默认 xGMI 自动翻转极性**。
 3. **时钟与耦合盲区**：同族 MI100 桥照片已实锤 `NB3N51054G`（4 路 `100 MHz` 时钟，`I²C 0x69`），而 MI50 原桥背面有无 `0201` AC 耦合电容、`U60`（`SC-70-5`）真实身份均未证实。
-4. **阻抗盲飞 + 端头反射**：`w=0.080 / s=0.120 mm` 在 `0.20 mm` 4 层 FPC 上若为 `h=25–50 µm` 粗估 `Zdiff ≈ 66–93 Ω`（**非实测/非场解算**），且需选 **`1/3 oz`**（`0.080 mm` 低于 `1/2 oz` 常规最小线宽 `3.5 mil`）；`4.40 mm` 压接铜指在 `12.5 GHz` 下电长度约 `0.30 λ` 容性突变明显。
+4. **阻抗盲飞 + 端头反射**：`w=0.080 / s=0.120 mm` 在 `0.20 mm` 4 层 FPC 上若为 `h=25–50 µm` 粗估 `Zdiff ≈ 66–93 Ω`（`H1=36–50 µm` 约 `78–91.5 Ω`，**均非实测/非场解算**），且需选 **`1/3 oz`**（`0.080 mm` 低于 `1/2 oz` 常规最小线宽 `3.5 mil`）；`4.40 mm` 压接铜指在 `12.5 GHz` 下电长度约 `0.30 λ` 容性突变明显。
 5. **双片弯折与软尾颈**：目标 `P = 24.0 mm` 时，**内塞片**弧长 `34.87 mm < 38.0 mm` 纯弯区，但**外包片**弧长 `40.53 mm` 会超 `2.53 mm`（吃入平直余量）；软尾减去 `5.30 mm` PI 后自由颈仅 **`3.1 mm`**，严禁硬扭直插主控板。
 
 ---
@@ -47,6 +47,8 @@
 
 ## 4. `CTRL_V12B` 简化切板与分阶段测试流程
 
+*（命名说明：`CTRL_V12B` 与本目录保留的 [`v1_ctrl_testrig`](v1_ctrl_testrig.kicad_sch) 原理图为同一块板，其中 `PA / PB` 对应原理图中的 `SUB-3 / SUB-4`。）*
+
 ![CTRL_V12B 2L FR-4 assembly and cut-lane map](../../docs/images/v1-ctrl-v12b-assembly-map.png)
 
 1. **阶段 1（低成本必做）**：沿 `X=69`、`Y=33`、`Y=67` 无铜带切出 `PA`/`PB` 两块小板，只焊 `2× C19269355` + `2× 1×12P` 排针（先焊塑壳座、查无连锡、再焊排针；严禁吊拉 `3.1 mm` 软尾颈）。
@@ -65,6 +67,6 @@
 **English-labeled diagrams:** [warning card](../../docs/images/v1-rev45-do-not-fab-warning-en.png) · [4-layer overview](../../docs/images/v1-fpc-rev45-layers-en.png) · [notch / ZIF / bend details](../../docs/images/v1-fpc-rev45-details-bend-en.png) · [1:1 fit-check](../../docs/images/v1-fpc-rev45-fit-check-en.png) · [U-bend & ZIF guide](../../docs/images/v1-fpc-rev45-mating-zif-guide-en.png) · [CTRL_V12B assembly map](../../docs/images/v1-ctrl-v12b-assembly-map-en.png)
 
 - The old **Rev 4.1** schematic (`v1_fpc_bridge_wip.kicad_sch` / `.svg`) has been **removed from `main`** (recoverable from Git history) and superseded by the **Rev 4.5** monolithic passive probe layout shown above (`90 × 80 × 0.20 mm`, `KEY_X = 60.00 mm`, `K75↔S1 = 3.925 mm`, balanced orthogonal `L4`, `2×` separate `5.30 × 13.00 mm` `0.10 mm` back PI stiffeners).
-- **Do NOT fabricate expecting working 25 Gbps xGMI:** Rev 4.5 covers only **115 / 230 pins**, has **no verified lane map / polarity / AC-vs-DC proof / `U50` / `U60`**, **uncontrolled impedance** (`~66–93 Ω` rough estimate across `h=25–50 µm`, requires `1/3 oz` copper), long `4.40 mm` finger capacitance at `12.5 GHz`, an outer-wrap bend arc (`40.53 mm`) exceeding the `38.0 mm` flat-free bend zone at `P = 24.0 mm`, and a short `3.1 mm` flex neck.
+- **Do NOT fabricate expecting working 25 Gbps xGMI:** Rev 4.5 covers only **115 / 230 pins**, has **no verified lane map / polarity / AC-vs-DC proof / `U50` / `U60`**, **uncontrolled impedance** (`~66–93 Ω` rough estimate across `h=25–50 µm`, or `~78–91.5 Ω` across `H1=36–50 µm`; requires `1/3 oz` copper), long `4.40 mm` finger capacitance at `12.5 GHz`, an outer-wrap bend arc (`40.53 mm`) exceeding the `38.0 mm` flat-free bend zone at `P = 24.0 mm`, and a short `3.1 mm` flex neck.
 - **No production Gerbers are published.** Always verify continuity with **`Ω ≤ 2 Ω`** (not buzzer mode), clamp any auto-scanner to **`≤ 1.0–1.2 V, ≤ 0.5–1.0 mA`**, run the `24M` logic analyzer on a **battery-powered laptop** after confirming `1.8 V` vs `3.3 V`, never dead-short `PRSNT#` or `R_IREF_OPT`, and **never** twist both Rev 4.5 tails directly into the `CTRL_V12B` `MAIN` ZIF row.
 - License: Docs & diagrams `CC-BY-SA-4.0`; WIP schematics `CERN-OHL-W-2.0`.

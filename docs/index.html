@@ -74,7 +74,11 @@
   }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; }
   .grid { display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin: 1.1rem 0; }
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); margin: 1rem 0; }
+  .cards figure { margin: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: .6rem; }
+  .cards figcaption { margin-top: .45rem; font-size: .85rem; color: var(--muted); text-align: center; }
   .card { border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: .95rem 1rem; }
   .card h3 { margin: 0 0 .4rem; font-size: .95rem; }
   .card p { margin: 0; font-size: .9rem; color: var(--muted); }
@@ -109,6 +113,18 @@
 </header>
 
 <main>
+
+<div class="grid" style="margin-top:1.2rem;">
+  <div class="card" style="padding:.55rem;">
+    <img src="images/v1-test-state2-dualcard-sweep-concept.jpg" alt="Early concept visualization of V1 State 2 dual-card test rig" style="width:100%;border-radius:6px;display:block;">
+    <p style="margin:.45rem .25rem .15rem;font-size:.82rem;text-align:center;"><strong>Concept:</strong> dual-card <code>P=24 mm</code> xGMI test rig</p>
+  </div>
+  <div class="card" style="padding:.55rem;">
+    <img src="images/v1-test-state1-sideband-probe-concept.jpg" alt="Early concept visualization of V1 State 1 low-speed sideband probe setup" style="width:100%;border-radius:6px;display:block;">
+    <p style="margin:.45rem .25rem .15rem;font-size:.82rem;text-align:center;"><strong>Concept:</strong> single-card sideband probe (<code>24M</code> LA)</p>
+  </div>
+</div>
+<p style="font-size:.84rem;color:var(--muted);text-align:center;margin:.2rem 0 1.2rem;"><em><strong>Concept visualizations only</strong> — AI-assisted renders, <strong>NOT</strong> real photos, <strong>NOT</strong> final Rev 4.5 geometry, <strong>NOT</strong> official AMD CAD (IC tops blank). <strong>Do NOT blind-fab</strong> — see <a href="#wip-v1">Rev 4.5 warnings</a>.</em></p>
 
 <h2>Status, what is known, and what is blocking</h2>
 <p>Every number on this page comes from a power-off diode/resistance sweep of all 230 edge fingers on a physically owned MI50 (Vega 20, <code>gfx906</code>, <code>215-0914174</code>, PCB <code>109-D16387-10_02</code>). Anything not measured is marked <code>TBD</code>.</p>
@@ -197,7 +213,7 @@
 </table>
 </div>
 
-<h2>Pin maps by segment</h2>
+<h2 id="pinmaps">Pin maps by segment</h2>
 <p>Four vector sheets generated from <code>pinout_230.csv</code>. Every pin number and class is real text, so <kbd>Ctrl</kbd>+<kbd>F</kbd> finds a pin inside the sheet.</p>
 <div class="cards">
   <figure><a href="pinmap-001-058.svg"><img src="pinmap-001-058.svg" alt="MI50 xGMI 230-pin edge map, pins 1 to 58, Stage 0 power-off diode classification" loading="lazy" width="760" height="1102"></a><figcaption>Pins 1-58</figcaption></figure>
@@ -225,11 +241,11 @@
 <h3>How can I help if I own a 102-D24403 (working or broken)?</h3>
 <p>No shipping, loaning or disassembly needed. Any single item unblocks the layout: a high-resolution backside photo, an oblique macro of <code>U50</code> and the adjacent SOT, five minutes of continuity checks on a handful of pairs, or a caliper measurement of the receptacle pitch and PCB outline. Probe points and the AC-cap caveat are listed in the repository's How You Can Help section.</p>
 
-<h2>WIP Experimental Test Rig (V1 — not tested, not finalized)</h2>
+<h2 id="wip-v1">WIP Experimental Test Rig (V1 — not tested, not finalized)</h2>
 <div class="note">
   <strong>Disclaimer:</strong> Nothing in this section is confirmed on a factory <code>102-D24403</code> or tested on powered GPUs. <strong>Even as an experimental test rig, this V1 layout is NOT finalized</strong> — stackup <code>H1</code>, clamps, ZIF/connector choices and sideband wiring may all still change. Production Gerbers are withheld until Stage 1 low-speed capture finishes. Schematics are licensed separately under <strong>CERN-OHL-W-2.0</strong> (KiCad <code>9.0.8</code> ERC: <code>0</code> errors, <code>0</code> warnings).
 </div>
-<p><strong>Why clamped 4L FPC instead of <code>SET023023101011</code> for V1 testing?</strong> Amphenol <code>SET023023101011</code> remains the confirmed mating receptacle for a final 6-layer hard bridge. V1 uses a passive clamped <code>0</code>-IC FPC strictly as a temporary exploration fixture to: (1) avoid paying for <code>2× SET023023101011</code> + SMT on every speculative lane-order spin; (2) swap straight/reversed strips and attach <code>SUB-3/4</code> probe strips or <code>SUB-1</code> via cheap <code>1.0 mm</code> ZIF tails without desoldering receptacles; and (3) bridge a custom <code>P = 24.0 mm</code> slim water-cooled spacing (vs. factory <code>40.64 mm</code>). Trade-off: looser impedance control and higher contact/reflection risk than a spring receptacle — rigid corner standoffs are mandatory, and the final hard bridge plans to return to <code>SET023023101011</code>.</p>
+<p><strong>Why clamped 4L FPC instead of <code>SET023023101011</code> for V1 testing?</strong> Amphenol <code>SET023023101011</code> remains the confirmed mating receptacle for a final 6-layer hard bridge. V1 uses a passive clamped <code>0</code>-IC <strong>Rev 4.5</strong> FPC (<code>90.0 × 80.0 × 0.20 mm</code> monolithic straight-through, 0 cuts; superseded Rev 4.1 <code>R1+R2</code> removed) strictly as a temporary exploration fixture to: (1) avoid paying for <code>2× SET023023101011</code> + SMT on every speculative lane-order spin; (2) attach <code>PA / PB</code> (<code>SUB-3/4</code>) probe strips or <code>CTRL_V12B</code> (<code>SUB-1</code> / <code>v1_ctrl_testrig</code>) via cheap <code>1.0 mm</code> ZIF tails without desoldering receptacles; and (3) bridge a custom <code>P = 24.0 mm</code> slim water-cooled spacing (vs. factory <code>40.64 mm</code>). Trade-off: looser impedance control (<code>~66–93 Ω @ h=25–50 µm</code>, <code>~78–91.5 Ω @ H1=36–50 µm</code> rough estimate) and higher contact/reflection risk than a spring receptacle — rigid corner standoffs are mandatory, and the final hard bridge plans to return to <code>SET023023101011</code>.</p>
 <p style="font-size:.9rem;"><img src="images/v1-rev45-do-not-fab-warning-en.png" alt="DO NOT BLIND-FAB warning card comparing superseded Rev 4.1 with Rev 4.5 WIP probe reference" style="width:100%;border-radius:8px;"></p>
 <div class="grid">
   <div class="card">
@@ -241,22 +257,12 @@
     <p><img src="images/v1-fpc-rev45-mating-zif-guide-en.png" alt="Cross-face U-bend topology, C19269355 bottom-contact ZIF orientation and safe bench wiring" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
   </div>
 </div>
-<div class="grid">
-  <div class="card">
-    <h3>State 1 — Early concept diagram</h3>
-    <p><img src="images/v1-test-state1-sideband-probe-concept.jpg" alt="Early concept diagram of V1 State 1 low-speed sideband probe setup" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
-  </div>
-  <div class="card">
-    <h3>State 2 — Early concept diagram</h3>
-    <p><img src="images/v1-test-state2-dualcard-sweep-concept.jpg" alt="Early concept diagram of V1 State 2 dual-card test rig" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
-  </div>
-</div>
-<p style="font-size:.86rem;color:var(--muted);"><em>Early concept diagrams above are AI-assisted visualizations (not real photos, not final Rev 4.5 geometry, not official AMD CAD; IC tops intentionally blank). Superseded Rev 4.1 schematic files were removed from <code>main</code> (recoverable from Git history).</em></p>
+<p style="font-size:.86rem;color:var(--muted);"><em>Superseded Rev 4.1 schematic files were removed from <code>main</code> (recoverable from Git history). Early AI-assisted concept renders appear in the hero banner at the top of this page.</em></p>
 <ul>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md"><strong>BUILD_TEST_GUIDE.md</strong></a> — simplified illustrated Rev 4.5 safety &amp; test guide (ZH/EN, <strong>DO NOT BLIND-FAB</strong>)</li>
   <li><a href="images/v1-fpc-rev45-details-bend-en.png">Rev 4.5 notch / ZIF / bend details (EN)</a> · <a href="images/v1-fpc-rev45-fit-check-en.png">1:1 fit-check preview (EN)</a> · <a href="images/v1-ctrl-v12b-assembly-map-en.png">CTRL_V12B assembly map (EN)</a> · <a href="images/v1-ctrl-testrig-schematic.png">V1-CTRL schematic PNG</a></li>
   <li>Chinese diagram mirrors: <a href="images/v1-rev45-do-not-fab-warning.png">warning</a> · <a href="images/v1-fpc-rev45-layers.png">layers</a> · <a href="images/v1-fpc-rev45-details-bend.png">details</a> · <a href="images/v1-fpc-rev45-fit-check.png">1:1</a> · <a href="images/v1-fpc-rev45-mating-zif-guide.png">ZIF guide</a> · <a href="images/v1-ctrl-v12b-assembly-map.png">CTRL map</a></li>
-  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip"><code>hardware/v1-experimental-wip/</code></a> — retained <code>v1_ctrl_testrig</code> KiCad 9 schematic (<code>.kicad_sch</code> + <code>.svg</code>)</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip"><code>hardware/v1-experimental-wip/</code></a> — retained <code>v1_ctrl_testrig</code> KiCad 9 schematic (<code>.kicad_sch</code> + <code>.svg</code>; same board as <code>CTRL_V12B</code>, where <code>SUB-3/4</code> = <code>PA/PB</code>)</li>
 </ul>
 
 <h2>Repository and data</h2>
@@ -296,7 +302,7 @@
       "mainEntityOfPage": "https://gch762.github.io/mi50-xgmi-bridge-research/",
       "inLanguage": "en",
       "datePublished": "2026-12-26",
-      "dateModified": "2026-12-31",
+      "dateModified": "2027-01-01",
       "author": { "@type": "Person", "name": "gch762", "url": "https://github.com/gch762" },
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "keywords": "AMD Instinct MI50, xGMI, Infinity Fabric Link, 102-D24403, 230-pin, SET023023101011, gfx906, Vega 20, pinout, reverse engineering, KiCad",

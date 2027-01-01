@@ -20,12 +20,12 @@ These hardware schematics and notes are licensed separately under **`CERN-OHL-W-
 | :--- | :--- | :--- |
 | [`BUILD_TEST_GUIDE.md`](BUILD_TEST_GUIDE.md) | **START HERE — Simplified illustrated safety & test guide (ZH/EN)** for **Rev 4.5** monolithic passive probe (`90 × 80 × 0.20 mm`, `KEY_X = 60.00 mm`, `K75↔S1 = 3.925 mm`, balanced orthogonal `L4`, `2×` separate `5.30 × 13.00 mm` `0.10 mm` back PI stiffeners) + **`CTRL_V12B`** cut-lane / `C19269355` bottom-contact ZIF warnings. **Do NOT blind-fab expecting 25 Gbps xGMI.** | Docs / PNGs |
 | *(removed)* | Old **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` removed from `main` to prevent accidental fabrication (recoverable from Git history). | Removed |
-| [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg) | 2-layer `1.60 mm` FR-4 4-in-1 bench control & debug rig (`100 × 100 mm`): `4× 12P` bottom-contact flip-lock ZIF breakouts (`SUB-1`), unconfirmed `U50` clock-gen placeholder + `4×` universal termination banks (`0 Ω/33 Ω`, `DNP/49.9 Ω`, `100 nF/0 Ω`), `U40` 3.3 V LDO + safe `1 kΩ / 10 kΩ` `PRSNT#` pull-down header, `U60` (`DNP`), `SUB-2` universal `TSSOP-24` breakout (`DNP`), and `SUB-3/4` `12P` logic-analyzer probe strips. | `0` errors, `0` warnings |
+| [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg) | 2-layer `1.60 mm` FR-4 4-in-1 bench control & debug rig (`100 × 100 mm`, referred to as **`CTRL_V12B`** in the assembly map / guide, where `SUB-3/4` = `PA/PB`): `4× 12P` bottom-contact flip-lock ZIF breakouts (`SUB-1`), unconfirmed `U50` clock-gen placeholder + `4×` universal termination banks (`0 Ω/33 Ω`, `DNP/49.9 Ω`, `100 nF/0 Ω`), `U40` 3.3 V LDO + safe `1 kΩ / 10 kΩ` `PRSNT#` pull-down header, `U60` (`DNP`), `SUB-2` universal `TSSOP-24` breakout (`DNP`), and `SUB-3/4` `12P` logic-analyzer probe strips. | `0` errors, `0` warnings |
 
 ### Measured Facts vs. Unverified Hypotheses
 
 - **Grounded in Stage 0 measurements:** `230P` pin classes (`A`, `B`, `A'`, `A_iso`, `C`, `D`, `E`, `GND`), `0.325 mm` front/back stagger, zero on-card series AC caps on the 68 high-speed pairs, and `1.0 mm 12P` bottom-contact ZIF mechanical fanout.
-- **Unverified hypotheses (DO NOT assume confirmed):** `U50 = NB3N51054DTR2G / 841S104`, `I²C 0x69`, `CLK0–CLK3` assignment to `F-K6/K7`, `PRSNT#` / `RESET#` roles, `U60` identity, exact lane ordering (`Row 1` vs `Row 2` vs swizzle), and the `2D` Laplace impedance estimate (`W = 0.080 / S = 0.120 mm → 78–91.5 Ω @ H1 = 36–50 µm`, **not** fab-measured).
+- **Unverified hypotheses (DO NOT assume confirmed):** `U50 = NB3N51054DTR2G / 841S104`, `I²C 0x69`, `CLK0–CLK3` assignment to `F-K6/K7`, `PRSNT#` / `RESET#` roles, `U60` identity, exact lane ordering (`straight` / `reversed` / `swizzle`), and analytical impedance estimates (`w = 0.080 / s = 0.120 mm → ~66–93 Ω @ h = 25–50 µm`, or `~78–91.5 Ω @ H1 = 36–50 µm`; **not** fab-measured or field-solved).
 
 ### Safety Warnings
 
@@ -47,6 +47,6 @@ These hardware schematics and notes are licensed separately under **`CERN-OHL-W-
 
 - **[`BUILD_TEST_GUIDE.md`](BUILD_TEST_GUIDE.md)**：**优先必看——Rev 4.5 简化图文防踩坑手册**（包含 `Rev 4.1 → Rev 4.5` 警示对比卡、四层与缺口/软尾/弯折图、U 弯跨面方向与 `C19269355` 底接防反图、`CTRL_V12B` 切板装配图与分阶段测试流程）。
 - *（旧版 **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` 已从 `main` 当前目录删除以防误打样，如需追溯请查阅 Git 历史；现行结构参考见 `BUILD_TEST_GUIDE.md`。）*
-- [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg)：2 层 `1.60 mm` FR-4 四合一电控测试板原理图（`100 × 100 mm`：`4× 12P` 下接翻盖 ZIF 转 `2×6P`、`U50` 假设占位时钟发生器与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60` 与 `SUB-2 TSSOP-24` 转接板默认 DNP、`SUB-3/4` 抓包点测小条）。
+- [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg)：2 层 `1.60 mm` FR-4 四合一电控测试板原理图（`100 × 100 mm`，即装配图与手册中的 **`CTRL_V12B`**，其中 **`SUB-3/4` = `PA/PB`**：`4× 12P` 下接翻盖 ZIF 转 `2×6P`、`U50` 假设占位时钟发生器与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60` 与 `SUB-2 TSSOP-24` 转接板默认 DNP、`SUB-3/4` 抓包点测小条）。
 
-两份原理图均通过 **KiCad `9.0.8` `kicad-cli sch erc`（`0` 错误、`0` 警告）**；所有未实锤信号名（`NB3N51054`、`0x69`、`CLK`、`PRSNT#`）及 `85 Ω`（`78–91.5 Ω` 拉普拉斯估算）均已显式标注为假设/待核实。
+当前保留的 **`v1_ctrl_testrig`** 原理图已通过 **KiCad `9.0.8` `kicad-cli sch erc`（`0` 错误、`0` 警告）**（旧版 `v1_fpc_bridge_wip` 已移出 `main`）；所有未实锤信号名（`NB3N51054`、`0x69`、`CLK`、`PRSNT#`）及解析阻抗估算（`w=0.080/s=0.120 mm`：`h=25–50 µm` 粗估 `~66–93 Ω`，`H1=36–50 µm` 粗估 `~78–91.5 Ω`，**均非板厂实测/场解算**）均已显式标注为假设/待核实。

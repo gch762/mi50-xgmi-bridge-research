@@ -1,6 +1,14 @@
-# AMD Instinct MI50 xGMI（230-pin）桥接板逆向研究 `[WIP]`
+# AMD Instinct MI50 xGMI（230-pin）桥接板逆向研究
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [简体中文](README.zh-CN.md) · **`阶段 0 完成 · WIP`** · **`230 脚全测`** · **`82 GND / 68 对差分`** · **`CC-BY-SA-4.0`** · [**`求助 Issue (4)`**](https://github.com/gch762/mi50-xgmi-bridge-research/issues)
+
+> **快速导航：** [给画板的人](#给画板的人先看这里) · [矢量引脚图 (Pages)](https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps) · [MI100 实拍](#实拍照片2026-12-28) · [Rev 4.5 防踩坑手册](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) · [如何帮忙](#如何帮忙)
+
+| 概念示意：双卡 `P=24 mm` xGMI 联调治具 *(WIP)* | 概念示意：单卡低速边带点测（`24M` 抓包） |
+| :---: | :---: |
+| ![早期概念示意图：双卡 xGMI FPC 联调治具](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) | ![早期概念示意图：单卡低速边带点测](docs/images/v1-test-state1-sideband-probe-concept.jpg) |
+
+<p align="center"><em><strong>仅为概念示意图</strong> —— AI 辅助棚拍可视化，<strong>不是</strong>实物焊装照片、<strong>不是</strong>现行 Rev 4.5 单片结构、<strong>不是</strong> AMD 原厂图纸（芯片顶面刻意留白）。<strong>请勿盲目打样</strong>，详见下方 <a href="#wip-实验性测试方案v1--未实测请勿投产">Rev 4.5 安全警示</a>。</em></p>
 
 **状态：阶段 0 已完成，WIP（进行中）。** 本文所有数字都来自本人持有的硬件实测（断电二极管/电阻全扫 230 根金手指），任何尚未测量的项目均显式标注 `TBD`。
 
@@ -28,6 +36,8 @@
 | [`pinout_230.csv`](pinout_230.csv)：每针分类与二极管压降 | 两条 link 的归属划分 |
 | [`NETS.md`](docs/NETS.md)：连接模型与未知项清单 | AC 耦合位置、`U50` / `U60` 身份 |
 | [`SIDEBAND.md`](docs/SIDEBAND.md)：12 根边带针的实测值，不含任何信号名 | 任何功能命名（在位/复位/时钟/总线） |
+
+**矢量引脚图（支持 `Ctrl+F` 搜索）：** [1–58 脚](docs/pinmap-001-058.svg) · [59–116 脚](docs/pinmap-059-116.svg) · [117–174 脚](docs/pinmap-117-174.svg) · [175–230 脚](docs/pinmap-175-230.svg)（亦在 [GitHub Pages](https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps) 集中展示）。
 
 建议流程：先用 `pairs.csv` 建 230P 连接器符号，`link` / `lane` / 极性一律留 `TODO`，
 AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。
@@ -155,6 +165,9 @@ AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。
 
 ## 常见问题（FAQ）
 
+<details>
+<summary><strong>展开 6 条常见问题</strong>（公开引脚定义、母座兼容性、AC 电容位置、68 vs 64 对、U50/U60、如何帮忙）</summary>
+
 ### MI50 的 xGMI 桥（102-D24403）有公开引脚定义吗？
 
 没有。就目前检索结果，`102-D24403`（含 `102D24403` / `D244` 等写法）没有公开的引脚图、原理图或 KiCad 设计，这也是本仓库存在的原因。这里公开的是 **MI50 一侧全部 230 根金手指的断电万用表实测图**及其电气分类；桥板侧的“哪个脚接到哪个母座针、以什么顺序”仍为 **TBD**。
@@ -179,9 +192,14 @@ AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。
 
 不需要寄、不需要借、不需要拆。以下任意**一项**就能推进 KiCad 布局：一张背面高清照片；一张 `U50` 与旁边 SOT 的斜拍微距；5 分钟通断测量（几对差分 + `k=1–12`）；或用卡尺量一下母座中心距与 PCB 外形。具体点位（含“若桥上有串联隔直电容该怎么下笔”）见 [如何帮忙](#如何帮忙)，每项都对应一个可直接发布的 issue 标题。
 
+</details>
+
 ---
 
 ## 照片清单（请提供本人实拍）
+
+<details>
+<summary><strong>展开贡献者推荐拍摄文件名清单</strong></summary>
 
 **不要**提交带水印的商品图。建议自行拍摄并放入 `photos/`：
 - `mi50_front_xgmi.jpg` —— 正面 `xGMI_CON1` 金手指与进入 `U1` 的蛇形走线
@@ -189,6 +207,8 @@ AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。
 - `mi50_back_pin2_macro.jpg` —— **TBD（优先）：** 背面长段 `k=1–12`（`2` 脚端），含 `R127`/`R128` 及附近 IC
 - `mi50_front_pin1_macro.jpg` —— **TBD（优先）：** 正面长段 `k=1–12`（`1` 脚端），含 `U101`/`R142` 打标
 - `mi50_back_pin230_macro.jpg` —— 背面短段（`230` 脚端），可见 `G-P-N-G` 哑铃双过孔扇出（注意：这一端靠近功率电感与 `TP4004`，**不是** `k=1–12` 边带端）
+
+</details>
 
 ---
 
@@ -240,8 +260,8 @@ AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。
 | `llms.txt` | 面向 AI 检索的机器可读摘要 | 是 |
 | `docs/` | GitHub Pages 单页站点、`robots.txt`、`sitemap.xml` | 是 |
 | `LICENSE` | 文档与数据集采用 CC-BY-SA-4.0 | 是 |
-| `hardware/v1-experimental-wip/` | WIP KiCad 9 `.kicad_sch` / `.svg` 测试版原理图（**`CERN-OHL-W-2.0`**，**非最终定型**，不含 Gerber） | 是 |
-| `docs/images/v1-*` | V1 WIP 概念写实渲染图与原理图预览 | 是 |
+| `hardware/v1-experimental-wip/` | `BUILD_TEST_GUIDE.md` + 保留的 `v1_ctrl_testrig` KiCad 9 `.kicad_sch` / `.svg`（**`CERN-OHL-W-2.0`**，**非最终定型**；旧版 Rev 4.1 `v1_fpc_bridge_wip` 已移除；不含 Gerber） | 是 |
+| `docs/images/v1-*` | 12 张脱敏 Rev 4.5 / `CTRL_V12B` 图示（中英双语）、`v1_ctrl_testrig` 原理图预览与 2 张早期概念示意 | 是 |
 | `HANDOFF.md`、`POSTS.md`、`ISSUES_DRAFT.md`、`OUTREACH.md` | 内部工作笔记与发帖草稿 | **否 —— 已 git 忽略，绝不上传** |
 | `raw_photos/` | 未经整理的原始拍摄 | **否** |
 
@@ -251,25 +271,17 @@ AC 耦合焊盘先按"不贴"处理，等 V0 连通性实测结论。
 
 ## WIP 实验性测试方案（V1 —— 未实测、请勿投产）
 
-> **重要声明：** 本节内容**尚未**在原厂 `102-D24403` 或带电双卡上证实。**即使作为测试版，当前 V1 方案也未必是最终定型**——板厂叠层介质厚度（`H1`）、夹具结构、连接器/ZIF 选型以及边带接线均可能在第 1 关实测和打样复核后继续调整。在第 1 关低速边带抓包完成前，**暂不公开生产 Gerber**。原理图源文件单独放在 [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/)，采用 **`CERN-OHL-W-2.0`** 许可（已通过 KiCad `9.0.8` ERC：`0` 错误、`0` 警告）。
+> **重要声明：** 本节内容**尚未**在原厂 `102-D24403` 或带电双卡上证实。**即使作为测试版，当前 V1 方案也未必是最终定型**——板厂叠层介质厚度（`H1`）、夹具结构、连接器/ZIF 选型以及边带接线均可能在第 1 关实测和打样复核后继续调整。在第 1 关低速边带抓包完成前，**暂不公开生产 Gerber**。现行保留的原理图（`v1_ctrl_testrig`）单独放在 [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/)，采用 **`CERN-OHL-W-2.0`** 许可（已通过 KiCad `9.0.8` ERC：`0` 错误、`0` 警告）。
 
 ### 为什么 V1 测试板不选原厂兼容母座 `SET023023101011`，而改用压接 FPC？
 
 Amphenol **`SET023023101011`** 仍是已确认兼容的正式母座；V1 改用夹具压接 4 层无源 FPC 只是**临时探路治具**，主要出于 3 点务实取舍：
 
-1. **多轮试错成本**：在通道顺序（直连/倒序/swizzle）、`U50` 与 AC/DC 耦合尚未实锤前，若每试一版硬桥都配 `2× SET023023101011` 加 SMT 贴片，多轮下来成本很快接近直接购买二手原厂 `102-D24403`；而 `0` 颗 IC 的 `99 × 99 mm` 无源 FPC 单次拼版即可切出直连与倒序条带反复试错。
-2. **便于拆换与分阶段排雷**：松开压条即可更换不同线序条带，无需反复焊拆母座；侧边 `12P` 软尾直接插入通用 `1.0 mm` 下接 ZIF，可先接 `SUB-3/4` 点测抓包，实锤电平后再切换至 `SUB-1` 主控板联调。
-3. **适配非标超薄水冷卡距（`P = 24.0 mm`）**：作者改装后的水冷双卡中心距为 **`24.0 mm`**（并非原厂 `D244` 的 `40.64 mm` 双槽距）；`0.20 mm` PI 柔性双 U 弯（`R1 = 51.5 mm`）可零拉力适配，避开硬质母座本体厚度与安装耳尺寸限制。
+1. **多轮试错成本**：在通道顺序（直连/倒序/swizzle）、`U50` 与 AC/DC 耦合尚未实锤前，若每试一版硬桥都配 `2× SET023023101011` 加 SMT 贴片，多轮下来成本很快接近直接购买二手原厂 `102-D24403`；现行 **Rev 4.5**（`0` 颗 IC、`90.0 × 80.0 × 0.20 mm` 一体直连、0 手工切线，取代已移除的旧版 `99 × 99 mm` `R1+R2` 拼板 Rev 4.1）可低成本先做无源试夹与低速探测。
+2. **便于拆换与分阶段排雷**：松开压条即可调整/更换无源条带，无需反复焊拆母座；侧边 `12P` 软尾直接插入通用 `1.0 mm` 下接 ZIF，可先接 `PA / PB`（`SUB-3/4`）点测抓包，实锤电平后再用杜邦线连至 `CTRL_V12B`（`SUB-1`）主控板联调。
+3. **适配非标超薄水冷卡距（`P = 24.0 mm`）**：作者改装后的水冷双卡中心距为 **`24.0 mm`**（并非原厂 `D244` 的 `40.64 mm` 双槽距）；`0.20 mm` PI 柔性 U 弯（**`38.0 mm`** 纯正交弯折区：内塞片弧长 `34.87 mm < 38.0 mm`，外包片弧长 `40.53 mm > 38.0 mm`）可避开硬质母座本体厚度与安装耳尺寸限制。
 
 **坦诚写清代价：** 压接 FPC **不是**最终量产替代方案——阻抗公差更宽、压接接触一致性与高频反射劣于商业弹簧片母座 `SET023023101011`，且必须配合四角等高铜柱刚性锁紧。**一旦线序与边带协议实锤，最终 6 层硬桥仍计划回归 `SET023023101011`。**
-
-### 早期概念示意图（非实拍、非 Rev 4.5 最终结构）
-
-*早期基于 V1 治具概念的 AI 辅助棚拍可视化——**不是**实物焊装照片、**不是**现行 Rev 4.5 单片结构、**不是** AMD 原厂图纸；芯片顶面刻意留白，避免误示未确认的 `U50` 丝印。*
-
-| 状态 1 — 早期概念示意：低速边带点测 / `24M` 抓包 | 状态 2 — 早期概念示意：双卡 `P=24 mm` 联调 |
-| :---: | :---: |
-| ![早期概念示意图：状态 1 低速边带点测](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![早期概念示意图：状态 2 双卡联调](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
 
 ### Rev 4.5 新版正确参考图与简化图文防踩坑手册（仍为 WIP，请勿盲目打样！）
 
@@ -285,23 +297,23 @@ Amphenol **`SET023023101011`** 仍是已确认兼容的正式母座；V1 改用�
 | :---: | :---: |
 | ![U 弯方向、ZIF 防反与安全接线](docs/images/v1-fpc-rev45-mating-zif-guide.png) | ![CTRL_V12B 装配图](docs/images/v1-ctrl-v12b-assembly-map.png) |
 
-![Rev 4.5 1:1 试装参考预览（非生产文件）](docs/images/v1-fpc-rev45-fit-check.png)
+<p align="center"><a href="docs/images/v1-fpc-rev45-fit-check.png"><img src="docs/images/v1-fpc-rev45-fit-check.png" width="540" alt="Rev 4.5 1:1 试装参考预览（非生产文件）"></a><br><em>Rev 4.5 1:1 试装参考预览（点击查看 A4 原图，非生产文件）。全部 6 张图示的英文版见 <a href="README.md"><code>README.md</code></a>。</em></p>
 
 ### 现行保留的 KiCad 9 原理图（`CERN-OHL-W-2.0`，`ERC: 0` 错误）
 
 - *（旧版 **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` 及预览图已从 `main` 当前目录移除，以防误打样；如需追溯可查阅 Git 历史。现行 FPC 结构参考请看上方 **Rev 4.5** 图示与 [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md)。）*
-- **2 层 FR-4 四合一电控测试板（`100 × 100 × 1.60 mm`）：** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) —— `4× 12P` 下接翻盖 ZIF、未实锤 `U50` 占位与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60`/`SUB-2`（默认 DNP）与 `SUB-3/4` 点测小条。**注意：切勿把 Rev 4.5 弯折后的 `3.1 mm` 短尾强扭直插 `MAIN` 板。**
+- **2 层 FR-4 四合一电控测试板（`100 × 100 × 1.60 mm`）：** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) —— `4× 12P` 下接翻盖 ZIF、未实锤 `U50` 占位与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60`/`SUB-2`（默认 DNP）与 `SUB-3/4` 点测小条。*命名说明：* 上方装配图中的 **`CTRL_V12B`** 与本 **`v1_ctrl_testrig`**（`2026-12-30` 原理图预览）为同一块板，其中 **`SUB-3 / SUB-4` = `PA / PB`**。**注意：切勿把 Rev 4.5 弯折后的 `3.1 mm` 短尾强扭直插 `MAIN` 板。**
 
 ![V1-CTRL 测试板 WIP 原理图预览](docs/images/v1-ctrl-testrig-schematic.png)
 
-*（图中 `U50`、`CLK`、`I²C 0x69`、`PRSNT#`、线序及粗估阻抗值均为未实锤假设/解析估算；`Rev 4.5` 需选 `1/3 oz` 铜厚并确认背面 `0.10 mm` PI 补强层，外包片弧长 `40.53 mm > 38.0 mm` 纯弯区。）*
+*（图中 `U50`、`CLK`、`I²C 0x69`、`PRSNT#`、线序及粗估阻抗值均为未实锤假设/解析估算：`w=0.080/s=0.120 mm` 在 `h=25–50 µm` 下粗估 `~66–93 Ω` [`h=36–50 µm` 下 `~78–91.5 Ω`]；`Rev 4.5` 需选 `1/3 oz` 铜厚并确认背面 `0.10 mm` PI 补强层，外包片弧长 `40.53 mm > 38.0 mm` 纯弯区。）*
 
 ---
 
 ## 路线图
 
 - **阶段 1（`$0`）：** 补完 `L8–L21` / `S4–S13` 逐对电阻；补拍 `k=1–12` 的 `1` 脚端与 `2` 脚端 + IC 打标；采 Linux 双卡空插基线（`dmesg`、`/sys/class/drm/card*/device/xgmi_*`、`amd-smi xgmi`、`amd-smi metric --xgmi-err`）；有条件则对空板做 X 光，观察 `U1` 下方扇出。
-- **阶段 2（低成本探针 —— 当前 WIP 方向）：** 临时用无源压接 4 层 FPC（`V1-FPC`：`R1` 直连 + `R2` 倒序）配外置 2 层 FR-4 电控/点测板（`V1-CTRL` + `SUB-3/4` `1.0 mm 12P` ZIF 小条）—— 取代早期 `P50` 错排探针构想 —— 用于单端扫满 `230` 针、上电量 `k=1–12` 电压并计划抓取 I²C（`0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57`）。*（详见上方 [WIP 实验性测试方案](#wip-实验性测试方案v1--未实测请勿投产)，即使作为测试版也非最终定型。）*
+- **阶段 2（低成本探针 —— 当前 WIP 方向）：** 临时用无源压接 4 层 FPC（**Rev 4.5** `90 × 80 × 0.20 mm` 一体直连、0 切线；取代已移除的旧版 Rev 4.1 `R1+R2` 拼板）配外置 2 层 FR-4 电控/点测板（`CTRL_V12B` / `v1_ctrl_testrig`，先用 `PA/PB` = `SUB-3/4` `1.0 mm 12P` ZIF 小条）—— 取代早期 `P50` 错排探针构想 —— 用于单卡 `34` 对 / `k=1–12` 电阻扫描、上电量 `k=1–12` 电压并计划抓取 I²C（`0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57`）。*（详见上方 [WIP 实验性测试方案](#wip-实验性测试方案v1--未实测请勿投产)，即使作为测试版也非最终定型。）*
 - **阶段 3（回归 `SET023023101011` 的 6 层硬桥）：** 第 1 关实锤线序、`U50`、`U60` 与 AC/DC 耦合后，核死 `C SET02302310101X` rev. 6 封装（焊盘 `0.40 ± 0.025 mm`、右定位孔 `51.45` vs. `52.50`、安装耳），打样跨面直通 6 层硬桥并按实测结论贴装 `0201`（`100 nF` 或 `0 Ω`）及 `k=1–12` 时钟/控制电路。
 - **阶段 4（验证通过后）：** 针对 23–25 Gbps 做 SI 调优（参考 [`Open-NVHS-Bridge`](https://github.com/xrosslink-labs/Open-NVHS-Bridge)：1.2 mm 6 层控阻抗叠层、VIPPO/antipad、玻纤效应斜排、密集地孔），发布完整 KiCad 工程与 BOM，并探索 3-slot / 4 卡环形（`Link 0`/`Link 1` 拆分）方案。
 

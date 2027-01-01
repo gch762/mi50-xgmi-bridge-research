@@ -1,6 +1,14 @@
-# AMD Instinct MI50 xGMI (230-pin) Bridge Research `[WIP]`
+# AMD Instinct MI50 xGMI (230-pin) Bridge Research
 
-[English](README.md) | [简体中文](README.zh-CN.md)
+[English](README.md) | [简体中文](README.zh-CN.md) · **`Stage 0 Complete · WIP`** · **`230 pins`** · **`82 GND / 68 diff pairs`** · **`CC-BY-SA-4.0`** · [**`Help Wanted (4)`**](https://github.com/gch762/mi50-xgmi-bridge-research/issues)
+
+> **Quick Nav:** [PCB Designers](#for-pcb-designers-start-here) · [Pinmap SVGs (Pages)](https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps) · [MI100 Photo](#original-photos-2026-12-28) · [Rev 4.5 Safety Guide](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) · [How to Help](#how-you-can-help)
+
+| Concept: dual-card `P=24 mm` xGMI test rig *(WIP)* | Concept: single-card sideband probe (`24M` LA) |
+| :---: | :---: |
+| ![Early concept visualization: dual-card xGMI FPC test rig](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) | ![Early concept visualization: single-card low-speed sideband probe](docs/images/v1-test-state1-sideband-probe-concept.jpg) |
+
+<p align="center"><em><strong>Concept visualizations only</strong> — AI-assisted renders, <strong>NOT</strong> real soldered hardware, <strong>NOT</strong> the final Rev 4.5 monolithic layout, and <strong>NOT</strong> official AMD CAD (IC tops intentionally blank). <strong>Do NOT blind-fab</strong> — read <a href="#wip-experimental-test-rig-v1--untested-do-not-fab">Rev 4.5 warnings</a> first.</em></p>
 
 **Status: Stage 0 complete, WIP.** Every number below was measured on hardware I own (power-off diode/resistance sweep of all 230 edge fingers); anything not yet measured is explicitly marked `TBD`.
 
@@ -26,6 +34,8 @@ This is a **Stage 0 measurement set**, not a finished schematic.
 | [`pinout_230.csv`](pinout_230.csv) - per-pin class and diode drops | link 0 / link 1 split |
 | [`NETS.md`](docs/NETS.md) - connection model and the list of unknowns | AC-coupling placement, `U50` / `U60` identity |
 | [`SIDEBAND.md`](docs/SIDEBAND.md) - the 12 sideband pins, measured values only, no signal names | any functional name (presence, reset, clock, bus) |
+
+**Visual pin maps (`Ctrl+F` searchable):** [Pins 1–58](docs/pinmap-001-058.svg) · [59–116](docs/pinmap-059-116.svg) · [117–174](docs/pinmap-117-174.svg) · [175–230](docs/pinmap-175-230.svg) (also rendered together on [GitHub Pages](https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps)).
 
 Suggested workflow: build the 230P connector symbol from `pairs.csv`, leave
 `link` / `lane` / polarity as `TODO` nets, and keep any AC-coupling footprint
@@ -154,6 +164,9 @@ Full 230-pin table (with summarized entries explicitly tagged `TBD`): see [`pino
 
 ## FAQ
 
+<details>
+<summary><strong>Show 6 quick answers</strong> (public pinout, connector fit, AC caps, 68 vs 64 pairs, U50/U60, how to help)</summary>
+
 ### Does the AMD Instinct MI50 xGMI bridge (102-D24403) have a public pinout?
 
 No. As of this writing there is no published pinout, schematic, or KiCad design for `102-D24403` (or the `102-D24403`/`102D24403`/`D244` variants) anywhere I could find, which is why this repository exists. What is public here is a **power-off multimeter map of all 230 edge fingers on the MI50 side** plus the electrical classification derived from it. The bridge-side net-to-net mapping (which finger lands on which receptacle pin, and in what order) is still **TBD**.
@@ -178,9 +191,14 @@ It is **not provably passive**. The sharper black `D24401` photo ([Issue #3](htt
 
 You do not need to ship it, loan it, or open it. Any **one** of these unblocks the layout: a high-resolution backside photo, an oblique macro of `U50` and the adjacent SOT, five minutes of continuity checks on a handful of pairs, or a caliper measurement of the receptacle pitch and PCB outline. Full instructions (including the correct probe points when series AC caps are present) are in [How You Can Help](#how-you-can-help), and each item has a ready-to-fill issue title.
 
+</details>
+
 ---
 
 ## Photos Checklist (Add Your Own Original Captures)
+
+<details>
+<summary><strong>Show recommended capture filenames for contributors</strong></summary>
 
 Do **not** commit watermarked marketplace photos. Recommended original captures to place in `photos/`:
 - `mi50_front_xgmi.jpg` — front `xGMI_CON1` edge fingers & serpentine traces entering `U1`
@@ -188,6 +206,8 @@ Do **not** commit watermarked marketplace photos. Recommended original captures 
 - `mi50_back_pin2_macro.jpg` — **TBD (priority):** rear long-bank `k=1–12` (pin `2` end), including `R127`/`R128` and nearby ICs
 - `mi50_front_pin1_macro.jpg` — **TBD (priority):** front long-bank `k=1–12` (pin `1` end), including `U101`/`R142` markings
 - `mi50_back_pin230_macro.jpg` — rear short-bank (pin `230` end) showing `G-P-N-G` dumbbell double-via fanout (note: this end is near power inductors / `TP4004`, **not** the `k=1–12` sideband end)
+
+</details>
 
 ---
 
@@ -243,8 +263,8 @@ Please open an **Issue** (or a **PR** with data/photos) with anything you can sh
 | `llms.txt` | Machine-readable project summary for AI crawlers | Yes |
 | `docs/` | GitHub Pages single-page site, `robots.txt`, `sitemap.xml` | Yes |
 | `LICENSE` | CC-BY-SA-4.0 for docs + dataset | Yes |
-| `hardware/v1-experimental-wip/` | WIP KiCad 9 `.kicad_sch` / `.svg` test-rig schematics (**`CERN-OHL-W-2.0`**, **not** finalized even as a test rig; no Gerbers) | Yes |
-| `docs/images/v1-*` | Conceptual photorealistic renders + schematic previews for WIP V1 | Yes |
+| `hardware/v1-experimental-wip/` | `BUILD_TEST_GUIDE.md` + retained `v1_ctrl_testrig` KiCad 9 `.kicad_sch` / `.svg` (**`CERN-OHL-W-2.0`**, **not** finalized; old Rev 4.1 `v1_fpc_bridge_wip` removed; no Gerbers) | Yes |
+| `docs/images/v1-*` | 12 sanitized Rev 4.5 / `CTRL_V12B` diagrams (ZH + EN `-en.png`), `v1_ctrl_testrig` schematic preview, and 2 early conceptual renders | Yes |
 | `HANDOFF.md`, `POSTS.md`, `ISSUES_DRAFT.md`, `OUTREACH.md` | Internal working notes and outreach drafts | **No — git-ignored, never published** |
 | `raw_photos/` | Unedited/raw captures | **No** |
 
@@ -254,25 +274,17 @@ Only the whitelisted files above are pushed. Internal notes are excluded by `.gi
 
 ## WIP Experimental Test Rig (V1 — Untested, Do Not Fab)
 
-> **Important disclaimer:** Nothing in this section is confirmed on a factory `102-D24403` or tested on powered GPUs. **Even as an experimental test bench, this V1 design is NOT finalized** — stackup dielectric height (`H1`), mechanical clamp clearances, connector/ZIF choices, and sideband wiring may all change after Stage 1 measurements and fab review. **Production Gerbers are intentionally withheld** until Stage 1 low-speed sideband capture is complete. Schematics are published separately under **`CERN-OHL-W-2.0`** inside [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/) (`0` KiCad `9.0.8` ERC errors/warnings).
+> **Important disclaimer:** Nothing in this section is confirmed on a factory `102-D24403` or tested on powered GPUs. **Even as an experimental test bench, this V1 design is NOT finalized** — stackup dielectric height (`H1`), mechanical clamp clearances, connector/ZIF choices, and sideband wiring may all change after Stage 1 measurements and fab review. **Production Gerbers are intentionally withheld** until Stage 1 low-speed sideband capture is complete. The retained schematic (`v1_ctrl_testrig`) is published separately under **`CERN-OHL-W-2.0`** inside [`hardware/v1-experimental-wip/`](hardware/v1-experimental-wip/) (`0` KiCad `9.0.8` ERC errors/warnings).
 
 ### Why FPC + Clamp Instead of `SET023023101011` for V1 Testing?
 
 Although Amphenol **`SET023023101011`** remains the confirmed compatible mating receptacle, V1 uses a passive clamped 4-layer FPC strictly as a **temporary exploration fixture** for three practical reasons:
 
-1. **Multi-iteration trial cost:** While lane order (`straight` / `reversal` / `swizzle`), `U50`, and AC/DC coupling are still unverified, fitting every experimental PCB spin with `2× SET023023101011` plus SMT quickly approaches the cost of sourcing a used factory `102-D24403`. A passive `0`-IC `99 × 99 mm` FPC panel yields both straight and reversed strips on one spin.
-2. **Modular swapping & staged debugging:** Unbolting the clamp swaps lane-order strips without desoldering receptacles, and the side `12P` soft tails plug straight into cheap `1.0 mm` bottom-contact ZIFs — starting on the `SUB-3/4` logic-analyzer probe strips and moving to the `SUB-1` controller board once voltages/protocols are known.
-3. **Non-standard slim water-cooled spacing (`P = 24.0 mm`):** The author's water-cooled stack sits at **`24.0 mm`** center-to-center (not the factory `40.64 mm` 2-slot `D244` pitch). A `0.20 mm` polyimide U-bend (`Row 1 = 51.5 mm`) bridges `P = 24.0 mm` tension-free without receptacle body/ear height constraints.
+1. **Multi-iteration trial cost:** While lane order (`straight` / `reversal` / `swizzle`), `U50`, and AC/DC coupling are still unverified, fitting every experimental PCB spin with `2× SET023023101011` plus SMT quickly approaches the cost of sourcing a used factory `102-D24403`. The current **Rev 4.5** passive `0`-IC **`90.0 × 80.0 × 0.20 mm`** monolithic straight-through FPC (0 cuts; supersedes the removed `99 × 99 mm` `R1+R2` multi-strip Rev 4.1 draft) keeps bare-board exploration low-cost.
+2. **Modular swapping & staged debugging:** Unbolting the clamp lets you reposition or swap passive strips without desoldering receptacles, and the side `12P` soft tails plug straight into cheap `1.0 mm` bottom-contact ZIFs — starting on the `PA / PB` (`SUB-3/4`) logic-analyzer probe strips and moving to the `CTRL_V12B` (`SUB-1`) controller board via jumper wires once voltages/protocols are known.
+3. **Non-standard slim water-cooled spacing (`P = 24.0 mm`):** The author's water-cooled stack sits at **`24.0 mm`** center-to-center (not the factory `40.64 mm` 2-slot `D244` pitch). A `0.20 mm` polyimide U-bend (**`38.0 mm`** orthogonal bend zone: inner-gap arc `34.87 mm < 38.0 mm`, outer-wrap arc `40.53 mm > 38.0 mm`) bridges `P = 24.0 mm` without receptacle body/ear height constraints.
 
 **Honest trade-off:** Clamped FPC is **not** a production replacement — impedance tolerance is looser, contact consistency and high-speed reflections are worse than a commercial `SET023023101011` spring receptacle, and rigid corner standoffs are mandatory. **Once lane order and sideband behavior are proven, the final 6-layer hard bridge is still planned to return to `SET023023101011`.**
-
-### Early Conceptual Diagrams (NOT real photos, NOT final Rev 4.5 layout)
-
-*Early AI-assisted studio concept visualizations — **not** photographs of soldered hardware, **not** the current Rev 4.5 monolithic layout, and **not** official AMD CAD. Package tops are intentionally left blank so no unverified IC marking is implied.*
-
-| State 1 — Early concept: low-speed sideband probe (`SUB-3` + `24M` LA) | State 2 — Early concept: dual-card `P=24 mm` rig |
-| :---: | :---: |
-| ![Early concept diagram: State 1 low-speed sideband probe](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![Early concept diagram: State 2 dual-card rig](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
 
 ### Updated Rev 4.5 Reference Visuals & Simplified Safety Guide (Still WIP — Do Not Blind-Fab!)
 
@@ -288,25 +300,23 @@ Although Amphenol **`SET023023101011`** remains the confirmed compatible mating 
 | :---: | :---: |
 | ![U-bend topology, ZIF orientation and safe bench wiring](docs/images/v1-fpc-rev45-mating-zif-guide-en.png) | ![CTRL_V12B assembly map](docs/images/v1-ctrl-v12b-assembly-map-en.png) |
 
-![Rev 4.5 1:1 fit-check reference preview (not a production file)](docs/images/v1-fpc-rev45-fit-check-en.png)
-
-*(Chinese versions of the same 6 diagrams are embedded in [`README.zh-CN.md`](README.zh-CN.md).)*
+<p align="center"><a href="docs/images/v1-fpc-rev45-fit-check-en.png"><img src="docs/images/v1-fpc-rev45-fit-check-en.png" width="540" alt="Rev 4.5 1:1 fit-check reference preview (not a production file)"></a><br><em>Rev 4.5 1:1 fit-check reference preview (click for full A4 resolution — not a production file). Chinese versions of all 6 diagrams are in <a href="README.zh-CN.md"><code>README.zh-CN.md</code></a>.</em></p>
 
 ### Retained KiCad 9 Schematic (`CERN-OHL-W-2.0`, `ERC: 0 errors`)
 
 - *(The superseded **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` and its preview PNG have been removed from `main` to prevent accidental fabrication; recover from Git history if needed. See the **Rev 4.5** reference visuals above and [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md).)*
-- **2L FR-4 Control & Debug 4-in-1 Panel (`100 × 100 × 1.60 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) — `4× 12P` bottom-contact ZIFs, unconfirmed `U50` placeholder + universal clock terminations, `U40` 3.3 V LDO, safe `1 kΩ / 10 kΩ` `PRSNT#` header, `U60`/`SUB-2` (`DNP`), and `SUB-3/4` probe strips. **Note: do NOT twist both Rev 4.5 `3.1 mm` flex necks directly into the `MAIN` ZIF row.**
+- **2L FR-4 Control & Debug 4-in-1 Panel (`100 × 100 × 1.60 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) — `4× 12P` bottom-contact ZIFs, unconfirmed `U50` placeholder + universal clock terminations, `U40` 3.3 V LDO, safe `1 kΩ / 10 kΩ` `PRSNT#` header, `U60`/`SUB-2` (`DNP`), and `SUB-3/4` probe strips. *Naming note:* **`CTRL_V12B`** in the assembly map above refers to this same **`v1_ctrl_testrig`** board (`2026-12-30` schematic preview), where **`SUB-3 / SUB-4` = `PA / PB`**. **Do NOT twist both Rev 4.5 `3.1 mm` flex necks directly into the `MAIN` ZIF row.**
 
 ![V1-CTRL Test Rig WIP schematic preview](docs/images/v1-ctrl-testrig-schematic.png)
 
-*(All `U50`, `CLK`, `I²C 0x69`, `PRSNT#`, lane-order, and analytical impedance estimates in these WIP references remain unverified; Rev 4.5 requires `1/3 oz` copper and separate `0.10 mm` back PI stiffener verification, and the outer-wrap bend arc `40.53 mm` exceeds the `38.0 mm` bend zone at `P = 24.0 mm`.)*
+*(All `U50`, `CLK`, `I²C 0x69`, `PRSNT#`, lane-order, and analytical impedance estimates in these WIP references remain unverified: `w=0.080/s=0.120 mm` estimates `~66–93 Ω` across `h=25–50 µm` [`~78–91.5 Ω` across `h=36–50 µm`]. Rev 4.5 requires `1/3 oz` copper and separate `0.10 mm` back PI stiffener verification, and the outer-wrap bend arc `40.53 mm` exceeds the `38.0 mm` bend zone at `P = 24.0 mm`.)*
 
 ---
 
 ## Planned Roadmap
 
 - **Stage 1 (`$0`):** Finish `L8–L21` / `S4–S13` intra-pair resistance sweep, photograph `k=1–12` pin-1/pin-2 ends + IC markings, collect Linux dual-card baseline (`dmesg`, `/sys/class/drm/card*/device/xgmi_*`, `amd-smi xgmi`, `amd-smi metric --xgmi-err`), and optionally X-ray a bare MI50 PCB to inspect fanout under `U1`.
-- **Stage 2 (Low-cost probe — current WIP direction):** Temporary passive clamped 4-layer FPC (`V1-FPC`, `Row 1` straight + `Row 2` reversed) paired with an external 2-layer FR-4 control/probe board (`V1-CTRL` + `SUB-3/4` `1.0 mm 12P` ZIF strips) — supersedes the earlier staggered `P50` pogo-pin concept — for single-ended `230`-pin sweeping, powered-on `k=1–12` voltage checks, and I²C capture (`0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57` planned). *(See [WIP Experimental Test Rig](#wip-experimental-test-rig-v1--untested-do-not-fab); not finalized even as a test rig.)*
+- **Stage 2 (Low-cost probe — current WIP direction):** Temporary passive clamped 4-layer FPC (**Rev 4.5** `90 × 80 × 0.20 mm` monolithic straight-through, 0 cuts; superseded Rev 4.1 `R1+R2` multi-strip removed) paired with the external 2-layer FR-4 control/probe board (`CTRL_V12B` / `v1_ctrl_testrig`, using `PA/PB` = `SUB-3/4` `1.0 mm 12P` ZIF strips first) — supersedes the earlier staggered `P50` pogo-pin concept — for single-card `34`-pair / `k=1–12` resistance sweeps, powered-on voltage checks, and I²C capture (`0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57` planned). *(See [WIP Experimental Test Rig](#wip-experimental-test-rig-v1--untested-do-not-fab); not finalized even as a test rig.)*
 - **Stage 3 (6-layer rigid bridge returning to `SET023023101011`):** Once Stage 1 settles lane order, `U50`, `U60`, and AC/DC coupling, verify the `C SET02302310101X` rev. 6 footprint (pad `0.40 ± 0.025 mm`, peg `51.45` vs. `52.50`, mounting ears) and build a straight-through cross-face 6-layer hard bridge with `0201` series pads (populate `100 nF` or `0 Ω` as proven) and `k=1–12` breakout/clock support.
 - **Stage 4 (Once verified):** Tune SI for 23–25 Gbps (taking layout inspiration from [`Open-NVHS-Bridge`](https://github.com/xrosslink-labs/Open-NVHS-Bridge) — thinner 1.2 mm 6-layer controlled-impedance stackup, VIPPO/antipads, glass-weave skew mitigation, dense GND stitching), publish complete KiCad project & BOM, and explore 3-slot / 4-GPU ring (`Link 0`/`Link 1` split) options.
 
