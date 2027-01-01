@@ -19,7 +19,7 @@ These hardware schematics and notes are licensed separately under **`CERN-OHL-W-
 | File | Description | KiCad 9.0.8 ERC |
 | :--- | :--- | :--- |
 | [`BUILD_TEST_GUIDE.md`](BUILD_TEST_GUIDE.md) | **START HERE — Simplified illustrated safety & test guide (ZH/EN)** for **Rev 4.5** monolithic passive probe (`90 × 80 × 0.20 mm`, `KEY_X = 60.00 mm`, `K75↔S1 = 3.925 mm`, balanced orthogonal `L4`, `2×` separate `5.30 × 13.00 mm` `0.10 mm` back PI stiffeners) + **`CTRL_V12B`** cut-lane / `C19269355` bottom-contact ZIF warnings. **Do NOT blind-fab expecting 25 Gbps xGMI.** | Docs / PNGs |
-| [`v1_fpc_bridge_wip.kicad_sch`](v1_fpc_bridge_wip.kicad_sch) / [`v1_fpc_bridge_wip.svg`](v1_fpc_bridge_wip.svg) | **[SUPERSEDED Rev 4.1 draft — DO NOT FAB]** Older passive 4-layer `0.20 mm` PI flex bridge architecture (`99 × 99 mm` asymmetric: `51.5 mm` straight `Row 1` + `1.5 mm` cut lane + `46.0 mm` reversal `Row 2`, `0` ICs, `12P` sideband soft tails with `Ø1.20 mm` tear-stop holes, `L2` anti-pad pullback). Superseded by Rev 4.5 reference views in `BUILD_TEST_GUIDE.md`. | `0` errors, `0` warnings |
+| *(removed)* | Old **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` removed from `main` to prevent accidental fabrication (recoverable from Git history). | Removed |
 | [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg) | 2-layer `1.60 mm` FR-4 4-in-1 bench control & debug rig (`100 × 100 mm`): `4× 12P` bottom-contact flip-lock ZIF breakouts (`SUB-1`), unconfirmed `U50` clock-gen placeholder + `4×` universal termination banks (`0 Ω/33 Ω`, `DNP/49.9 Ω`, `100 nF/0 Ω`), `U40` 3.3 V LDO + safe `1 kΩ / 10 kΩ` `PRSNT#` pull-down header, `U60` (`DNP`), `SUB-2` universal `TSSOP-24` breakout (`DNP`), and `SUB-3/4` `12P` logic-analyzer probe strips. | `0` errors, `0` warnings |
 
 ### Measured Facts vs. Unverified Hypotheses
@@ -46,7 +46,7 @@ These hardware schematics and notes are licensed separately under **`CERN-OHL-W-
 ### 文件清单（独立许可证 `CERN-OHL-W-2.0`）
 
 - **[`BUILD_TEST_GUIDE.md`](BUILD_TEST_GUIDE.md)**：**优先必看——Rev 4.5 简化图文防踩坑手册**（包含 `Rev 4.1 → Rev 4.5` 警示对比卡、四层与缺口/软尾/弯折图、U 弯跨面方向与 `C19269355` 底接防反图、`CTRL_V12B` 切板装配图与分阶段测试流程）。
-- [`v1_fpc_bridge_wip.kicad_sch`](v1_fpc_bridge_wip.kicad_sch) / [`v1_fpc_bridge_wip.svg`](v1_fpc_bridge_wip.svg)：**【旧版 Rev 4.1 已取代，请勿照图打样】** 早期 4 层 `0.20 mm` PI 无源柔性桥架构图（`99 × 99 mm` 非对称：`R1 = 51.5 mm` 直连 + `1.5 mm` 剪道 + `R2 = 46.0 mm` 倒序，`0` 颗 IC，`Ø1.20 mm` 止裂圆孔 + `12P` 侧边软尾，`L2` 金手指区挖空）。最新参考结构已更新为 `Rev 4.5`（见 `BUILD_TEST_GUIDE.md`）。
+- *（旧版 **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` 已从 `main` 当前目录删除以防误打样，如需追溯请查阅 Git 历史；现行结构参考见 `BUILD_TEST_GUIDE.md`。）*
 - [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg)：2 层 `1.60 mm` FR-4 四合一电控测试板原理图（`100 × 100 mm`：`4× 12P` 下接翻盖 ZIF 转 `2×6P`、`U50` 假设占位时钟发生器与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60` 与 `SUB-2 TSSOP-24` 转接板默认 DNP、`SUB-3/4` 抓包点测小条）。
 
 两份原理图均通过 **KiCad `9.0.8` `kicad-cli sch erc`（`0` 错误、`0` 警告）**；所有未实锤信号名（`NB3N51054`、`0x69`、`CLK`、`PRSNT#`）及 `85 Ω`（`78–91.5 Ω` 拉普拉斯估算）均已显式标注为假设/待核实。

@@ -10,7 +10,7 @@
 
 ![DO NOT BLIND-FAB warning card: Rev 4.1 superseded by Rev 4.5 WIP probe](../../docs/images/v1-rev45-do-not-fab-warning.png)
 
-**核心更迭（旧版 `v1_fpc_bridge_wip.kicad_sch` 为 Rev 4.1，已被 Rev 4.5 架构取代，仅供参考）：**
+**核心更迭（旧版 Rev 4.1 `v1_fpc_bridge_wip.kicad_sch` / `.svg` 已从 `main` 当前目录移除，防误打样；可查 Git 历史）：**
 - **Rev 4.1（旧，已取代）**：`99 × 99 mm` 多区拼板（`R1+R2` 需手剪）、`Ø1.20 mm` 止裂圆孔、`L2` 手指下挖空、`L4` 全空不对称。
 - **Rev 4.5（当前 WIP 探路参考，仍未实测/未控阻）**：`90.0 × 80.0 × 0.20 mm` 一体单片（仅 `R1` 直连，0 手工切线）；统一键位 `KEY_X = 60.00 mm`（`K75↔S1 = 3.925 mm`，`端 B − 端 A = +0.325 mm`）；两端圆底缺口 `1.40 × 6.80 mm (R0.70)`；`L2/L3` 连续实心地 + `L4` 正交地条平衡铜率（`13.90%` vs `L1 15.34%`）；`2` 条独立背面 `0.10 mm` PI 补强（各 `5.30 × 13.00 mm`，目标总厚 `0.30 ± 0.03 mm`）。
 
@@ -62,7 +62,7 @@
 
 ## English Quick Summary (Do Not Blind-Fab)
 
-- The old **Rev 4.1** schematic (`v1_fpc_bridge_wip.kicad_sch`) in this folder is **superseded** by the **Rev 4.5** monolithic passive probe layout shown above (`90 × 80 × 0.20 mm`, `KEY_X = 60.00 mm`, `K75↔S1 = 3.925 mm`, balanced orthogonal `L4`, `2×` separate `5.30 × 13.00 mm` `0.10 mm` back PI stiffeners).
+- The old **Rev 4.1** schematic (`v1_fpc_bridge_wip.kicad_sch` / `.svg`) has been **removed from `main`** (recoverable from Git history) and superseded by the **Rev 4.5** monolithic passive probe layout shown above (`90 × 80 × 0.20 mm`, `KEY_X = 60.00 mm`, `K75↔S1 = 3.925 mm`, balanced orthogonal `L4`, `2×` separate `5.30 × 13.00 mm` `0.10 mm` back PI stiffeners).
 - **Do NOT fabricate expecting working 25 Gbps xGMI:** Rev 4.5 covers only **115 / 230 pins**, has **no verified lane map / polarity / AC-vs-DC proof / `U50` / `U60`**, **uncontrolled impedance** (`~66–93 Ω` rough estimate across `h=25–50 µm`, requires `1/3 oz` copper), long `4.40 mm` finger capacitance at `12.5 GHz`, an outer-wrap bend arc (`40.53 mm`) exceeding the `38.0 mm` flat-free bend zone at `P = 24.0 mm`, and a short `3.1 mm` flex neck.
 - **No production Gerbers are published.** Always verify continuity with **`Ω ≤ 2 Ω`** (not buzzer mode), clamp any auto-scanner to **`≤ 1.0–1.2 V, ≤ 0.5–1.0 mA`**, run the `24M` logic analyzer on a **battery-powered laptop** after confirming `1.8 V` vs `3.3 V`, never dead-short `PRSNT#` or `R_IREF_OPT`, and **never** twist both Rev 4.5 tails directly into the `CTRL_V12B` `MAIN` ZIF row.
 - License: Docs & diagrams `CC-BY-SA-4.0`; WIP schematics `CERN-OHL-W-2.0`.

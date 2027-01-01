@@ -266,13 +266,13 @@ Although Amphenol **`SET023023101011`** remains the confirmed compatible mating 
 
 **Honest trade-off:** Clamped FPC is **not** a production replacement — impedance tolerance is looser, contact consistency and high-speed reflections are worse than a commercial `SET023023101011` spring receptacle, and rigid corner standoffs are mandatory. **Once lane order and sideband behavior are proven, the final 6-layer hard bridge is still planned to return to `SET023023101011`.**
 
-### Conceptual Photorealistic Test-State Renders (NOT real photos)
+### Early Conceptual Diagrams (NOT real photos, NOT final Rev 4.5 layout)
 
-*AI-assisted studio visualizations grounded in WIP V1 CAD geometry — **not** photographs of soldered hardware, **not** final design, and **not** official AMD CAD. Package tops are intentionally left blank so no unverified IC marking is implied.*
+*Early AI-assisted studio concept visualizations — **not** photographs of soldered hardware, **not** the current Rev 4.5 monolithic layout, and **not** official AMD CAD. Package tops are intentionally left blank so no unverified IC marking is implied.*
 
-| State 1 — Low-speed sideband probe (`SUB-3` + `24M` LA) | State 2 — Dual-card `P=24 mm` sweep rig (`SUB-1` + dual U-bend) |
+| State 1 — Early concept: low-speed sideband probe (`SUB-3` + `24M` LA) | State 2 — Early concept: dual-card `P=24 mm` rig |
 | :---: | :---: |
-| ![Conceptual render: State 1 low-speed sideband probe setup](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![Conceptual render: State 2 dual-card active test rig](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
+| ![Early concept diagram: State 1 low-speed sideband probe](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![Early concept diagram: State 2 dual-card rig](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
 
 ### Updated Rev 4.5 Reference Visuals & Simplified Safety Guide (Still WIP — Do Not Blind-Fab!)
 
@@ -290,12 +290,11 @@ Although Amphenol **`SET023023101011`** remains the confirmed compatible mating 
 
 ![Rev 4.5 1:1 fit-check reference preview (not a production file)](docs/images/v1-fpc-rev45-fit-check.png)
 
-### Wired KiCad 9 Schematics (`CERN-OHL-W-2.0`, `ERC: 0 errors`)
+### Retained KiCad 9 Schematic (`CERN-OHL-W-2.0`, `ERC: 0 errors`)
 
-- **[SUPERSEDED Rev 4.1 draft — DO NOT FAB] Passive 4L FPC Bridge Rev 4.1 (`99 × 99 × 0.20 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.svg) — superseded by the **Rev 4.5** layout above (`90×80 mm` monolithic straight-through, unified `KEY_X = 60.00 / K75↔S1 = 3.925 mm`, `1.40×6.80` rounded relief notches, orthogonal `L4` copper balance, `2×` separate `5.30×13.00 mm` back PI stiffeners); kept only for historical traceability.
+- *(The superseded **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` and its preview PNG have been removed from `main` to prevent accidental fabrication; recover from Git history if needed. See the **Rev 4.5** reference visuals above and [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md).)*
 - **2L FR-4 Control & Debug 4-in-1 Panel (`100 × 100 × 1.60 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) — `4× 12P` bottom-contact ZIFs, unconfirmed `U50` placeholder + universal clock terminations, `U40` 3.3 V LDO, safe `1 kΩ / 10 kΩ` `PRSNT#` header, `U60`/`SUB-2` (`DNP`), and `SUB-3/4` probe strips. **Note: do NOT twist both Rev 4.5 `3.1 mm` flex necks directly into the `MAIN` ZIF row.**
 
-![V1-FPC Rev 4.1 (superseded archive) WIP schematic preview](docs/images/v1-fpc-bridge-wip-schematic.png)
 ![V1-CTRL Test Rig WIP schematic preview](docs/images/v1-ctrl-testrig-schematic.png)
 
 *(All `U50`, `CLK`, `I²C 0x69`, `PRSNT#`, lane-order, and analytical impedance estimates in these WIP references remain unverified; Rev 4.5 requires `1/3 oz` copper and separate `0.10 mm` back PI stiffener verification, and the outer-wrap bend arc `40.53 mm` exceeds the `38.0 mm` bend zone at `P = 24.0 mm`.)*

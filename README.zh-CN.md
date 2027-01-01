@@ -263,13 +263,13 @@ Amphenol **`SET023023101011`** 仍是已确认兼容的正式母座；V1 改用�
 
 **坦诚写清代价：** 压接 FPC **不是**最终量产替代方案——阻抗公差更宽、压接接触一致性与高频反射劣于商业弹簧片母座 `SET023023101011`，且必须配合四角等高铜柱刚性锁紧。**一旦线序与边带协议实锤，最终 6 层硬桥仍计划回归 `SET023023101011`。**
 
-### 两种测试状态写实概念渲染（非实拍）
+### 早期概念示意图（非实拍、非 Rev 4.5 最终结构）
 
-*基于 WIP V1 测试治具 CAD 几何的 AI 辅助棚拍可视化——**非**实物焊装照片、**非**最终版设计、**非** AMD 原厂图纸；芯片顶面刻意留白，避免误示未确认的 `U50` 丝印。*
+*早期基于 V1 治具概念的 AI 辅助棚拍可视化——**不是**实物焊装照片、**不是**现行 Rev 4.5 单片结构、**不是** AMD 原厂图纸；芯片顶面刻意留白，避免误示未确认的 `U50` 丝印。*
 
-| 状态 1 — 低速边带点测 / `24M` 抓包排雷 | 状态 2 — 双卡 `P=24 mm` 联调扫参 |
+| 状态 1 — 早期概念示意：低速边带点测 / `24M` 抓包 | 状态 2 — 早期概念示意：双卡 `P=24 mm` 联调 |
 | :---: | :---: |
-| ![概念写实渲染：状态 1 低速边带点测](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![概念写实渲染：状态 2 双卡联调扫参](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
+| ![早期概念示意图：状态 1 低速边带点测](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![早期概念示意图：状态 2 双卡联调](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
 
 ### Rev 4.5 新版正确参考图与简化图文防踩坑手册（仍为 WIP，请勿盲目打样！）
 
@@ -287,12 +287,11 @@ Amphenol **`SET023023101011`** 仍是已确认兼容的正式母座；V1 改用�
 
 ![Rev 4.5 1:1 试装参考预览（非生产文件）](docs/images/v1-fpc-rev45-fit-check.png)
 
-### 已连线 KiCad 9 原理图（`CERN-OHL-W-2.0`，`ERC: 0` 错误）
+### 现行保留的 KiCad 9 原理图（`CERN-OHL-W-2.0`，`ERC: 0` 错误）
 
-- **【旧版 Rev 4.1 已取代，切勿按此打样】无源 4 层柔性桥 Rev 4.1（`99 × 99 × 0.20 mm`）：** [`.kicad_sch`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.svg) —— 已被上方 **Rev 4.5**（`90×80 mm` 一体直连、统一 `KEY_X = 60.00 / K75↔S1 = 3.925 mm`、圆底缺口 `1.40×6.80`、`L4` 正交地条平衡、`2×` 独立 `5.30×13.00 mm` 背面 PI 补强）取代，旧文件仅留档追溯。
+- *（旧版 **Rev 4.1** `v1_fpc_bridge_wip.kicad_sch` / `.svg` 及预览图已从 `main` 当前目录移除，以防误打样；如需追溯可查阅 Git 历史。现行 FPC 结构参考请看上方 **Rev 4.5** 图示与 [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md)。）*
 - **2 层 FR-4 四合一电控测试板（`100 × 100 × 1.60 mm`）：** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) —— `4× 12P` 下接翻盖 ZIF、未实锤 `U50` 占位与 4 路通用端接、`U40` 3.3 V LDO、`PRSNT#` `1 kΩ/10 kΩ` 安全下拉、`U60`/`SUB-2`（默认 DNP）与 `SUB-3/4` 点测小条。**注意：切勿把 Rev 4.5 弯折后的 `3.1 mm` 短尾强扭直插 `MAIN` 板。**
 
-![V1-FPC Rev 4.1（已取代，仅留档）WIP 原理图预览](docs/images/v1-fpc-bridge-wip-schematic.png)
 ![V1-CTRL 测试板 WIP 原理图预览](docs/images/v1-ctrl-testrig-schematic.png)
 
 *（图中 `U50`、`CLK`、`I²C 0x69`、`PRSNT#`、线序及粗估阻抗值均为未实锤假设/解析估算；`Rev 4.5` 需选 `1/3 oz` 铜厚并确认背面 `0.10 mm` PI 补强层，外包片弧长 `40.53 mm > 38.0 mm` 纯弯区。）*
