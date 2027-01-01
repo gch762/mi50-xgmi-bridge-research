@@ -33,7 +33,7 @@ same position along the edge.
 
 Check: 82 + 68 + 68 + 2 + 2 + 2 + 2 + 4 = 230.
 
-## 3. Differential pairs
+## 3. Candidate pairs
 
 `pairs.csv` lists all **68** `A` / `B` pairs: Long 42, Short 26, Front row 34,
 Back row 34. `SIG_A` and `SIG_B` are always 2 pins apart within the same
@@ -56,8 +56,8 @@ Measured: **68**. The extra 4 pairs are unexplained.
 2. **Polarity** - which of `SIG_A` / `SIG_B` is P and which is N.
 3. **Link split** - which of the 68 pairs belong to link 0 and which to link 1.
 4. **Sideband** - `k = 1-12`: `A_prime`, `A_iso`, `C`, `D`, `E`, `PRSNT#`, SMBus/I2C, clock, reset.
-5. **AC coupling location** - no series caps measured on the card; bridge backside unverified.
-6. **`U50` (`TSSOP-24`, unreadable laser marking)** - unverified candidates: primary 4-output differential clock generator (`NB3N51054DTR2G` / `841S104EGILF`, `~80–90%` family / `~50–70%` exact, from MI100 `U5` capture; check `Pin 12 = 475 Ω` & I²C `0x69`); alternatives `TCA9535PWR`, `TCA9548APWR`, `SN74LVC8T245PW`, `SN74CBT3384APW`, `LPC804M101JDH24`.
+5. **AC coupling location** - no series xGMI caps identified so far; finite readings cannot exclude them, and bridge topology remains unverified.
+6. **`U50` (`TSSOP-24`, unreadable laser marking)** - unverified candidates: primary 4-output differential clock generator (`NB3N51054DTR2G` / `841S104EGILF`, from MI100 `U5` capture; check `Pin 12 = 475 Ω` & I²C `0x69`); alternatives `TCA9535PWR`, `TCA9548APWR`, `SN74LVC8T245PW`, `SN74CBT3384APW`, `LPC804M101JDH24`.
 7. **`U60` (`SC-70-5`, confirmed populated on `D24401`/`D24403`, NOT DNP)** - completely unidentified; no measurement supports EEPROM/validation claims. Unverified package-compatible candidates only: `24AA02T-I/LT` (I²C EEPROM), `SN74LVC1G125DCKR` (buffer), `TPS3801` (supervisor/reset).
 8. **`U40` (`SOT-23-5`) & `Y40` (crystal/oscillator footprint)** - confirmed silkscreens on `D24401`; `U40` candidate `TLV70033DDCR` (unverified); `Y40` frequency unverified.
 

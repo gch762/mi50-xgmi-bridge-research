@@ -1,8 +1,25 @@
 # AMD Instinct MI50 xGMI (230-pin) Bridge Research
 
-[English](README.md) | [简体中文](README.zh-CN.md) · **`Stage 0 Complete · WIP`** · **`230 pins`** · **`82 GND / 68 diff pairs`** · **`CC-BY-SA-4.0`** · [**`Help Wanted (4)`**](https://github.com/gch762/mi50-xgmi-bridge-research/issues)
+[English](README.md) | [简体中文](README.zh-CN.md) · **`Stage 0 Complete · WIP`** · **`230 pins`** · **`82 GND / 68 candidate pairs`** · **`CC-BY-SA-4.0`** · [**`Help Wanted (4)`**](https://github.com/gch762/mi50-xgmi-bridge-research/issues)
 
 > **Quick Nav:** [PCB Designers](#for-pcb-designers-start-here) · [Pinmap SVGs (Pages)](https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps) · [MI100 Photo](#original-photos-2026-12-28) · [Rev 4.5 Safety Guide](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) · [How to Help](#how-you-can-help)
+
+![Schematic overview of MI50 edge contact classes](docs/images/mi50-230p-overview.svg)
+
+*Power-off electrical classification from `pinout_230.csv`. The drawing uses an illustrative index axis and is not a fabrication drawing. Signal functions and lane mapping remain unverified.*
+
+**Status: Stage 0 measurement set complete · WIP.** The dataset records power-off readings for 230 edge contacts on one MI50. Some resistance values are representative or still `TBD`.
+
+**What the measurements suggest**
+
+1. **Contact inventory** — 82 contacts classified as GND (41 per face), 136 main-array contacts grouped into 68 candidate pairs, and 12 other contacts.
+2. **Different front and back readings** — The front and back arrays show different diode and resistance patterns. A shared network on the back and cross-face mating are hypotheses that need continuity checks on a factory bridge.
+3. **Coupling remains open** — No series xGMI coupling capacitors have been identified on the card so far. Finite power-off readings alone cannot rule them out; the coupling topology and location remain unverified.
+
+![Representative front and back array readings](docs/images/mi50-array-comparison.svg)
+
+<details>
+<summary>Early test-rig concepts · unbuilt and untested</summary>
 
 | Concept: dual-card `P=24 mm` xGMI test rig *(WIP)* | Concept: single-card sideband probe (`24M` LA) |
 | :---: | :---: |
@@ -10,15 +27,9 @@
 
 <p align="center"><em><strong>Concept visualizations only</strong> — AI-assisted renders, <strong>NOT</strong> real soldered hardware, <strong>NOT</strong> the final Rev 4.5 monolithic layout, and <strong>NOT</strong> official AMD CAD (IC tops intentionally blank). <strong>Do NOT blind-fab</strong> — read <a href="#wip-experimental-test-rig-v1--untested-do-not-fab">Rev 4.5 warnings</a> first.</em></p>
 
-**Status: Stage 0 complete, WIP.** Every number below was measured on hardware I own (power-off diode/resistance sweep of all 230 edge fingers); anything not yet measured is explicitly marked `TBD`.
+</details>
 
-**Three confirmed facts (230 pins measured, no guesswork):**
-
-1. **Pin inventory** — 230 pins = **82 GND** (41 front + 41 back) + **148 non-GND** (34 differential pairs on the front + 34 on the back + 6 special sideband pins per face).
-2. **Two different high-speed circuits** — front pairs show an asymmetric diode drop with a **pair-private `~1.55 kΩ`** branch; back pairs show a symmetric drop on **one shared `~2.07 kΩ` rail**. This strongly supports **cross-face mating** (`Card A Front ↔ Card B Back`).
-3. **No series AC-coupling caps on the MI50 card** for those 68 pairs — every finger reads a finite diode/resistance value, never `OL`. So the DC-blocking caps are either on the `102-D24403` bridge backside, or the link is DC-coupled.
-
-**Current blockers (why the KiCad bridge is not released yet):** (a) lane order / swizzle and the extra 2 pairs per face (**68 vs. the 64** that 2 × 16-lane links need); (b) AC-coupling vs. DC and the true role of the **`U50`** TSSOP-24 on the factory bridge; (c) the **`k = 1–12`** sideband protocol; (d) exact receptacle pitch / PCB length for a 6-layer layout.
+**Current blockers (why the KiCad bridge is not released yet):** (a) lane order / swizzle and the difference between 68 candidate pairs and the 64 in a two-link, 16-lane hypothesis; (b) AC-coupling vs. DC and the true role of the **`U50`** TSSOP-24 on the factory bridge; (c) the **`k = 1–12`** sideband protocol; (d) final mechanical fit and PCB length for a 6-layer layout.
 
 **Three ways to unblock this — nobody needs to ship a board:** ① one sharp photo of the `102-D24403` backside; ② one oblique macro of `U50`'s laser marking; ③ five minutes of continuity checks on a few pairs. Details and issue titles: [How You Can Help](#how-you-can-help).
 
@@ -30,7 +41,7 @@ This is a **Stage 0 measurement set**, not a finished schematic.
 
 | Usable now | Do not use yet |
 |---|---|
-| [`pairs.csv`](docs/pairs.csv) - all 68 differential pairs, P/N named `SIG_A` / `SIG_B` | lane order, TX/RX direction, polarity |
+| [`pairs.csv`](docs/pairs.csv) - 68 candidate main-array pairs labeled `SIG_A` / `SIG_B` | lane order, TX/RX direction, polarity |
 | [`pinout_230.csv`](pinout_230.csv) - per-pin class and diode drops | link 0 / link 1 split |
 | [`NETS.md`](docs/NETS.md) - connection model and the list of unknowns | AC-coupling placement, `U50` / `U60` identity |
 | [`SIDEBAND.md`](docs/SIDEBAND.md) - the 12 sideband pins, measured values only, no signal names | any functional name (presence, reset, clock, bus) |
@@ -56,11 +67,11 @@ Nothing in this section has been electrically confirmed on an MI50 `102-D24401` 
 
 - **Confirmed reference designators & populate state (from `D24401`/`D24403` photos, see [Issue #3](https://github.com/gch762/mi50-xgmi-bridge-research/issues/3)):** Left-side cluster contains **`U40`** (`SOT-23-5`), **`U50`** (`TSSOP-24`, laser marking unreadable), **`U60`** (`SC-70-5`, **physically populated — not DNP**), and **`Y40`** (crystal/oscillator footprint; **frequency unverified**).
 - **`U50` (`TSSOP-24`) — inferred candidates (unverified on MI50):**
-  - **Primary hypothesis (~80–90% family, ~50–70% exact part):** 4-output differential clock generator (`100 MHz` HCSL/LVDS) — **`NB3N51054DTR2G`** (onsemi, active, no encrypted firmware; preferred) or **`841S104EGILF`** (Renesas/IDT, active; `-02` variants EOL). **Basis:** `MI100` bridge `U5` capture (`mi100-bridge-u5-macro-blurry.jpg`), where `NB3N5 / 1054G` is faintly legible, and rotating it `180°` matches the MI50 `U50` / `Y40` placement. **Key checks to confirm/falsify:** `Pin 12 = IREF` (`475 Ω ±1%` to GND), `VDD = 4/10/17/22`, `VDDA = 14`, `VSS = 3/9/11/13/16`, `XTAL = 18/19`, `SCLK/SDATA = 20/21`, outputs `1/2, 5/6, 7/8, 23/24`, **7-bit I²C `0x69`** (`0xD2/0xD3`). *Open tension:* `F-K6/K7` (`P11/P13`, `Class D`) is the only DC-open pair in `k = 1–12` (1 pair per card = 2 outputs total, not 4), and the `7×2` passive bank sits near `Pins 12→~6` rather than right beside `1/2, 23/24`.
+  - **Primary working hypothesis:** 4-output differential clock generator (`100 MHz` HCSL/LVDS) — **`NB3N51054DTR2G`** (onsemi, active, no encrypted firmware; preferred) or **`841S104EGILF`** (Renesas/IDT, active; `-02` variants EOL). **Basis:** `MI100` bridge `U5` capture (`mi100-bridge-u5-macro-blurry.jpg`), where `NB3N5 / 1054G` is faintly legible, and rotating it `180°` matches the MI50 `U50` / `Y40` placement. **Key checks to confirm/falsify:** `Pin 12 = IREF` (`475 Ω ±1%` to GND), `VDD = 4/10/17/22`, `VDDA = 14`, `VSS = 3/9/11/13/16`, `XTAL = 18/19`, `SCLK/SDATA = 20/21`, outputs `1/2, 5/6, 7/8, 23/24`, **7-bit I²C `0x69`** (`0xD2/0xD3`). *Open tension:* `F-K6/K7` (`P11/P13`, `Class D`) is the only DC-open pair in `k = 1–12` (1 pair per card = 2 outputs total, not 4), and the `7×2` passive bank sits near `Pins 12→~6` rather than right beside `1/2, 23/24`.
   - **Alternative unverified `U50` candidates** (kept until ruled out by `Pin 12` / I²C / macro): `TCA9535PWR` (I/O expander, `0x20–0x27`), `TCA9548APWR` (I²C mux, `0x70–0x77`), `SN74LVC8T245PW` (level shifter), `SN74CBT3384APW` (bus switch), or `LPC804M101JDH24` (MCU).
 - **`U60` (`SC-70-5`) — populated, identity completely unknown:** There is **no measurement** behind any claim that `U60` is an EEPROM or a mandatory validation/auth device. The `0x50–0x57` I²C range appears in this project **strictly as a planned probe range**, not a detected response. Unverified package-compatible candidates only: **`24AA02T-I/LT`** (small I²C EEPROM, `0x50–0x57`), **`SN74LVC1G125DCKR`** (single bus buffer), or **`TPS3801`** (voltage supervisor/reset).
 - **`U40` (`SOT-23-5`) — unverified:** Candidate is a 3.3 V LDO such as **`TLV70033DDCR`** (`1=IN, 2=GND, 3=EN, 4=NC, 5=OUT`) or a small load switch.
-- **`68` differential pairs versus the `64` needed for two 16-lane links** — still unexplained. These 4 extra pairs are the largest open question in the Stage 0 data, and they are also what makes a 4-card topology electrically plausible.
+- **68 candidate pairs versus 64 in a two-link hypothesis** — the difference remains unexplained and does not establish a four-card topology.
 
 ---
 
@@ -94,18 +105,15 @@ Nothing in this section has been electrically confirmed on an MI50 `102-D24401` 
   - **82 GND pins** (41 front + 41 back)
   - **148 non-GND pins:** `34` differential pairs on the front + `34` differential pairs on the back (`68` pairs = `136` pins) + `6` special pins on each face (`12` pins).
 - **Front vs. back high-speed arrays are two completely different circuits:**
-  - **Front 34 pairs (`Class A`):** Asymmetric diode drop (`0.397–0.402 V` / `0.854–0.855 V`), `~1.54–1.56 kΩ` pair-private differential resistance (cross-pair = `OL`).
-  - **Back 34 pairs (`Class B`):** Symmetric diode drop (`0.271–0.277 V` / `0.277–0.279 V`), `~2.07 kΩ` to GND, `~4.69–4.79 kΩ` both intra-pair and across distant pairs — consistent with all 68 pins sharing one common internal bias/termination rail.
-  - This strongly supports **cross-face mating** (`Card A Front <-> Card B Back`, `Card A Back <-> Card B Front`).
-- **No hidden AC-coupling caps on the main card's 68 high-speed pairs:**
-  - Because every main-array finger shows finite DC diode/resistance readings (not `OL`), MI50 itself (including under `U1`) has **no series AC-coupling capacitors** on those 68 pairs.
-  - No row of xGMI coupling caps was spotted on either side of the MI50 PCB (a diagonal 0201 array on the back near the PCIe edge is PCIe Gen4 TX coupling, not xGMI).
-  - Therefore, series AC coupling caps are either **on the backside of `102-D24403`**, or the link is **DC-coupled**.
+  - **Front 34 candidate pairs (`Class A`):** Asymmetric diode drop (`0.397–0.402 V` / `0.854–0.855 V`), `~1.54–1.56 kΩ` pair-private differential resistance (cross-pair = `OL`).
+  - **Back 34 candidate pairs (`Class B`):** Symmetric diode drop (`0.271–0.277 V` / `0.277–0.279 V`), `~2.07 kΩ` to GND, `~4.69–4.79 kΩ` both intra-pair and across distant pairs — consistent with all 68 pins sharing a possible shared internal bias/termination rail.
+  - This is consistent with the **cross-face mating hypothesis** (`Card A Front <-> Card B Back`, `Card A Back <-> Card B Front`).
+- **Coupling topology remains unverified:** No row of xGMI series coupling capacitors was identified in the visual inspection described here. Finite diode-mode readings do not exclude parallel paths or establish the absence of series capacitors. Bridge continuity and component tracing are needed.
 - **`68` vs. `64` pairs anomaly:**
-  - Two 16-lane bidirectional links require `2 x (16 TX + 16 RX) = 64` pairs. We measured **`68` pairs** (`34` per side = **+2 extra pairs per face**), and the keying notch splits them `21 + 13` (not `16 + 16`). Whether the extra pairs are forwarded clock, redundancy/spare, or sideband is **TBD**.
+  - A two-link, 16-lane hypothesis would require `2 x (16 TX + 16 RX) = 64` pairs. The current grouping contains **`68` candidate pairs** (`34` per side), and the keying notch splits them `21 + 13` (not `16 + 16`). Possible explanations include clock, spare or sideband signals; the interpretation is **TBD**.
 - **Reference bridge `U40`/`U50`/`U60`/`Y40` observation (from `D24401`/`D24403` photos, see [Issue #3](https://github.com/gch762/mi50-xgmi-bridge-research/issues/3) & [source Bilibili post](https://m.bilibili.com/opus/1176695321174999048)):**
   - On both black `D24401` (`P/N 102D2440100 000001`, `1910`) and blue `D24403` (`2007`) — which share `MODEL: D244`, UL `E154871`, and KC `R-R-ATI-102-D24401` — both receptacles sit identically oriented (long bank left, notch + short bank right). The left-side IC cluster near `k=1..12` resolves four designators: **`U40`** (`SOT-23-5`), **`U50`** (`TSSOP-24`, `12+12`, laser marking still unreadable), **`U60`** (`SC-70-5`, **physically populated — not DNP**, identity unknown), and **`Y40`** (crystal/oscillator footprint, frequency unverified), flanked by dense passive arrays.
-  - On the same post, a blue `D24403` mounted on `2× MI50 32G` (flashed/recognized as `Radeon Pro VII`, `Pro 25.Q4` Win11 driver) brings up `GPU 0 (Link 0)` / `GPU 1 (Link 0)` in Windows Task Manager (`GPU-Z CrossFire: Disabled (Available)`), confirming the physical `Link 0` handshake works — FurMark/3DMark/Windows LLM paths show no gain because xGMI is a GPU↔GPU P2P interconnect, not unified Windows VRAM pooling.
+  - On the same post, a blue `D24403` mounted on `2× MI50 32G` (flashed/recognized as `Radeon Pro VII`, `Pro 25.Q4` Win11 driver) brings up `GPU 0 (Link 0)` / `GPU 1 (Link 0)` in Windows Task Manager (`GPU-Z CrossFire: Disabled (Available)`), which the source reports as a `Link 0` handshake — FurMark/3DMark/Windows LLM paths show no gain because xGMI is a GPU↔GPU P2P interconnect, not unified Windows VRAM pooling.
   - That footprint strongly favors a clock generator, level shifter, bus switch/buffer, I²C mux / I/O expander, power-sequencing glue, or small MCU over a 3–8 pin crypto auth IC (see [*Open Hypotheses*](#open-hypotheses-unverified--u50-u60-u40-y40) for inferred candidates and planned probe addresses `0x69`, `0x20–0x27`, `0x70–0x77`, `0x50–0x57`).
 - **Note on prior assumptions ruled out:**
   - Back-side `~0.274 V` is a symmetric kΩ-level common network, **not** a low-Vf diode or a hard-wired 50 Ω DC termination.
@@ -176,15 +184,15 @@ No. As of this writing there is no published pinout, schematic, or KiCad design 
 
 ### Which connector fits the MI50 230-pin xGMI edge fingers?
 
-The known-good mating part is the **Amphenol ICC Slim Cool Edge `SET023023101011`**: **0.65 mm pitch, 75 + 40 keyed, 230-pin SMT, 1.60 mm card thickness**, `7.00 mm` body/ear width (verified via rev. 6 drawing in [Issue #4](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4); `3.74 mm` is the hex guide-pin ref, not ear width). **0.60 mm pitch** parts — `SFF-TA-1002`, the common OCP/EDSFF connector family, and NVIDIA's 0.60 mm 124-pin NVLink connector — do **not** fit; the pitch error accumulates to millimetres across 115 pins per side. Note that some distributor pages for `SET023023101011` mention `SFF-TA-1034`/`EDSFF` in their catalogue text, so verify **0.65 mm / 75+40 / 230-pin / 1.60 mm** rather than trusting a family name.
+The drawing-matched candidate receptacle is the **Amphenol ICC Slim Cool Edge `SET023023101011`**: **0.65 mm pitch, 75 + 40 keyed, 230-pin SMT, 1.60 mm card thickness**, `7.00 mm` body/ear width (verified via rev. 6 drawing in [Issue #4](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4); `3.74 mm` is the hex guide-pin ref, not ear width). **0.60 mm pitch** parts — `SFF-TA-1002`, the common OCP/EDSFF connector family, and NVIDIA's 0.60 mm 124-pin NVLink connector — do **not** fit; the pitch error accumulates to millimetres across 115 pins per side. Note that some distributor pages for `SET023023101011` mention `SFF-TA-1034`/`EDSFF` in their catalogue text, so verify **0.65 mm / 75+40 / 230-pin / 1.60 mm** rather than trusting a family name.
 
 ### Are the xGMI AC-coupling capacitors on the MI50 card or on the 102-D24403 bridge?
 
-They are **not** on the MI50 card. Every one of the 68 high-speed fingers reads a finite DC diode/resistance value, never `OL`, so there is no series DC-blocking capacitor in those differential lines on the MI50 PCB itself (including under the `U1` package). That leaves two possibilities: the 0201 series caps sit on the **`102-D24403` bridge backside**, or the link is **DC-coupled** end to end. Distinguishing the two needs one backside photo of a factory bridge — that is the single highest-value contribution right now.
+The location remains unknown. No series xGMI coupling capacitors have been identified on the card so far. Finite power-off readings can arise through other paths and do not establish the coupling topology. Tracing the factory bridge and card is needed; a backside photo may help identify components.
 
-### Why does MI50 xGMI have 68 differential pairs instead of 64?
+### How does the 68-pair grouping relate to a 64-pair link hypothesis?
 
-Two 16-lane bidirectional links need `2 × (16 TX + 16 RX) = 64` pairs, but the sweep found **34 pairs per face = 68 total**, and the keying notch splits the long/short banks `21 + 13` instead of `16 + 16`. The extra 2 pairs per face are **unidentified**: candidates are a forwarded clock, spare/redundancy lanes, or sideband signalling. There is no measurement yet that separates these hypotheses, so treat any claim about the extra pairs as **unverified**.
+If the interface uses two 16-lane bidirectional links, they would need `2 × (16 TX + 16 RX) = 64` pairs, but the grouping contains **34 candidate pairs per face = 68 total**, and the keying notch splits the long/short banks `21 + 13` instead of `16 + 16`. The difference in counts is **unexplained**. Possible explanations are a forwarded clock, spare/redundancy lanes, or sideband signalling. There is no measurement yet that separates these hypotheses, so treat any claim about the extra pairs as **unverified**.
 
 ### Is 102-D24403 / 102-D24401 passive or active, and what are U50 / U60?
 
@@ -235,7 +243,7 @@ Both images are the author's own and licensed `CC BY-SA 4.0`.
 
 ## Major Open Questions
 
-1. **Lane mapping / swizzle / dual-link boundary:** Is the main array straight-through (`Card A Front(k) <-> Card B Back(k)`), or is there lane reversal, local swizzle, or Link 0/1 crossover? What are the extra 2 pairs per side (`68` vs. `64`)?
+1. **Lane mapping / swizzle / dual-link boundary:** Is the main array straight-through (`Card A Front(k) <-> Card B Back(k)`), or is there lane reversal, local swizzle, or Link 0/1 crossover? What explains the difference between the candidate grouping and the two-link hypothesis?
 2. **TX / RX assignment & AC coupling:** Which face is TX vs. RX (confirmable by powered-on bias/scope probing, though passive cross-face straight-through wiring works symmetrically either way), and does `102-D24403` / `102-D24401` carry series AC-coupling caps on its back side?
 3. **Sideband protocol, `U50`, `U60`, `U40`, `Y40`:** Exact part numbers and roles of `U50` (`TSSOP-24`, leading candidate `NB3N51054` / `841S104`), `U60` (`SC-70-5`, populated, unidentified), `U40` (`SOT-23-5`), and `Y40` frequency (see [*Open Hypotheses*](#open-hypotheses-unverified--u50-u60-u40-y40)); functions/voltages (1.8 V vs. 3.3 V) of `k=1–12`.
 4. **Remaining Stage 0 measurements & post-rev. 6 drawing check:** Full per-pair `SIG_A↔SIG_B` resistance sweep across `L8–L21` and `S4–S13`; resistances on `A'`, `C` (fixed polarity), `D` (`20 MΩ`), and `E`; confirm whether a post-rev. 6 production drawing exists for `SET023023101011` (rev. 6 is marked `"PROPOSAL DRAWING"`, though sheet-2 pegs/pads are already resolved in [Issue #4](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4)), plus factory `D244` receptacle pitch and PCB outline.

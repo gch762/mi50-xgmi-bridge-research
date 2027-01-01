@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AMD Instinct MI50 xGMI 230-pin Bridge (102-D24403) — Stage 0 pinout research</title>
-<meta name="description" content="Power-off multimeter map of all 230 MI50 xGMI edge fingers: 82 GND, 34 front + 34 back differential pairs, no series AC-coupling caps on the card, and a 68-vs-64 pair anomaly. Open reverse-engineering notes toward a 6-layer KiCad bridge for the 102-D24403 xGMI / Infinity Fabric Link.">
+<meta name="description" content="Power-off multimeter map of all 230 MI50 xGMI edge fingers: 82 GND, 68 candidate pairs grouped across both faces, coupling topology still unverified, and a 68-vs-64 pair anomaly. Open reverse-engineering notes toward a 6-layer KiCad bridge for the 102-D24403 xGMI / Infinity Fabric Link.">
 <meta name="keywords" content="MI50 xGMI, 102-D24403, 102-D24401, D24401, D24403, AMD Instinct MI50 bridge, Infinity Fabric Link, 230-pin, SET023023101011, NB3N51054, U50, U60, gfx906, Vega 20, pinout, KiCad, reverse engineering">
 <meta name="author" content="gch762">
 <link rel="canonical" href="https://gch762.github.io/mi50-xgmi-bridge-research/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MI50 xGMI 230-pin bridge research">
 <meta property="og:title" content="AMD Instinct MI50 xGMI 230-pin Bridge (102-D24403) — Stage 0 pinout research">
-<meta property="og:description" content="All 230 MI50 xGMI fingers measured: 82 GND, 68 differential pairs, no series AC-coupling caps on the card, 68 vs 64 pairs unexplained. Open notes aiming at a 6-layer KiCad hard bridge.">
+<meta property="og:description" content="All 230 MI50 xGMI fingers measured: 82 GND, 68 candidate pairs, coupling topology still unverified, 68 vs 64 pairs unexplained. Open notes aiming at a 6-layer KiCad hard bridge.">
 <meta property="og:url" content="https://gch762.github.io/mi50-xgmi-bridge-research/">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AMD Instinct MI50 xGMI 230-pin Bridge (102-D24403) — Stage 0 pinout research">
-<meta name="twitter:description" content="230 pins measured. 82 GND, 68 differential pairs, 68 vs 64 anomaly, no AC-coupling caps on the MI50 card. Seeking a backside photo of a 102-D24403 bridge.">
+<meta name="twitter:description" content="230 pins measured. 82 GND, 68 candidate pairs, 68 vs 64 anomaly, coupling topology unverified. Seeking a backside photo of a 102-D24403 bridge.">
 <style>
   :root {
     color-scheme: light dark;
@@ -102,11 +102,11 @@
 <header>
   <p class="langswitch"><strong>English</strong> | <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md">简体中文</a></p>
   <h1>AMD Instinct MI50 xGMI (230-pin) bridge research — <code>102-D24403</code></h1>
-  <p class="sub">Open, measurement-based reverse-engineering notes for the MI50 top-edge xGMI / Infinity Fabric Link connector. Goal: a published 6-layer KiCad hard bridge. No factory schematic, no guesswork presented as fact.</p>
+  <p class="sub">Open, measurement-based reverse-engineering notes for the MI50 top-edge xGMI / Infinity Fabric Link connector. Goal: a published 6-layer KiCad hard bridge. Measured readings and working hypotheses are documented separately.</p>
   <div class="badges">
     <span class="badge wip">Stage 0 complete · WIP</span>
     <span class="badge">230 pins measured</span>
-    <span class="badge">82 GND / 68 diff pairs</span>
+    <span class="badge">82 GND / 68 candidate pairs</span>
     <span class="badge">CC-BY-SA-4.0</span>
     <span class="badge">Help wanted</span>
   </div>
@@ -114,42 +114,50 @@
 
 <main>
 
+<figure style="margin:1.2rem 0">
+  <img src="images/mi50-230p-overview.svg" alt="Schematic overview of the 230 contact electrical classes" style="width:100%;display:block;border-radius:8px;">
+  <figcaption>Power-off classification from the public CSV. Schematic positions are illustrative. Lane mapping and polarity remain unverified.</figcaption>
+</figure>
+<details>
+<summary>Early test-rig concepts · unbuilt and untested</summary>
 <div class="grid" style="margin-top:1.2rem;">
   <div class="card" style="padding:.55rem;">
-    <img src="images/v1-test-state2-dualcard-sweep-concept.jpg" alt="Early concept visualization of V1 State 2 dual-card test rig" style="width:100%;border-radius:6px;display:block;">
-    <p style="margin:.45rem .25rem .15rem;font-size:.82rem;text-align:center;"><strong>Concept:</strong> dual-card <code>P=24 mm</code> xGMI test rig</p>
+    <img src="images/v1-test-state2-dualcard-sweep-concept.jpg" alt="Early dual-card test rig concept" style="width:100%;border-radius:6px;display:block;">
+    <p><strong>Concept render:</strong> dual-card test rig</p>
   </div>
   <div class="card" style="padding:.55rem;">
-    <img src="images/v1-test-state1-sideband-probe-concept.jpg" alt="Early concept visualization of V1 State 1 low-speed sideband probe setup" style="width:100%;border-radius:6px;display:block;">
-    <p style="margin:.45rem .25rem .15rem;font-size:.82rem;text-align:center;"><strong>Concept:</strong> single-card sideband probe (<code>24M</code> LA)</p>
+    <img src="images/v1-test-state1-sideband-probe-concept.jpg" alt="Early single-card probe concept" style="width:100%;border-radius:6px;display:block;">
+    <p><strong>Concept render:</strong> single-card sideband probe</p>
   </div>
 </div>
-<p style="font-size:.84rem;color:var(--muted);text-align:center;margin:.2rem 0 1.2rem;"><em><strong>Concept visualizations only</strong> — AI-assisted renders, <strong>NOT</strong> real photos, <strong>NOT</strong> final Rev 4.5 geometry, <strong>NOT</strong> official AMD CAD (IC tops blank). <strong>Do NOT blind-fab</strong> — see <a href="#wip-v1">Rev 4.5 warnings</a>.</em></p>
+<p>AI-assisted concept renders. These do not depict assembled hardware, final Rev 4.5 geometry or official AMD CAD. See <a href="#wip-v1">test-rig warnings</a> before any fabrication.</p>
+</details>
 
 <h2>Status, what is known, and what is blocking</h2>
-<p>Every number on this page comes from a power-off diode/resistance sweep of all 230 edge fingers on a physically owned MI50 (Vega 20, <code>gfx906</code>, <code>215-0914174</code>, PCB <code>109-D16387-10_02</code>). Anything not measured is marked <code>TBD</code>.</p>
+<p>The public dataset records power-off readings for 230 contacts on one MI50. Some resistance values are representative or remain <code>TBD</code>.</p>
 
 <div class="grid">
   <div class="card">
-    <h3>① Pin inventory (confirmed)</h3>
-    <p>230 pins = <strong>82 GND</strong> (41 front + 41 back) + <strong>148 non-GND</strong>: 34 differential pairs front, 34 back, 6 special sideband pins per face.</p>
+    <h3>① Contact inventory</h3>
+    <p>82 GND contacts, 136 main-array contacts grouped into 68 candidate pairs, and 12 other contacts.</p>
   </div>
   <div class="card">
-    <h3>② Two different circuits (confirmed)</h3>
-    <p>Front pairs: asymmetric drop with a pair-private <code>~1.55 kΩ</code> branch. Back pairs: symmetric drop on one shared <code>~2.07 kΩ</code> rail. Strongly supports cross-face mating (A front ↔ B back).</p>
+    <h3>② Different readings by face</h3>
+    <p>Front and back arrays show different diode and resistance patterns. A shared back-side network and cross-face mating are hypotheses.</p>
   </div>
   <div class="card">
-    <h3>③ No series AC caps on the card (confirmed)</h3>
-    <p>All 68 high-speed fingers read a finite DC diode/resistance value, never <code>OL</code>. The DC-blocking caps are therefore on the <code>102-D24403</code> backside, or the link is DC-coupled.</p>
+    <h3>③ Coupling remains open</h3>
+    <p>No series xGMI capacitors have been identified on the card so far. Finite power-off readings alone cannot rule them out.</p>
   </div>
 </div>
+<figure style="margin:1rem 0"><img src="images/mi50-array-comparison.svg" alt="Representative Class A and B measurements" style="width:100%;display:block;border-radius:8px;"></figure>
 
 <div class="note">
-  <strong>Blockers (why no KiCad files are released yet):</strong>
-  ① lane order / swizzle and the extra 2 pairs per face (<strong>68 vs. 64</strong>);
+  <strong>Open questions for the final bridge layout:</strong>
+  ① lane order / swizzle and the difference between 68 candidate pairs and the 64 in a two-link hypothesis;
   ② AC-coupling vs. DC and the real role of the <code>U50</code> TSSOP-24 on the factory bridge;
   ③ the <code>k = 1–12</code> sideband protocol;
-  ④ exact receptacle pitch / PCB length for a controlled-impedance layout.
+  ④ final mechanical fit / PCB length for a controlled-impedance layout.
 </div>
 
 <h2>Four ways to unblock this — no shipping required</h2>
@@ -193,6 +201,7 @@
 </div>
 
 <h2>Sideband &amp; isolation zone (<code>k = 1–12</code>, pins 1–24)</h2>
+<figure style="margin:1rem 0"><img src="images/mi50-sideband-detail.svg" alt="Sideband diode readings for pins 1 to 24" style="width:100%;display:block;border-radius:8px;"></figure>
 <div class="tablewrap">
 <table>
   <thead><tr><th>k</th><th>Front pin</th><th>Front Fwd/Rev</th><th>Back pin</th><th>Back Fwd/Rev</th><th>Notes</th></tr></thead>
@@ -227,16 +236,16 @@
 <p>No. There is no published pinout, schematic or KiCad design for <code>102-D24403</code> (<code>102D24403</code>, <code>D244</code>) that this project could find. What is public here is a power-off multimeter map of all 230 fingers on the MI50 side plus the electrical classification derived from it. The bridge-side net-to-net order is still <code>TBD</code>.</p>
 
 <h3>Which connector fits the MI50 230-pin xGMI edge fingers?</h3>
-<p>The known-good mating part is the Amphenol ICC Slim Cool Edge <code>SET023023101011</code>: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 7.00 mm body/ear width (verified in <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/4">Issue #4</a>; <code>3.74 mm</code> is the hex guide-pin ref, not ear width). 0.60 mm pitch parts — <code>SFF-TA-1002</code>, common OCP/EDSFF receptacles, and NVIDIA's 0.60 mm 124-pin NVLink connector — do not fit, because the pitch error accumulates to millimetres across 115 pins per side.</p>
+<p>The drawing-matched candidate receptacle is the Amphenol ICC Slim Cool Edge <code>SET023023101011</code>: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 7.00 mm body/ear width (verified in <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/4">Issue #4</a>; <code>3.74 mm</code> is the hex guide-pin ref, not ear width). 0.60 mm pitch parts — <code>SFF-TA-1002</code>, common OCP/EDSFF receptacles, and NVIDIA's 0.60 mm 124-pin NVLink connector — do not fit, because the pitch error accumulates to millimetres across 115 pins per side.</p>
 
 <h3>Are the xGMI AC-coupling capacitors on the MI50 card or on the 102-D24403 bridge?</h3>
-<p>Not on the MI50 card. All 68 high-speed fingers read finite DC diode/resistance values and never <code>OL</code>, so there is no series DC-blocking capacitor in those differential lines on the MI50 PCB, including under the <code>U1</code> package. The remaining possibilities are 0201 series caps on the <code>102-D24403</code> backside, or a DC-coupled link. One backside photo settles it.</p>
+<p>The location remains unknown. No series xGMI coupling capacitors have been identified on the card so far. Finite power-off readings cannot exclude parallel paths or establish the coupling topology. Tracing the card and factory bridge is needed; a backside photo may help.</p>
 
-<h3>Why does MI50 xGMI have 68 differential pairs instead of 64?</h3>
-<p>Two 16-lane bidirectional links need 2 × (16 TX + 16 RX) = 64 pairs, but the sweep found 34 pairs per face, 68 total, and the keying notch splits the banks 21 + 13 rather than 16 + 16. The extra 2 pairs per face are unidentified: candidates are a forwarded clock, spare/redundancy lanes, or sideband signalling. No measurement yet separates those hypotheses, so treat any claim about them as unverified.</p>
+<h3>How does the 68-pair grouping relate to a 64-pair link hypothesis?</h3>
+<p>If two 16-lane bidirectional links are present, they would need 64 pairs. The current grouping contains 34 candidate pairs per face, 68 total, and the keying notch splits the banks 21 + 13 rather than 16 + 16. The difference in counts is unexplained. Clock, spare lanes or sideband signals are possible interpretations. No measurement yet separates those hypotheses, so treat any claim about them as unverified.</p>
 
 <h3>Is 102-D24403 / 102-D24401 passive or active, and what are U50 / U60?</h3>
-<p>It cannot be shown to be passive. The sharper black <code>D24401</code> photo (<a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/3">Issue #3</a>) resolves four left-side designators beside <code>k=1–12</code>: <code>U40</code> (<code>SOT-23-5</code>, unverified LDO candidate <code>TLV70033DDCR</code>), <code>U50</code> (<code>TSSOP-24</code>, laser marking unreadable), <code>U60</code> (<code>SC-70-5</code>, <strong>populated — not DNP</strong>, completely unidentified), and <code>Y40</code> (crystal/oscillator footprint, frequency unverified). <strong>Inferred <code>U50</code> candidates (unverified on MI50):</strong> primary 4-output differential clock generator <code>NB3N51054DTR2G</code> / <code>841S104EGILF</code> (~80–90% family / ~50–70% exact, from the MI100 <code>U5</code> capture showing <code>NB3N5 / 1054G</code>; check <code>Pin 12 = 475 Ω</code> and planned I²C probe <code>0x69</code>); alternatives <code>TCA9535PWR</code> (<code>0x20–0x27</code>), <code>TCA9548APWR</code> (<code>0x70–0x77</code>), <code>SN74LVC8T245PW</code>, <code>SN74CBT3384APW</code>, or <code>LPC804M101JDH24</code>. <strong>Unverified <code>U60</code> candidates (no measurement supports EEPROM/auth claims; <code>0x50–0x57</code> is planned-only):</strong> <code>24AA02T-I/LT</code>, <code>SN74LVC1G125DCKR</code>, or <code>TPS3801</code>.</p>
+<p>It cannot be shown to be passive. The sharper black <code>D24401</code> photo (<a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/3">Issue #3</a>) resolves four left-side designators beside <code>k=1–12</code>: <code>U40</code> (<code>SOT-23-5</code>, unverified LDO candidate <code>TLV70033DDCR</code>), <code>U50</code> (<code>TSSOP-24</code>, laser marking unreadable), <code>U60</code> (<code>SC-70-5</code>, <strong>populated — not DNP</strong>, completely unidentified), and <code>Y40</code> (crystal/oscillator footprint, frequency unverified). <strong>Inferred <code>U50</code> candidates (unverified on MI50):</strong> primary 4-output differential clock generator <code>NB3N51054DTR2G</code> / <code>841S104EGILF</code> (unverified, based on the MI100 <code>U5</code> capture showing <code>NB3N5 / 1054G</code>; check <code>Pin 12 = 475 Ω</code> and planned I²C probe <code>0x69</code>); alternatives <code>TCA9535PWR</code> (<code>0x20–0x27</code>), <code>TCA9548APWR</code> (<code>0x70–0x77</code>), <code>SN74LVC8T245PW</code>, <code>SN74CBT3384APW</code>, or <code>LPC804M101JDH24</code>. <strong>Unverified <code>U60</code> candidates (no measurement supports EEPROM/auth claims; <code>0x50–0x57</code> is planned-only):</strong> <code>24AA02T-I/LT</code>, <code>SN74LVC1G125DCKR</code>, or <code>TPS3801</code>.</p>
 
 <h3>How can I help if I own a 102-D24403 (working or broken)?</h3>
 <p>No shipping, loaning or disassembly needed. Any single item unblocks the layout: a high-resolution backside photo, an oblique macro of <code>U50</code> and the adjacent SOT, five minutes of continuity checks on a handful of pairs, or a caliper measurement of the receptacle pitch and PCB outline. Probe points and the AC-cap caveat are listed in the repository's How You Can Help section.</p>
@@ -245,7 +254,7 @@
 <div class="note">
   <strong>Disclaimer:</strong> Nothing in this section is confirmed on a factory <code>102-D24403</code> or tested on powered GPUs. <strong>Even as an experimental test rig, this V1 layout is NOT finalized</strong> — stackup <code>H1</code>, clamps, ZIF/connector choices and sideband wiring may all still change. Production Gerbers are withheld until Stage 1 low-speed capture finishes. Schematics are licensed separately under <strong>CERN-OHL-W-2.0</strong> (KiCad <code>9.0.8</code> ERC: <code>0</code> errors, <code>0</code> warnings).
 </div>
-<p><strong>Why clamped 4L FPC instead of <code>SET023023101011</code> for V1 testing?</strong> Amphenol <code>SET023023101011</code> remains the confirmed mating receptacle for a final 6-layer hard bridge. V1 uses a passive clamped <code>0</code>-IC <strong>Rev 4.5</strong> FPC (<code>90.0 × 80.0 × 0.20 mm</code> monolithic straight-through, 0 cuts; superseded Rev 4.1 <code>R1+R2</code> removed) strictly as a temporary exploration fixture to: (1) avoid paying for <code>2× SET023023101011</code> + SMT on every speculative lane-order spin; (2) attach <code>PA / PB</code> (<code>SUB-3/4</code>) probe strips or <code>CTRL_V12B</code> (<code>SUB-1</code> / <code>v1_ctrl_testrig</code>) via cheap <code>1.0 mm</code> ZIF tails without desoldering receptacles; and (3) bridge a custom <code>P = 24.0 mm</code> slim water-cooled spacing (vs. factory <code>40.64 mm</code>). Trade-off: looser impedance control (<code>~66–93 Ω @ h=25–50 µm</code>, <code>~78–91.5 Ω @ H1=36–50 µm</code> rough estimate) and higher contact/reflection risk than a spring receptacle — rigid corner standoffs are mandatory, and the final hard bridge plans to return to <code>SET023023101011</code>.</p>
+<p><strong>Why clamped 4L FPC instead of <code>SET023023101011</code> for V1 testing?</strong> Amphenol <code>SET023023101011</code> remains the drawing-matched candidate receptacle for a final 6-layer hard bridge. V1 uses a passive clamped <code>0</code>-IC <strong>Rev 4.5</strong> FPC (<code>90.0 × 80.0 × 0.20 mm</code> monolithic straight-through, 0 cuts; superseded Rev 4.1 <code>R1+R2</code> removed) strictly as a temporary exploration fixture to: (1) avoid paying for <code>2× SET023023101011</code> + SMT on every speculative lane-order spin; (2) attach <code>PA / PB</code> (<code>SUB-3/4</code>) probe strips or <code>CTRL_V12B</code> (<code>SUB-1</code> / <code>v1_ctrl_testrig</code>) via cheap <code>1.0 mm</code> ZIF tails without desoldering receptacles; and (3) bridge a custom <code>P = 24.0 mm</code> slim water-cooled spacing (vs. factory <code>40.64 mm</code>). Trade-off: looser impedance control (<code>~66–93 Ω @ h=25–50 µm</code>, <code>~78–91.5 Ω @ H1=36–50 µm</code> rough estimate) and higher contact/reflection risk than a spring receptacle — rigid corner standoffs are mandatory, and the final hard bridge plans to return to <code>SET023023101011</code>.</p>
 <p style="font-size:.9rem;"><img src="images/v1-rev45-do-not-fab-warning-en.png" alt="DO NOT BLIND-FAB warning card comparing superseded Rev 4.1 with Rev 4.5 WIP probe reference" style="width:100%;border-radius:8px;"></p>
 <div class="grid">
   <div class="card">
@@ -297,7 +306,7 @@
       "@type": "TechArticle",
       "@id": "https://gch762.github.io/mi50-xgmi-bridge-research/#article",
       "headline": "AMD Instinct MI50 xGMI 230-pin bridge (102-D24403) reverse-engineering notes",
-      "description": "Power-off multimeter map of all 230 MI50 xGMI edge fingers: 82 GND, 34 front plus 34 back differential pairs, no series AC-coupling caps on the card, and an unexplained 68-vs-64 pair count. Notes toward an open 6-layer KiCad hard bridge.",
+      "description": "Power-off multimeter map of all 230 MI50 xGMI edge fingers: 82 GND, 68 candidate pairs grouped across both faces, coupling topology still unverified, and an unexplained 68-vs-64 pair count. Notes toward an open 6-layer KiCad hard bridge.",
       "url": "https://gch762.github.io/mi50-xgmi-bridge-research/",
       "mainEntityOfPage": "https://gch762.github.io/mi50-xgmi-bridge-research/",
       "inLanguage": "en",
@@ -337,15 +346,15 @@
           "name": "Are the xGMI AC-coupling capacitors on the MI50 card or on the 102-D24403 bridge?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not on the MI50 card. All 68 high-speed fingers read finite DC diode and resistance values and never open circuit, so there is no series DC-blocking capacitor in those differential lines on the MI50 PCB, including under the U1 package. The caps are either on the 102-D24403 backside or the link is DC-coupled; one backside photo resolves it."
+            "text": "The location remains unknown. No series xGMI capacitors have been identified on the card so far. Power-off readings alone cannot exclude parallel paths or determine the coupling topology."
           }
         },
         {
           "@type": "Question",
-          "name": "Why does MI50 xGMI have 68 differential pairs instead of 64?",
+          "name": "How does the 68-pair grouping relate to a 64-pair link hypothesis?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Two 16-lane bidirectional links require 64 pairs, but the measured count is 34 pairs per face, 68 in total, and the keying notch splits the banks 21 plus 13 instead of 16 plus 16. The extra two pairs per face are unidentified: forwarded clock, spare lanes or sideband are all unverified hypotheses."
+            "text": "A two-link, 16-lane hypothesis would require 64 pairs, but the current grouping contains 34 candidate pairs per face, 68 in total, and the keying notch splits the banks 21 plus 13 instead of 16 plus 16. The difference remains unexplained; clock, spare lanes or sideband are unverified hypotheses."
           }
         },
         {
@@ -361,7 +370,7 @@
           "name": "How can I help if I own a 102-D24403 (working or broken)?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No shipping, loaning or disassembly is needed. Any one of these unblocks the layout: a high-resolution backside photo, an oblique macro of U50 and the adjacent SOT, five minutes of continuity checks on a few pairs, or a caliper measurement of the receptacle pitch and PCB outline."
+            "text": "No shipping, loaning or disassembly is needed. Each of these may reduce uncertainty around the layout: a high-resolution backside photo, an oblique macro of U50 and the adjacent SOT, five minutes of continuity checks on a few pairs, or a caliper measurement of the receptacle pitch and PCB outline."
           }
         }
       ]

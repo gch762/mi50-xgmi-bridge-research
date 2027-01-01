@@ -1,5 +1,9 @@
 # SIDEBAND.md - 12 sideband pins (`k = 1-12`) - measured values only
 
+![Sideband contact readings](images/mi50-sideband-detail.svg)
+
+*Power-off readings from the CSV. Functions remain unverified.*
+
 This file lists **measured values only**. No inferred signal names, no function
 guesses, no topology claims. Every number below is copied from `pinout_230.csv`
 (Stage 0, power-off diode / resistance measurement).

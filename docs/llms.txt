@@ -38,21 +38,21 @@ MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
   candidates: 24AA02T-I/LT, SN74LVC1G125DCKR, TPS3801.
 - U40 (SOT-23-5, unverified): TLV70033DDCR 3.3 V LDO or load switch.
 
-## Confirmed (Stage 0, power-off multimeter, all 230 fingers)
+## Stage 0 observations (power-off multimeter, 230 contacts)
 
 - Pin inventory: 230 pins = 82 GND (41 front + 41 back) + 148 non-GND
-  (34 differential pairs front + 34 differential pairs back + 6 special
-  sideband pins per face).
-- Front and back high-speed arrays are two different circuits: front
+  (136 main-array contacts grouped into 68 candidate pairs + 12 other
+  contacts).
+- Front and back arrays show different measured patterns: front
   (Class A) asymmetric diode drop 0.397-0.402 V / 0.854-0.855 V with a
   pair-private ~1.54-1.56 kOhm branch (cross-pair reads OL); back (Class B)
   symmetric 0.271-0.277 V / 0.277-0.279 V, ~2.07 kOhm to GND, ~4.69-4.79
-  kOhm intra-pair and cross-pair, i.e. one shared internal rail. This
-  strongly supports cross-face mating (Card A front <-> Card B back).
-- No series AC-coupling capacitors on the MI50 card itself for those 68
-  pairs: every finger reads a finite DC diode drop, never OL.
-- 68 differential pairs vs the 64 required by 2 x 16-lane bidirectional
-  links, split 21 + 13 by the keying notch instead of 16 + 16.
+  kOhm intra-pair and cross-pair, consistent with a possible shared internal rail. This
+  is consistent with the cross-face mating hypothesis (Card A front <-> Card B back).
+- No series xGMI capacitors have been identified on the card so far. Finite
+  power-off readings alone cannot exclude them; coupling topology is unverified.
+- The grouping contains 68 candidate pairs. A two-link, 16-lane hypothesis
+  would use 64; lane functions and the difference remain unverified.
 
 ## Help needed (four actions, no shipping required)
 
