@@ -13,8 +13,12 @@ shroud, Radeon Pro VII, MODEL D244, 2007) and 102-D24401 (black shroud,
 MI50/MI60, P/N 102D2440100 000001, MODEL D244, 1910; both share UL E154871
 and KC R-R-ATI-102-D24401), mating receptacle Amphenol ICC Slim Cool Edge
 SET023023101011 (0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card
-thickness; customer drawing C SET02302310101X rev. 6 linked via DigiKey in
-Issue #4, PDF not redistributed), on-card connector designator xGMI_CON1,
+thickness, 7.00 mm body/ear width; 3.74 mm is Detail A hex guide-pin ref, not
+ear width; rev. 6 "PROPOSAL DRAWING" C SET02302310101X linked via DigiKey &
+audited in Issue #4 by @CELIANVF: 3.925 mm same-face key gap, 0.325 mm stagger,
+0.40x1.50 mm PCB pads, 3.42 mm row spacing, 2.70x3.60 mm right solder tab,
+51.45 mm key-to-right-slot-wall vs 52.50 mm peg span, round pegs Ø1.25 / Ø1.35 /
+Ø2.15 mm @ 34.05 mm; PDF not redistributed), on-card connector designator xGMI_CON1,
 component references U1, U40, U50, U60, Y40, U101, R127, R128, R142, TP4004.
 MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
 199-999764 are unverified.

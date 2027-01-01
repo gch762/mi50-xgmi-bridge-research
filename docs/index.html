@@ -169,7 +169,7 @@
     <tr><td>GPU</td><td>AMD Instinct MI50 (Vega 20, <code>gfx906</code>, <code>215-0914174</code>); <code>MI60</code> is <strong>unverified</strong></td></tr>
     <tr><td>Main card PCB</td><td><code>109-D16387-10_02</code> (Model <code>D163</code>), connector designator <code>xGMI_CON1</code>, SerDes fanout under <code>U1</code></td></tr>
     <tr><td>Reference bridges</td><td><code>102-D24403</code> (blue, Radeon Pro VII, <code>2007</code>) &amp; <code>102-D24401</code> (black, MI50/MI60, <code>P/N 102D2440100 000001</code>, <code>1910</code>); both <code>MODEL: D244</code>, UL <code>E154871</code>, KC <code>R-R-ATI-102-D24401</code> (see <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/3">Issue #3</a>)</td></tr>
-    <tr><td>Matching receptacle</td><td>Amphenol ICC Slim Cool Edge <code>SET023023101011</code> — 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm ears · customer drawing <code>C SET02302310101X rev. 6</code> (<a href="https://media.digikey.com/pdf/Data%20Sheets/Amphenol%20PDFs/SET02302310101X-6.pdf">DigiKey</a>, link only; <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/4">Issue #4</a>)</td></tr>
+    <tr><td>Matching receptacle</td><td>Amphenol ICC Slim Cool Edge <code>SET023023101011</code> — 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 7.00 mm body/ear width (<code>3.74 mm</code> is hex guide-pin ref, not ear width) · rev. 6 <code>"PROPOSAL DRAWING"</code> (<a href="https://media.digikey.com/pdf/Data%20Sheets/Amphenol%20PDFs/SET02302310101X-6.pdf">DigiKey</a>, link only; pads <code>0.40×1.50 mm</code>, row spacing <code>3.42 mm</code>, round pegs <code>Ø1.25 / Ø1.35 @ 52.50 / Ø2.15 @ 34.05</code>, solder tab <code>2.70×3.60 mm</code> — verified via <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/4">Issue #4</a> by @CELIANVF)</td></tr>
     <tr><td>Rated bandwidth</td><td><code>2 × 100 GB/s</code> bidirectional (~23–25 Gbps/lane theoretical)</td></tr>
   </tbody>
 </table>
@@ -227,7 +227,7 @@
 <p>No. There is no published pinout, schematic or KiCad design for <code>102-D24403</code> (<code>102D24403</code>, <code>D244</code>) that this project could find. What is public here is a power-off multimeter map of all 230 fingers on the MI50 side plus the electrical classification derived from it. The bridge-side net-to-net order is still <code>TBD</code>.</p>
 
 <h3>Which connector fits the MI50 230-pin xGMI edge fingers?</h3>
-<p>The known-good mating part is the Amphenol ICC Slim Cool Edge <code>SET023023101011</code>: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm mounting ears. 0.60 mm pitch parts — <code>SFF-TA-1002</code>, common OCP/EDSFF receptacles, and NVIDIA's 0.60 mm 124-pin NVLink connector — do not fit, because the pitch error accumulates to millimetres across 115 pins per side.</p>
+<p>The known-good mating part is the Amphenol ICC Slim Cool Edge <code>SET023023101011</code>: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 7.00 mm body/ear width (verified in <a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/4">Issue #4</a>; <code>3.74 mm</code> is the hex guide-pin ref, not ear width). 0.60 mm pitch parts — <code>SFF-TA-1002</code>, common OCP/EDSFF receptacles, and NVIDIA's 0.60 mm 124-pin NVLink connector — do not fit, because the pitch error accumulates to millimetres across 115 pins per side.</p>
 
 <h3>Are the xGMI AC-coupling capacitors on the MI50 card or on the 102-D24403 bridge?</h3>
 <p>Not on the MI50 card. All 68 high-speed fingers read finite DC diode/resistance values and never <code>OL</code>, so there is no series DC-blocking capacitor in those differential lines on the MI50 PCB, including under the <code>U1</code> package. The remaining possibilities are 0201 series caps on the <code>102-D24403</code> backside, or a DC-coupled link. One backside photo settles it.</p>
@@ -329,7 +329,7 @@
           "name": "Which connector fits the MI50 230-pin xGMI edge fingers?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The Amphenol ICC Slim Cool Edge SET023023101011: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 3.74 mm mounting ears. 0.60 mm parts such as SFF-TA-1002, common OCP/EDSFF receptacles and NVIDIA's 0.60 mm 124-pin NVLink connector do not fit because the pitch error accumulates to millimetres across 115 pins per side."
+            "text": "The Amphenol ICC Slim Cool Edge SET023023101011: 0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card thickness, 7.00 mm body/ear width (rev. 6 proposal drawing verified in Issue #4: 0.40x1.50 mm PCB pads, 3.42 mm row spacing, round pegs Ø1.25/Ø1.35@52.50/Ø2.15@34.05, 2.70x3.60 mm solder tab; 3.74 mm is the hex guide-pin ref, not ear width). 0.60 mm parts such as SFF-TA-1002, common OCP/EDSFF receptacles and NVIDIA's 0.60 mm 124-pin NVLink connector do not fit because the pitch error accumulates to millimetres across 115 pins per side."
           }
         },
         {
