@@ -278,17 +278,19 @@ Although Amphenol **`SET023023101011`** remains the confirmed compatible mating 
 
 > **Read before touching any fab button:** [`hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) — covers the `Rev 4.1 → Rev 4.5` changes, 5 hard pitfalls, `∩` U-bend chirality, `C19269355` bottom-contact ZIF orientation, and staged `CTRL_V12B` bring-up. **Reference visuals only — no production Gerbers are published.**
 
-![DO NOT BLIND-FAB: Rev 4.1 superseded by Rev 4.5 WIP probe reference and 5 hard pitfalls](docs/images/v1-rev45-do-not-fab-warning.png)
+![DO NOT BLIND-FAB: Rev 4.1 superseded by Rev 4.5 WIP probe reference and 5 hard pitfalls](docs/images/v1-rev45-do-not-fab-warning-en.png)
 
 | Rev 4.5 4-Layer Overview (`90×80×0.20 mm` monolithic straight) | Key Notch (`3.925 mm`), ZIF Tail PI & Bend Envelope |
 | :---: | :---: |
-| ![Rev 4.5 4-layer overview](docs/images/v1-fpc-rev45-layers.png) | ![Rev 4.5 notch, ZIF tail and bend details](docs/images/v1-fpc-rev45-details-bend.png) |
+| ![Rev 4.5 4-layer overview](docs/images/v1-fpc-rev45-layers-en.png) | ![Rev 4.5 notch, ZIF tail and bend details](docs/images/v1-fpc-rev45-details-bend-en.png) |
 
 | Cross-Face U-Bend, Bottom-Contact ZIF & Safe Wiring | `CTRL_V12B` Cut-Lane & Staged Assembly Map |
 | :---: | :---: |
-| ![U-bend topology, ZIF orientation and safe bench wiring](docs/images/v1-fpc-rev45-mating-zif-guide.png) | ![CTRL_V12B assembly map](docs/images/v1-ctrl-v12b-assembly-map.png) |
+| ![U-bend topology, ZIF orientation and safe bench wiring](docs/images/v1-fpc-rev45-mating-zif-guide-en.png) | ![CTRL_V12B assembly map](docs/images/v1-ctrl-v12b-assembly-map-en.png) |
 
-![Rev 4.5 1:1 fit-check reference preview (not a production file)](docs/images/v1-fpc-rev45-fit-check.png)
+![Rev 4.5 1:1 fit-check reference preview (not a production file)](docs/images/v1-fpc-rev45-fit-check-en.png)
+
+*(Chinese versions of the same 6 diagrams are embedded in [`README.zh-CN.md`](README.zh-CN.md).)*
 
 ### Retained KiCad 9 Schematic (`CERN-OHL-W-2.0`, `ERC: 0 errors`)
 

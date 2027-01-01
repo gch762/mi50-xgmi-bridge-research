@@ -62,6 +62,8 @@
 
 ## English Quick Summary (Do Not Blind-Fab)
 
+**English-labeled diagrams:** [warning card](../../docs/images/v1-rev45-do-not-fab-warning-en.png) · [4-layer overview](../../docs/images/v1-fpc-rev45-layers-en.png) · [notch / ZIF / bend details](../../docs/images/v1-fpc-rev45-details-bend-en.png) · [1:1 fit-check](../../docs/images/v1-fpc-rev45-fit-check-en.png) · [U-bend & ZIF guide](../../docs/images/v1-fpc-rev45-mating-zif-guide-en.png) · [CTRL_V12B assembly map](../../docs/images/v1-ctrl-v12b-assembly-map-en.png)
+
 - The old **Rev 4.1** schematic (`v1_fpc_bridge_wip.kicad_sch` / `.svg`) has been **removed from `main`** (recoverable from Git history) and superseded by the **Rev 4.5** monolithic passive probe layout shown above (`90 × 80 × 0.20 mm`, `KEY_X = 60.00 mm`, `K75↔S1 = 3.925 mm`, balanced orthogonal `L4`, `2×` separate `5.30 × 13.00 mm` `0.10 mm` back PI stiffeners).
 - **Do NOT fabricate expecting working 25 Gbps xGMI:** Rev 4.5 covers only **115 / 230 pins**, has **no verified lane map / polarity / AC-vs-DC proof / `U50` / `U60`**, **uncontrolled impedance** (`~66–93 Ω` rough estimate across `h=25–50 µm`, requires `1/3 oz` copper), long `4.40 mm` finger capacitance at `12.5 GHz`, an outer-wrap bend arc (`40.53 mm`) exceeding the `38.0 mm` flat-free bend zone at `P = 24.0 mm`, and a short `3.1 mm` flex neck.
 - **No production Gerbers are published.** Always verify continuity with **`Ω ≤ 2 Ω`** (not buzzer mode), clamp any auto-scanner to **`≤ 1.0–1.2 V, ≤ 0.5–1.0 mA`**, run the `24M` logic analyzer on a **battery-powered laptop** after confirming `1.8 V` vs `3.3 V`, never dead-short `PRSNT#` or `R_IREF_OPT`, and **never** twist both Rev 4.5 tails directly into the `CTRL_V12B` `MAIN` ZIF row.

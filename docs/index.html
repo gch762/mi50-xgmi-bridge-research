@@ -230,15 +230,15 @@
   <strong>Disclaimer:</strong> Nothing in this section is confirmed on a factory <code>102-D24403</code> or tested on powered GPUs. <strong>Even as an experimental test rig, this V1 layout is NOT finalized</strong> — stackup <code>H1</code>, clamps, ZIF/connector choices and sideband wiring may all still change. Production Gerbers are withheld until Stage 1 low-speed capture finishes. Schematics are licensed separately under <strong>CERN-OHL-W-2.0</strong> (KiCad <code>9.0.8</code> ERC: <code>0</code> errors, <code>0</code> warnings).
 </div>
 <p><strong>Why clamped 4L FPC instead of <code>SET023023101011</code> for V1 testing?</strong> Amphenol <code>SET023023101011</code> remains the confirmed mating receptacle for a final 6-layer hard bridge. V1 uses a passive clamped <code>0</code>-IC FPC strictly as a temporary exploration fixture to: (1) avoid paying for <code>2× SET023023101011</code> + SMT on every speculative lane-order spin; (2) swap straight/reversed strips and attach <code>SUB-3/4</code> probe strips or <code>SUB-1</code> via cheap <code>1.0 mm</code> ZIF tails without desoldering receptacles; and (3) bridge a custom <code>P = 24.0 mm</code> slim water-cooled spacing (vs. factory <code>40.64 mm</code>). Trade-off: looser impedance control and higher contact/reflection risk than a spring receptacle — rigid corner standoffs are mandatory, and the final hard bridge plans to return to <code>SET023023101011</code>.</p>
-<p style="font-size:.9rem;"><img src="images/v1-rev45-do-not-fab-warning.png" alt="DO NOT BLIND-FAB warning card comparing superseded Rev 4.1 with Rev 4.5 WIP probe reference" style="width:100%;border-radius:8px;"></p>
+<p style="font-size:.9rem;"><img src="images/v1-rev45-do-not-fab-warning-en.png" alt="DO NOT BLIND-FAB warning card comparing superseded Rev 4.1 with Rev 4.5 WIP probe reference" style="width:100%;border-radius:8px;"></p>
 <div class="grid">
   <div class="card">
     <h3>Rev 4.5 — 4-layer overview (WIP reference)</h3>
-    <p><img src="images/v1-fpc-rev45-layers.png" alt="Rev 4.5 4-layer overview: L1 signal, L2/L3 solid GND, L4 orthogonal balance strips" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
+    <p><img src="images/v1-fpc-rev45-layers-en.png" alt="Rev 4.5 4-layer overview: L1 signal, L2/L3 solid GND, L4 orthogonal balance strips" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
   </div>
   <div class="card">
     <h3>Rev 4.5 — Cross-face U-bend &amp; ZIF guide</h3>
-    <p><img src="images/v1-fpc-rev45-mating-zif-guide.png" alt="Cross-face U-bend topology, C19269355 bottom-contact ZIF orientation and safe bench wiring" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
+    <p><img src="images/v1-fpc-rev45-mating-zif-guide-en.png" alt="Cross-face U-bend topology, C19269355 bottom-contact ZIF orientation and safe bench wiring" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
   </div>
 </div>
 <div class="grid">
@@ -254,7 +254,8 @@
 <p style="font-size:.86rem;color:var(--muted);"><em>Early concept diagrams above are AI-assisted visualizations (not real photos, not final Rev 4.5 geometry, not official AMD CAD; IC tops intentionally blank). Superseded Rev 4.1 schematic files were removed from <code>main</code> (recoverable from Git history).</em></p>
 <ul>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md"><strong>BUILD_TEST_GUIDE.md</strong></a> — simplified illustrated Rev 4.5 safety &amp; test guide (ZH/EN, <strong>DO NOT BLIND-FAB</strong>)</li>
-  <li><a href="images/v1-fpc-rev45-details-bend.png">Rev 4.5 notch / ZIF / bend details PNG</a> · <a href="images/v1-fpc-rev45-fit-check.png">1:1 fit-check reference PNG</a> · <a href="images/v1-ctrl-v12b-assembly-map.png">CTRL_V12B assembly map PNG</a> · <a href="images/v1-ctrl-testrig-schematic.png">V1-CTRL Test Rig WIP schematic PNG</a></li>
+  <li><a href="images/v1-fpc-rev45-details-bend-en.png">Rev 4.5 notch / ZIF / bend details (EN)</a> · <a href="images/v1-fpc-rev45-fit-check-en.png">1:1 fit-check preview (EN)</a> · <a href="images/v1-ctrl-v12b-assembly-map-en.png">CTRL_V12B assembly map (EN)</a> · <a href="images/v1-ctrl-testrig-schematic.png">V1-CTRL schematic PNG</a></li>
+  <li>Chinese diagram mirrors: <a href="images/v1-rev45-do-not-fab-warning.png">warning</a> · <a href="images/v1-fpc-rev45-layers.png">layers</a> · <a href="images/v1-fpc-rev45-details-bend.png">details</a> · <a href="images/v1-fpc-rev45-fit-check.png">1:1</a> · <a href="images/v1-fpc-rev45-mating-zif-guide.png">ZIF guide</a> · <a href="images/v1-ctrl-v12b-assembly-map.png">CTRL map</a></li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip"><code>hardware/v1-experimental-wip/</code></a> — retained <code>v1_ctrl_testrig</code> KiCad 9 schematic (<code>.kicad_sch</code> + <code>.svg</code>)</li>
 </ul>
 

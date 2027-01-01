@@ -80,8 +80,9 @@ MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
 - hardware/v1-experimental-wip/: retained v1_ctrl_testrig KiCad 9 schematic
   (.kicad_sch and .svg, ERC 0 errors, CERN-OHL-W-2.0) — NOT tested, no Gerbers.
   https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip
-- docs/images/v1-rev45-*.png & v1-ctrl-v12b-assembly-map.png: sanitized Rev 4.5
-  reference renders, warning card, U-bend/ZIF guide, and CTRL_V12B layout map.
+- docs/images/v1-rev45-*.png & v1-ctrl-v12b-assembly-map*.png: sanitized Rev 4.5
+  reference renders, warning card, U-bend/ZIF guide, and CTRL_V12B layout map
+  (both Chinese and English `-en.png` versions).
 - docs/images/v1-test-state1-sideband-probe-concept.jpg &
   docs/images/v1-test-state2-dualcard-sweep-concept.jpg: early conceptual
   diagrams (NOT real photos, NOT final Rev 4.5 geometry, NOT AMD CAD, blank IC
