@@ -274,15 +274,31 @@ Although Amphenol **`SET023023101011`** remains the confirmed compatible mating 
 | :---: | :---: |
 | ![Conceptual render: State 1 low-speed sideband probe setup](docs/images/v1-test-state1-sideband-probe-concept.jpg) | ![Conceptual render: State 2 dual-card active test rig](docs/images/v1-test-state2-dualcard-sweep-concept.jpg) |
 
+### Updated Rev 4.5 Reference Visuals & Simplified Safety Guide (Still WIP — Do Not Blind-Fab!)
+
+> **Read before touching any fab button:** [`hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) — covers the `Rev 4.1 → Rev 4.5` changes, 5 hard pitfalls, `∩` U-bend chirality, `C19269355` bottom-contact ZIF orientation, and staged `CTRL_V12B` bring-up. **Reference visuals only — no production Gerbers are published.**
+
+![DO NOT BLIND-FAB: Rev 4.1 superseded by Rev 4.5 WIP probe reference and 5 hard pitfalls](docs/images/v1-rev45-do-not-fab-warning.png)
+
+| Rev 4.5 4-Layer Overview (`90×80×0.20 mm` monolithic straight) | Key Notch (`3.925 mm`), ZIF Tail PI & Bend Envelope |
+| :---: | :---: |
+| ![Rev 4.5 4-layer overview](docs/images/v1-fpc-rev45-layers.png) | ![Rev 4.5 notch, ZIF tail and bend details](docs/images/v1-fpc-rev45-details-bend.png) |
+
+| Cross-Face U-Bend, Bottom-Contact ZIF & Safe Wiring | `CTRL_V12B` Cut-Lane & Staged Assembly Map |
+| :---: | :---: |
+| ![U-bend topology, ZIF orientation and safe bench wiring](docs/images/v1-fpc-rev45-mating-zif-guide.png) | ![CTRL_V12B assembly map](docs/images/v1-ctrl-v12b-assembly-map.png) |
+
+![Rev 4.5 1:1 fit-check reference preview (not a production file)](docs/images/v1-fpc-rev45-fit-check.png)
+
 ### Wired KiCad 9 Schematics (`CERN-OHL-W-2.0`, `ERC: 0 errors`)
 
-- **Passive 4L FPC Bridge Rev 4.1 (`99 × 99 × 0.20 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.svg) — `Row 1` (`51.5 mm` straight) + `Row 2` (`46.0 mm` tight-coupled reversal), `12P` sideband soft tails (`Ø1.20 mm` tear-stop holes), `L2` anti-pad pullback.
-- **2L FR-4 Control & Debug 4-in-1 Panel (`100 × 100 × 1.60 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) — `4× 12P` bottom-contact ZIFs, unconfirmed `U50` placeholder + universal clock terminations, `U40` 3.3 V LDO, safe `1 kΩ / 10 kΩ` `PRSNT#` header, `U60`/`SUB-2` (`DNP`), and `SUB-3/4` probe strips.
+- **[SUPERSEDED Rev 4.1 draft — DO NOT FAB] Passive 4L FPC Bridge Rev 4.1 (`99 × 99 × 0.20 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_fpc_bridge_wip.svg) — superseded by the **Rev 4.5** layout above (`90×80 mm` monolithic straight-through, unified `KEY_X = 60.00 / K75↔S1 = 3.925 mm`, `1.40×6.80` rounded relief notches, orthogonal `L4` copper balance, `2×` separate `5.30×13.00 mm` back PI stiffeners); kept only for historical traceability.
+- **2L FR-4 Control & Debug 4-in-1 Panel (`100 × 100 × 1.60 mm`):** [`.kicad_sch`](hardware/v1-experimental-wip/v1_ctrl_testrig.kicad_sch) · [`.svg`](hardware/v1-experimental-wip/v1_ctrl_testrig.svg) — `4× 12P` bottom-contact ZIFs, unconfirmed `U50` placeholder + universal clock terminations, `U40` 3.3 V LDO, safe `1 kΩ / 10 kΩ` `PRSNT#` header, `U60`/`SUB-2` (`DNP`), and `SUB-3/4` probe strips. **Note: do NOT twist both Rev 4.5 `3.1 mm` flex necks directly into the `MAIN` ZIF row.**
 
-![V1-FPC Rev 4.1 WIP schematic preview](docs/images/v1-fpc-bridge-wip-schematic.png)
+![V1-FPC Rev 4.1 (superseded archive) WIP schematic preview](docs/images/v1-fpc-bridge-wip-schematic.png)
 ![V1-CTRL Test Rig WIP schematic preview](docs/images/v1-ctrl-testrig-schematic.png)
 
-*(All `U50`, `CLK`, `I²C 0x69`, `PRSNT#`, lane-order, and Laplace `78–91.5 Ω` labels in these WIP schematics are unverified hypotheses / estimates.)*
+*(All `U50`, `CLK`, `I²C 0x69`, `PRSNT#`, lane-order, and analytical impedance estimates in these WIP references remain unverified; Rev 4.5 requires `1/3 oz` copper and separate `0.10 mm` back PI stiffener verification, and the outer-wrap bend arc `40.53 mm` exceeds the `38.0 mm` bend zone at `P = 24.0 mm`.)*
 
 ---
 
