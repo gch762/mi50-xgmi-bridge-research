@@ -14,7 +14,7 @@ Open, measurement-based reverse-engineering notes and a full 230-pin power-off e
 
 | I want to… | Start here |
 | :--- | :--- |
-| **Read a 1-page engineering summary (completed vs. open)** | [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) |
+| **Read a 1-page engineering summary (completed vs. open)** | [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) · [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) |
 | **Download the `v0.1.0-reference` KiCad 9 starter kit + offline PDFs** | [**GitHub Releases**](https://github.com/gch762/mi50-xgmi-bridge-research/releases) · [`kicad/README.md`](kicad/README.md) · [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) |
 | Download raw 230-pin diode & resistance readings | [`pinout_230.csv`](pinout_230.csv) (231 rows) |
 | Capture a schematic symbol for the 68 candidate pairs | [`docs/pairs.csv`](docs/pairs.csv) · [`docs/NETS.md`](docs/NETS.md) |

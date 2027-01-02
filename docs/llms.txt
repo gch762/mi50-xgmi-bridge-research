@@ -95,6 +95,8 @@ U101, R127, R128, R142, TP4004. MI60 is listed as unverified; bridge P/Ns
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CITATION.cff
 - docs/PROJECT_BRIEF.md: one-page neutral engineering brief with strict Completed / In Transit / Pending Power-Off / Pending Powered Low-Speed / Unverified status matrix.
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/PROJECT_BRIEF.md
+- docs/TEST_PLAN.md: ordered Gate 1 to Gate 6 bench bring-up & validation test plan (power-off acceptance, card baseline, no-bridge PCIe baseline, single-card low-speed sideband capture, Stage 3 hard-bridge transition) with safety redlines and result log template.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/TEST_PLAN.md
 - kicad/README.md: v0.1.0-reference KiCad 9 starter kit (1-MI50, 2-MI50, 4-MI50 unwired skeletons + audited SET023023101011 Rev. 6 footprint + 6-unit & 1-unit 230-pin symbols, CERN-OHL-W-2.0).
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/kicad/README.md
 - workbook/MI50-xGMI-230P-Reference.xlsx: standalone 5-sheet Excel workbook (Overview, Pinout_230, Candidate_Pairs_68, Sideband_k1_12, SET023023101011_Rev6 pad/peg coordinates).

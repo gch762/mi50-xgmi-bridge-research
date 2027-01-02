@@ -14,7 +14,7 @@
 
 | 我想要…… | 从这里开始 |
 | :--- | :--- |
-| **1 分钟速览一页英文工程简报（已完成 vs. 待测/未知）** | [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) |
+| **1 分钟速览一页英文工程简报与到货测试顺序** | [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) · [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) |
 | **下载 `v0.1.0-reference` KiCad 9 起步包 + 离线 PDF / Excel** | [**GitHub Releases**](https://github.com/gch762/mi50-xgmi-bridge-research/releases) · [`kicad/README.md`](kicad/README.md) · [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) |
 | 下载 230 脚完整断电二极管与电阻数据 | [`pinout_230.csv`](pinout_230.csv)（231 行） |
 | 按 68 组候选对绘制连接器符号骨架 | [`docs/pairs.csv`](docs/pairs.csv) · [`docs/NETS.md`](docs/NETS.md) |

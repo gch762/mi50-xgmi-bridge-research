@@ -1,6 +1,6 @@
 # Project Brief — AMD Instinct MI50 xGMI (230-Pin) Bridge Research
 
-> **One-page technical summary** · Repository: [`gch762/mi50-xgmi-bridge-research`](https://github.com/gch762/mi50-xgmi-bridge-research) · Release: [`v0.1.0-reference`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.1.0-reference) · Pages: [`gch762.github.io/mi50-xgmi-bridge-research`](https://gch762.github.io/mi50-xgmi-bridge-research/)  
+> **One-page technical summary** · Repository: [`gch762/mi50-xgmi-bridge-research`](https://github.com/gch762/mi50-xgmi-bridge-research) · Release: [`v0.1.0-reference`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.1.0-reference) · Test Plan: [`docs/TEST_PLAN.md`](TEST_PLAN.md) · Pages: [`gch762.github.io/mi50-xgmi-bridge-research`](https://gch762.github.io/mi50-xgmi-bridge-research/)  
 > **Scope:** Independent, measurement-based reverse engineering of the 230-pin top-edge xGMI / Infinity Fabric Link connector (`xGMI_CON1`) on the AMD Instinct MI50 (`Vega 20`, `gfx906`, `215-0914174`, PCB `109-D16387-10_02`), targeting an open 6-layer KiCad hard bridge to replace the rare factory `102-D24403` / `102-D24401` (`MODEL: D244`).
 
 ---
