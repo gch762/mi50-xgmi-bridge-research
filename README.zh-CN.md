@@ -80,13 +80,25 @@
 
 ---
 
-## 实拍照片（2026-12-28）
+## 实拍照片
+
+### 同族 MI100 桥板实拍（2026-12-28）
 
 本人实拍的同族 **MI100** 桥板（`CC BY-SA 4.0`），用于参考同族机械布局；其 `U5` 芯片可隐约辨认 **`NB3N5 / 1054G`**，这也是 [`docs/HYPOTHESES.md`](docs/HYPOTHESES.md) 中 `U50` 时钟发生器假设的来源，但**不能替代 MI50 原厂 `102-D24403` 样品**。
 
 | MI100 桥板背面（`U5`、`U6`、`U2` 与安装孔） | `U5` 放大特写（隐约可见 `NB3N5 / 1054G`） |
 | :---: | :---: |
 | ![MI100 桥板背面实拍](docs/images/mi100-bridge-board-mounting-holes.jpg) | ![MI100 桥板 U5 微距特写](docs/images/mi100-bridge-u5-macro-blurry.jpg) |
+
+### 自有改装 MI50 水冷实物参考（2027-01-02）
+
+展示非标超薄水冷堆叠的真实硬件背景（`CC BY-SA 4.0`，已裁剪并彻底剥离 EXIF/GPS）。以下三图拍自 **PCIe x16 金手指侧**与供电端（非顶部 `xGMI_CON1` 接口）；叠放图下卡为水冷改装卡、上卡为风冷参考卡，仅作净空示意。
+
+| 超薄铝水冷头（4 水嘴）与双 8-pin EPS 供电端 | `109-D16387-10_02` 丝印与 PCIe x16 金手指尺测 | 叠放净空示意（下水冷 + 上风冷，钢尺参考） |
+| :---: | :---: | :---: |
+| ![自有改装 MI50 超薄铝水冷头与双 8-pin EPS 供电端](docs/images/mi50-waterblock-power-end.jpg) | ![MI50 109-D16387-10_02 丝印与 PCIe x16 金手指钢尺参考](docs/images/mi50-pcb-pcie-ruler.jpg) | ![MI50 下水冷上风冷叠放净空示意与钢尺](docs/images/mi50-waterblock-stack-clearance.jpg) |
+
+*注：叠放图钢尺受拍摄透视/视差影响，**不能替代卡尺读数**——打印 `06_Card_Pitch_Standoff_P24.stl` 前，请先在双卡装好同款水冷头后用卡尺复核实际 PCB 中心距。*
 
 ---
 

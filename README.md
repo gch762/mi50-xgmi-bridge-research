@@ -80,13 +80,25 @@ Open-and-edit **KiCad 9** connector starter projects (`1-MI50`, `2-MI50` bridge 
 
 ---
 
-## Original Photos (2026-12-28)
+## Original Photos
+
+### Sibling MI100 Bridge Photos (2026-12-28)
 
 Author's own photographs of a sibling **MI100** bridge PCB (`CC BY-SA 4.0`). These show the family mechanical layout and a faintly legible **`NB3N5 / 1054G`** marking on `U5`, which motivates the unverified `U50` clock-generator hypothesis in [`docs/HYPOTHESES.md`](docs/HYPOTHESES.md); they do **not** replace an MI50 `102-D24403` specimen.
 
 | MI100 bridge underside (`U5`, `U6`, `U2`, mounting holes) | `U5` zoomed crop (`NB3N5 / 1054G` faintly legible) |
 | :---: | :---: |
 | ![MI100 bridge PCB underside](docs/images/mi100-bridge-board-mounting-holes.jpg) | ![MI100 bridge U5 macro showing NB3N5 / 1054G](docs/images/mi100-bridge-u5-macro-blurry.jpg) |
+
+### Owned Modded MI50 Hardware Context (2027-01-02)
+
+Real hardware context behind the non-standard slim water-cooled stack (`CC BY-SA 4.0`, cropped & EXIF/GPS-stripped). The photos below show the **PCIe x16 edge** and power end (not the top `xGMI_CON1` connector), and the stacked view mixes a bottom water-cooled card with a top air-cooled reference card as a clearance mockup.
+
+| Slim aluminum waterblock (`4` barbs) & dual 8-pin EPS end | `109-D16387-10_02` silkscreen & PCIe x16 edge w/ ruler | Stacked clearance mockup (water bottom + air top, steel ruler) |
+| :---: | :---: | :---: |
+| ![Owned MI50 modded slim aluminum waterblock and dual 8-pin EPS power end](docs/images/mi50-waterblock-power-end.jpg) | ![MI50 109-D16387-10_02 silkscreen and PCIe x16 fingers with steel ruler](docs/images/mi50-pcb-pcie-ruler.jpg) | ![Stacked MI50 clearance mockup with water-cooled bottom card, air-cooled top card, and steel ruler](docs/images/mi50-waterblock-stack-clearance.jpg) |
+
+*Note: Ruler ticks in the stacked mockup include camera perspective/parallax and are **not** a calipered reading — confirm exact PCB-to-PCB pitch with calipers once both cards carry identical slim blocks before printing `06_Card_Pitch_Standoff_P24.stl`.*
 
 ---
 
