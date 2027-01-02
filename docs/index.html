@@ -233,6 +233,9 @@
 <h3>Is 102-D24403 / 102-D24401 passive or active, and what are U50 / U60?</h3>
 <p>It cannot be shown to be passive. The sharper black <code>D24401</code> photo (<a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/3">Issue #3</a>) resolves four left-side designators beside <code>k=1–12</code>: <code>U40</code> (<code>SOT-23-5</code>, unverified LDO candidate <code>TLV70033DDCR</code>), <code>U50</code> (<code>TSSOP-24</code>, laser marking unreadable), <code>U60</code> (<code>SC-70-5</code>, <strong>populated — not DNP</strong>, completely unidentified), and <code>Y40</code> (crystal/oscillator footprint, frequency unverified). <strong>Inferred <code>U50</code> candidates (unverified on MI50):</strong> primary 4-output differential clock generator <code>NB3N51054DTR2G</code> / <code>841S104EGILF</code> (unverified, based on the MI100 <code>U5</code> capture showing <code>NB3N5 / 1054G</code>; check <code>Pin 12 = 475 Ω</code> and planned I²C probe <code>0x69</code>); alternatives <code>TCA9535PWR</code> (<code>0x20–0x27</code>), <code>TCA9548APWR</code> (<code>0x70–0x77</code>), <code>SN74LVC8T245PW</code>, <code>SN74CBT3384APW</code>, or <code>LPC804M101JDH24</code>. <strong>Unverified <code>U60</code> candidates (no measurement supports EEPROM/auth claims; <code>0x50–0x57</code> is planned-only):</strong> <code>24AA02T-I/LT</code>, <code>SN74LVC1G125DCKR</code>, or <code>TPS3801</code>.</p>
 
+<h3>Why does V1 use a clamped 4-layer FPC + 3D-printed clamp instead of SET023023101011?</h3>
+<p><code>SET023023101011</code> remains the target receptacle for the final Stage 3/4 6-layer rigid bridge. V1 temporarily uses a passive, <code>0</code>-IC clamped 4L FPC (<code>Rev 4.5</code>) + zero-support <code>0.4 mm</code> FDM clamp (<code>V1.3</code>, ~¥27–30 reusable hardware) strictly for Stage 1/2 probing: avoid burning <code>2× SET0230</code> (≈ ¥163–184) + 6L PCB + SMT while 4 blockers remain open, tap <code>12P</code> sidebands via <code>1.0 mm</code> ZIFs, and clear <code>P = 24.0 mm</code> slim water blocks (<code>+2.5 mm</code> gap). Trade-off: weaker <code>12.5 GHz</code> SI and untested long-term contact — <strong>not for permanent 25 Gbps builds</strong> (<a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/FPC_RATIONALE_AND_RELIABILITY.md">full matrix</a>).</p>
+
 <h3>How can I help if I own a 102-D24403 (working or broken)?</h3>
 <p>No shipping, loaning or disassembly needed. Any single item unblocks the layout: a high-resolution backside photo, an oblique macro of <code>U50</code> and the adjacent SOT, five minutes of continuity checks on a handful of pairs, or a caliper measurement of the receptacle pitch and PCB outline. Probe points and the AC-cap caveat are listed in the repository's How You Can Help section.</p>
 
@@ -298,7 +301,7 @@
 
 <footer>
   <p>Independent hardware interoperability research based on measurements of legally owned hardware and public connector datasheets. No NDA schematics or proprietary firmware are included. Probing a powered GPU can destroy it — verify pin alignment in diode mode first.</p>
-  <p>Documentation and dataset: CC-BY-SA-4.0. WIP schematics under CERN-OHL-W-2.0. Last updated 2027-01-02.</p>
+  <p>Documentation and dataset: CC-BY-SA-4.0. WIP schematics under CERN-OHL-W-2.0. Last updated 2027-01-03.</p>
 </footer>
 
 </div>
@@ -316,7 +319,7 @@
       "mainEntityOfPage": "https://gch762.github.io/mi50-xgmi-bridge-research/",
       "inLanguage": "en",
       "datePublished": "2026-12-26",
-      "dateModified": "2027-01-02",
+      "dateModified": "2027-01-03",
       "author": { "@type": "Person", "name": "gch762", "url": "https://github.com/gch762" },
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "keywords": "AMD Instinct MI50, xGMI, Infinity Fabric Link, 102-D24403, 230-pin, SET023023101011, gfx906, Vega 20, pinout, reverse engineering, KiCad",
@@ -368,6 +371,14 @@
           "acceptedAnswer": {
             "@type": "Answer",
             "text": "It cannot be shown to be passive. D24401 photos show U40 (SOT-23-5), U50 (TSSOP-24, laser marking unreadable), U60 (SC-70-5, populated and unidentified), and Y40 (crystal/oscillator footprint, frequency unverified). Unverified U50 candidates: primary NB3N51054DTR2G / 841S104EGILF clock generator (from MI100 U5 capture; check Pin 12 = 475 ohm and planned I2C 0x69), plus TCA9535PWR, TCA9548APWR, SN74LVC8T245PW, SN74CBT3384APW, or LPC804M101JDH24. Unverified U60 candidates (0x50-0x57 is planned-only, no measurement supports EEPROM claims): 24AA02T-I/LT, SN74LVC1G125DCKR, or TPS3801."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does V1 use a clamped 4-layer FPC + 3D-printed clamp instead of SET023023101011?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SET023023101011 remains the target receptacle for the final Stage 3/4 6-layer rigid bridge. V1 temporarily uses a passive 0-IC clamped 4L FPC (Rev 4.5) plus a zero-support 0.4 mm FDM clamp (V1.3, ~27-30 CNY reusable hardware) strictly for Stage 1/2 probing: avoid burning 2x SET0230 (~163-184 CNY) plus 6L PCB and SMT while four blockers remain open, tap 12P sidebands via 1.0 mm bottom-contact ZIFs, and clear custom P = 24.0 mm slim water blocks (+2.5 mm gap). Trade-off: weaker 12.5 GHz SI and untested long-term contact — not for permanent 25 Gbps builds."
           }
         },
         {

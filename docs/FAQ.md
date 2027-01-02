@@ -26,6 +26,10 @@ If the interface uses two 16-lane bidirectional links, they would need `2 × (16
 
 It is **not provably passive**. Photos of black `D24401` ([Issue #3](https://github.com/gch762/mi50-xgmi-bridge-research/issues/3)) show four positions near `k = 1–12`: **`U40`** (`SOT-23-5`), **`U50`** (`TSSOP-24`, marking unreadable), **`U60`** (`SC-70-5`, **populated — not DNP**), and **`Y40`** (crystal/oscillator footprint, frequency unverified). Exact part numbers remain `TBD`; inferred candidates and falsification checks are documented in [`HYPOTHESES.md`](HYPOTHESES.md).
 
+### Why does V1 use a clamped 4-layer FPC + 3D-printed clamp instead of `SET023023101011`?
+
+`SET023023101011` remains the target receptacle for the **final Stage 3/4 6-layer rigid bridge**. V1 temporarily uses a passive, `0`-IC clamped 4L FPC (`Rev 4.5`) + zero-support `0.4 mm` FDM clamp (`V1.3`, ~¥27–30 reusable DIN hardware) strictly for Stage 1/2 exploration: (1) avoid spending `2× SET023023101011` (≈ ¥163–184) + 6L PCB + SMT on every speculative spin before lane order, coupling, `U40`/`U50`/`U60`/`Y40`, and `k = 1–12` are resolved; (2) plug `12P` side tails directly into `1.0 mm` bottom-contact ZIFs for logic-analyzer probing (`PA`/`PB` → `CTRL_V12B`); and (3) bridge custom slim water-cooled spacing (`P = 24.0 mm` clearing dual `80×40×12 mm` blocks by `+2.5 mm` vs. factory `40.64 mm`). **Trade-off:** weaker `12.5 GHz` SI (`4.40 mm` fingers, uncontrolled impedance estimate) and untested long-term contact — **do not use it as a permanent 25 Gbps chassis interconnect** (full matrix in [`FPC_RATIONALE_AND_RELIABILITY.md`](FPC_RATIONALE_AND_RELIABILITY.md)).
+
 ### How can I help if I own a `102-D24403` (working or broken)?
 
 You do not need to ship, loan, or disassemble it. Any one of four small contributions helps: a sharp backside photo, an oblique macro of `U50`, five minutes of continuity checks on a few pairs, or a caliper measurement of the receptacle pitch and PCB outline. Use the structured [Issue forms](https://github.com/gch762/mi50-xgmi-bridge-research/issues/new/choose) or read [`CONTRIBUTING.md`](../CONTRIBUTING.md).
@@ -53,6 +57,10 @@ You do not need to ship, loan, or disassemble it. Any one of four small contribu
 ### `102-D24403` / `102-D24401` 是无源还是有源？`U50` / `U60` 是什么？
 
 **不能证明是无源的。** 黑壳 `D24401` 实拍（[Issue #3](https://github.com/gch762/mi50-xgmi-bridge-research/issues/3)）显示左侧 `k = 1–12` 旁有 `U40`（`SOT-23-5`）、`U50`（`TSSOP-24`）、`U60`（`SC-70-5`，已贴装非空贴）和 `Y40`（晶振位）。所有未验证候选芯片与判据集中记录在 [`HYPOTHESES.md`](HYPOTHESES.md)。
+
+### 为什么 V1 测试阶段用压接 4 层 FPC + 3D 打印压具，而不直接焊 `SET023023101011`？
+
+`SET023023101011` 仍是**最终 Stage 3/4 六层刚性硬桥的目标母座**。V1 临时采用 `0` 颗 IC 的压接 4L FPC（`Rev 4.5`）+ 零支撑 `0.4 mm` FDM 压具（`V1.3`，通用五金约 ¥27–30 可复用），仅服务于 Stage 1/2 探路：（1）在线序、耦合、`U40`/`U50`/`U60`/`Y40` 与 `k = 1–12` 未实锤前，避免每轮盲猜都耗费 `2× SET023023101011`（约 ¥163–184）+ 6 层板 + SMT；（2）`12P` 软尾直插 `1.0 mm` 底接 ZIF，方便逻辑分析仪接入（`PA`/`PB` → `CTRL_V12B`）；（3）适配超薄水冷非标卡距（`P = 24.0 mm` 净空双 `80×40×12 mm` 铝冷头 `+2.5 mm`，对比原厂 `40.64 mm`）。**代价：** `12.5 GHz` 反射与长期接触未经验证——**不可作为长期 25 Gbps 装机方案**（完整评估见 [`FPC_RATIONALE_AND_RELIABILITY.md`](FPC_RATIONALE_AND_RELIABILITY.md)）。
 
 ### 手上有 `102-D24403`（好的或坏的）怎么帮？
 
