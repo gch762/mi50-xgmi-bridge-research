@@ -94,6 +94,10 @@ Author's own photographs of a sibling **MI100** bridge PCB (`CC BY-SA 4.0`). The
 
 > **Do not blind-fab.** V1 is an untested exploration fixture (clamped passive 4-layer **Rev 4.5** FPC + `v1_ctrl_testrig` / `CTRL_V12B` 2-layer FR-4 debug board, KiCad `9.0.8` `ERC: 0 errors`, licensed separately under `CERN-OHL-W-2.0`). Production Gerbers are intentionally withheld until Stage 1 low-speed sideband capture is complete. Once lane order and sideband behavior are proven, the final 6-layer hard bridge plans to return to **`SET023023101011`**.
 
+![MI50-R45-CLAMP V1.3 exploded CAD render](docs/images/v1-clamp-v13-exploded.png)
+
+*`MI50-R45-CLAMP V1.3` exploded CAD render (`48` valid solids, `0.0000 mm³` B-Rep clashes, `18` zero-support FDM STLs, `4×` 304 steel spines). **CAD & slicer verified only — print pending, unpowered / untested, not for permanent 25 Gbps builds.** Downloads: [`v0.2.0-clamp-v1.3-wip`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.2.0-clamp-v1.3-wip) · Dual water-cooled assembly render: [`v1-clamp-v13-watercooled-hero.png`](docs/images/v1-clamp-v13-watercooled-hero.png).*
+
 | Rev 4.5 Warning Card & 5 Hard Pitfalls | Rev 4.5 4-Layer Passive Probe Overview (`90 × 80 × 0.20 mm`) |
 | :---: | :---: |
 | ![DO NOT BLIND-FAB warning card](docs/images/v1-rev45-do-not-fab-warning-en.png) | ![Rev 4.5 4-layer overview](docs/images/v1-fpc-rev45-layers-en.png) |

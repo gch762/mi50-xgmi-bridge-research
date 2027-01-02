@@ -94,6 +94,10 @@
 
 > **请勿盲目打样。** V1 是未经带电验证的临时探路方案（无源压接 4 层 **Rev 4.5** FPC + `v1_ctrl_testrig` / `CTRL_V12B` 2 层 FR-4 调试板，KiCad `9.0.8` `ERC: 0 错误`，独立采用 `CERN-OHL-W-2.0` 许可）。在阶段 1 低速边带抓包完成前**暂不公开生产 Gerber**；线序与协议实锤后，最终 6 层硬桥计划回归 **`SET023023101011`**。
 
+![MI50-R45-CLAMP V1.3 爆炸架构 CAD 渲染图](docs/images/v1-clamp-v13-exploded.png)
+
+*`MI50-R45-CLAMP V1.3` 爆炸架构 CAD 渲染图（`48` 实体、`0.0000 mm³` B-Rep 干涉、`18` 份零支撑 FDM STL、`4×` 304 不锈钢脊条）。**仅完成 CAD 与切片核验——待首件打印、未上电/未实测，不适合直接作为长期 25 Gbps 装机方案。** 下载：[`v0.2.0-clamp-v1.3-wip`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.2.0-clamp-v1.3-wip) · 双水冷装配四视图：[`v1-clamp-v13-watercooled-hero.png`](docs/images/v1-clamp-v13-watercooled-hero.png)。*
+
 | Rev 4.5 警示卡与 5 大硬风险 | Rev 4.5 四层无源探针总览（`90 × 80 × 0.20 mm`） |
 | :---: | :---: |
 | ![DO NOT BLIND-FAB 警示卡](docs/images/v1-rev45-do-not-fab-warning.png) | ![Rev 4.5 四层总览](docs/images/v1-fpc-rev45-layers.png) |
