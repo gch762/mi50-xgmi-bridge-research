@@ -1,0 +1,45 @@
+name: "Continuity Check or Caliper Measurement"
+description: "Report 5-minute continuity readings or caliper dimensions from a factory 102-D24403 / 102-D24401 bridge"
+title: "[Measurement] "
+labels: ["help wanted", "measurement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Multimeter tip:** If the bridge carries **series AC-coupling capacitors**, continuity straight across Connector A ↔ Connector B will read *open*! Probe **Connector A pin → nearest 0201 cap pad**, and **other cap pad → Connector B pin**.
+        Use numeric resistance mode (`Ω ≤ 2 Ω`) rather than buzzer mode alone to avoid false positives on low-impedance power rails.
+  - type: dropdown
+    id: specimen
+    attributes:
+      label: Hardware measured
+      options:
+        - "102-D24403 (2-slot blue bridge)"
+        - "102-D24401 (2-slot black bridge)"
+        - "D245 (3-slot bridge)"
+        - "MI50 main card (109-D16387-10_02)"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: continuity_results
+    attributes:
+      label: Continuity / resistance measurements (if applicable)
+      description: Target pairs include L1, L16-L18, S1, S13, and k=1..12 (or U50 Pin 12 to GND to check for 475 Ω).
+      placeholder: |
+        Example:
+        - Connector A Front Pin 25 (L1 SIG_A) -> Connector B Back Pin 26: 0.4 ohm
+        - U50 Pin 12 -> GND: 475 ohm
+  - type: textarea
+    id: caliper_results
+    attributes:
+      label: Caliper / mechanical dimensions (if applicable)
+      description: Receptacle center-to-center pitch, PCB length/width/thickness, mounting hole spacing.
+      placeholder: |
+        - Receptacle center-to-center pitch (mm):
+        - PCB outline L x W x thickness (mm):
+        - Notes:
+  - type: input
+    id: instrument
+    attributes:
+      label: Instrument used (optional)
+      placeholder: "e.g., Fluke 15B+, Uni-T UT61E, Mitutoyo caliper"

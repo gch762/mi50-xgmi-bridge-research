@@ -118,20 +118,6 @@
   <img src="images/mi50-230p-overview.svg" alt="Schematic overview of the 230 contact electrical classes" style="width:100%;display:block;border-radius:8px;">
   <figcaption>Power-off classification from the public CSV. Schematic positions are illustrative. Lane mapping and polarity remain unverified.</figcaption>
 </figure>
-<details>
-<summary>Early test-rig concepts · unbuilt and untested</summary>
-<div class="grid" style="margin-top:1.2rem;">
-  <div class="card" style="padding:.55rem;">
-    <img src="images/v1-test-state2-dualcard-sweep-concept.jpg" alt="Early dual-card test rig concept" style="width:100%;border-radius:6px;display:block;">
-    <p><strong>Concept render:</strong> dual-card test rig</p>
-  </div>
-  <div class="card" style="padding:.55rem;">
-    <img src="images/v1-test-state1-sideband-probe-concept.jpg" alt="Early single-card probe concept" style="width:100%;border-radius:6px;display:block;">
-    <p><strong>Concept render:</strong> single-card sideband probe</p>
-  </div>
-</div>
-<p>AI-assisted concept renders. These do not depict assembled hardware, final Rev 4.5 geometry or official AMD CAD. See <a href="#wip-v1">test-rig warnings</a> before any fabrication.</p>
-</details>
 
 <h2>Status, what is known, and what is blocking</h2>
 <p>The public dataset records power-off readings for 230 contacts on one MI50. Some resistance values are representative or remain <code>TBD</code>.</p>
@@ -266,7 +252,20 @@
     <p><img src="images/v1-fpc-rev45-mating-zif-guide-en.png" alt="Cross-face U-bend topology, C19269355 bottom-contact ZIF orientation and safe bench wiring" style="width:100%;border-radius:6px;margin-top:.4rem;"></p>
   </div>
 </div>
-<p style="font-size:.86rem;color:var(--muted);"><em>Superseded Rev 4.1 schematic files were removed from <code>main</code> (recoverable from Git history). Early AI-assisted concept renders appear in the hero banner at the top of this page.</em></p>
+<details style="margin:.9rem 0;">
+<summary>Early AI-assisted test-rig concepts · unbuilt and NOT final Rev 4.5 geometry</summary>
+<div class="grid" style="margin-top:.8rem;">
+  <div class="card" style="padding:.55rem;">
+    <img src="images/v1-test-state2-dualcard-sweep-concept.jpg" alt="Early dual-card test rig concept" style="width:100%;border-radius:6px;display:block;">
+    <p style="margin:.4rem 0 0;"><strong>Concept render:</strong> dual-card test rig</p>
+  </div>
+  <div class="card" style="padding:.55rem;">
+    <img src="images/v1-test-state1-sideband-probe-concept.jpg" alt="Early single-card probe concept" style="width:100%;border-radius:6px;display:block;">
+    <p style="margin:.4rem 0 0;"><strong>Concept render:</strong> single-card sideband probe</p>
+  </div>
+</div>
+<p style="font-size:.86rem;color:var(--muted);"><em>AI-assisted concept renders only — NOT real soldered hardware, NOT final Rev 4.5 geometry, and NOT official AMD CAD.</em></p>
+</details>
 <ul>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md"><strong>BUILD_TEST_GUIDE.md</strong></a> — simplified illustrated Rev 4.5 safety &amp; test guide (ZH/EN, <strong>DO NOT BLIND-FAB</strong>)</li>
   <li><a href="images/v1-fpc-rev45-details-bend-en.png">Rev 4.5 notch / ZIF / bend details (EN)</a> · <a href="images/v1-fpc-rev45-fit-check-en.png">1:1 fit-check preview (EN)</a> · <a href="images/v1-ctrl-v12b-assembly-map-en.png">CTRL_V12B assembly map (EN)</a> · <a href="images/v1-ctrl-testrig-schematic.png">V1-CTRL schematic PNG</a></li>
@@ -276,12 +275,13 @@
 
 <h2>Repository and data</h2>
 <ul>
-  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research">Source repository</a> — notes, measurement data, roadmap, disclaimer</li>
-  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/pinout_230.csv">pinout_230.csv</a> — all 230 pins, 231 rows (1 header + 230 data)</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research">Source repository</a> — concise hub README, routing table, MI100 photos, roadmap</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/pinout_230.csv">pinout_230.csv</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/pairs.csv">docs/pairs.csv</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/NETS.md">docs/NETS.md</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/SIDEBAND.md">docs/SIDEBAND.md</a> — Stage 0 measurements &amp; draft schematic skeleton</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/CONNECTOR.md">docs/CONNECTOR.md</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/HYPOTHESES.md">docs/HYPOTHESES.md</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/FAQ.md">docs/FAQ.md</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CHANGELOG.md">CHANGELOG.md</a> — modular reference docs &amp; revision history</li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip">hardware/v1-experimental-wip/</a> — WIP KiCad 9 schematics (<code>CERN-OHL-W-2.0</code>, not finalized, no Gerbers)</li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md">README.zh-CN.md</a> — 简体中文版（事实与英文版一致）</li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/llms.txt">llms.txt</a> — machine-readable summary · <a href="https://gch762.github.io/mi50-xgmi-bridge-research/llms.txt">mirror</a></li>
-  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues">Issues / help wanted</a> — four ready-to-fill requests</li>
+  <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/issues/new/choose">Structured Issue forms</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> · <a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CITATION.cff">CITATION.cff</a></li>
   <li><a href="https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/LICENSE">LICENSE</a> — docs and dataset under CC-BY-SA-4.0</li>
 </ul>
 
@@ -293,7 +293,7 @@
 
 <footer>
   <p>Independent hardware interoperability research based on measurements of legally owned hardware and public connector datasheets. No NDA schematics or proprietary firmware are included. Probing a powered GPU can destroy it — verify pin alignment in diode mode first.</p>
-  <p>Documentation and dataset: CC-BY-SA-4.0. WIP schematics under CERN-OHL-W-2.0. Last updated 2027-01-01.</p>
+  <p>Documentation and dataset: CC-BY-SA-4.0. WIP schematics under CERN-OHL-W-2.0. Last updated 2027-01-02.</p>
 </footer>
 
 </div>
@@ -311,7 +311,7 @@
       "mainEntityOfPage": "https://gch762.github.io/mi50-xgmi-bridge-research/",
       "inLanguage": "en",
       "datePublished": "2026-12-26",
-      "dateModified": "2027-01-01",
+      "dateModified": "2027-01-02",
       "author": { "@type": "Person", "name": "gch762", "url": "https://github.com/gch762" },
       "license": "https://creativecommons.org/licenses/by-sa/4.0/",
       "keywords": "AMD Instinct MI50, xGMI, Infinity Fabric Link, 102-D24403, 230-pin, SET023023101011, gfx906, Vega 20, pinout, reverse engineering, KiCad",

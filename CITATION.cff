@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "AMD Instinct MI50 xGMI (230-pin) Bridge Research"
+message: "If you use this 230-pin measurement dataset or hardware research notes, please cite this repository and keep SIG_A/SIG_B labels and TBD qualifiers intact."
+type: dataset
+authors:
+  - alias: gch762
+repository-code: "https://github.com/gch762/mi50-xgmi-bridge-research"
+url: "https://gch762.github.io/mi50-xgmi-bridge-research/"
+license: CC-BY-SA-4.0
+keywords:
+  - amd-mi50
+  - xgmi
+  - infinity-fabric
+  - 102-d24403
+  - set023023101011
+  - reverse-engineering
+  - open-hardware
+  - kicad
+version: "Stage-0-WIP"
+date-released: "2027-01-02"

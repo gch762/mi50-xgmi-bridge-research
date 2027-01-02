@@ -1,0 +1,49 @@
+name: "Bridge / PCB Photo Submission"
+description: "Share an original backside photo or oblique IC macro of a 102-D24403 / 102-D24401 bridge or MI50 card"
+title: "[Photo] "
+labels: ["help wanted", "hardware-evidence"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for sharing hardware photos! Even a single sharp smartphone photo of a `102-D24403` / `102-D24401` backside or `U50` laser marking helps unblock the open 6-layer bridge layout.
+  - type: dropdown
+    id: hardware_part
+    attributes:
+      label: Hardware pictured
+      options:
+        - "102-D24403 (blue shroud, Radeon Pro VII / D244)"
+        - "102-D24401 (black shroud, MI50/MI60 / D244)"
+        - "MI50 main card (109-D16387-10_02) xGMI edge area"
+        - "Other / sibling bridge (e.g. D245 3-slot, MI100)"
+    validations:
+      required: true
+  - type: checkboxes
+    id: capture_type
+    attributes:
+      label: What is visible in your photo(s)?
+      options:
+        - label: "Full backside of bridge PCB (checking for 0201 series AC-coupling cap banks)"
+        - label: "Oblique macro of U50 (TSSOP-24) laser marking"
+        - label: "Macro of U40 (SOT-23-5), U60 (SC-70-5), or Y40 (crystal/oscillator)"
+        - label: "MI50 k=1-12 edge area (U101 / R142 front or R127 / R128 back)"
+  - type: textarea
+    id: photos_and_notes
+    attributes:
+      label: Photos & observed markings
+      description: Drag and drop your original photos here, and transcribe any readable laser markings or P/N labels.
+      placeholder: |
+        - Bridge P/N & date code:
+        - Readable IC markings (U40 / U50 / U60 / Y40):
+        - Any 0201 series caps visible on the backside?
+    validations:
+      required: true
+  - type: checkboxes
+    id: rights
+    attributes:
+      label: Attribution & license check
+      options:
+        - label: "These are my own original photos (no watermarked marketplace/seller screenshots)."
+          required: true
+        - label: "I am fine with these findings/photos being referenced under CC-BY-SA-4.0 with credit to my GitHub handle."
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Interactive Pin Maps (GitHub Pages)
+    url: https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps
+    about: Browse Ctrl+F searchable SVG pin maps and Stage 0 tables without cloning the repo.
+  - name: Contributing Guide & Probe Safety Tips
+    url: https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CONTRIBUTING.md
+    about: Read photo rules, multimeter AC-cap probing instructions, and citation terms.

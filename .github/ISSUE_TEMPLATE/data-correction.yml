@@ -1,0 +1,24 @@
+name: "Pinout, Drawing, or Documentation Correction"
+description: "Report an error in pinout_230.csv, pairs.csv, connector specs, or documentation"
+title: "[Correction] "
+labels: ["documentation"]
+body:
+  - type: input
+    id: affected_file
+    attributes:
+      label: Affected file(s) or pin number(s)
+      placeholder: "e.g., pinout_230.csv row 14, docs/CONNECTOR.md"
+    validations:
+      required: true
+  - type: textarea
+    id: observation
+    attributes:
+      label: Confirmed observation / primary source
+      description: Please separate direct measurements or official drawing values from interpretation.
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: Suggested fix or interpretation (optional)
+      description: What should be updated, and is any part still uncertain?

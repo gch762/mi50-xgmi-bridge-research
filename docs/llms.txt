@@ -11,28 +11,28 @@ Key identifiers: AMD Instinct MI50 (Vega 20, gfx906, 215-0914174), main card
 PCB 109-D16387-10_02 (Model D163), reference xGMI bridges 102-D24403 (blue
 shroud, Radeon Pro VII, MODEL D244, 2007) and 102-D24401 (black shroud,
 MI50/MI60, P/N 102D2440100 000001, MODEL D244, 1910; both share UL E154871
-and KC R-R-ATI-102-D24401), mating receptacle Amphenol ICC Slim Cool Edge
-SET023023101011 (0.65 mm pitch, 75+40 keyed, 230-pin SMT, 1.60 mm card
-thickness, 7.00 mm body/ear width; 3.74 mm is Detail A hex guide-pin ref, not
-ear width; rev. 6 "PROPOSAL DRAWING" C SET02302310101X linked via DigiKey &
-audited in Issue #4 by @CELIANVF: 3.925 mm same-face key gap, 0.325 mm stagger,
-0.40x1.50 mm PCB pads, 3.42 mm row spacing, 2.70x3.60 mm right solder tab,
-51.45 mm key-to-right-slot-wall vs 52.50 mm peg span, round pegs Ø1.25 / Ø1.35 /
-Ø2.15 mm @ 34.05 mm; PDF not redistributed), on-card connector designator xGMI_CON1,
-component references U1, U40, U50, U60, Y40, U101, R127, R128, R142, TP4004.
-MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
-199-999764 are unverified.
+and KC R-R-ATI-102-D24401), drawing-matched candidate receptacle Amphenol ICC
+Slim Cool Edge SET023023101011 (0.65 mm pitch, 75+40 keyed, 230-pin SMT,
+1.60 mm card thickness, 7.00 mm body/ear width; rev. 6 "PROPOSAL DRAWING"
+C SET02302310101X linked via DigiKey & audited in Issue #4 by @CELIANVF:
+3.925 mm same-face key gap, 0.325 mm stagger, 0.40x1.50 mm PCB pads, 3.42 mm
+row spacing, 2.70x3.60 mm right solder tab, 51.45 mm key-to-right-slot-wall vs
+52.50 mm peg span, round pegs Ø1.25 / Ø1.35 / Ø2.15 mm @ 34.05 mm; 3.74 mm is
+Detail A hex guide-pin ref, not ear width; PDF not redistributed), on-card
+connector designator xGMI_CON1, component references U1, U40, U50, U60, Y40,
+U101, R127, R128, R142, TP4004. MI60 is listed as unverified; bridge P/Ns
+102-D24301, 199-999762 and 199-999764 are unverified.
 
 ## Open hypotheses (unverified on MI50 bridges)
 
 - D24401 left-side silkscreens confirmed populated (Issue #3): U40 (SOT-23-5),
   U50 (TSSOP-24, marking unreadable), U60 (SC-70-5, populated, not DNP), Y40
   (crystal/oscillator footprint, frequency unverified).
-- U50 candidates (unverified): leading 4-output diff clock generator
-  NB3N51054DTR2G / 841S104EGILF (~80-90% family / ~50-70% exact, based on
-  MI100 U5 capture showing NB3N5 / 1054G; check Pin 12 = 475 ohm & planned
-  I2C 0x69); alternatives TCA9535PWR (0x20-0x27), TCA9548APWR (0x70-0x77),
-  SN74LVC8T245PW, SN74CBT3384APW, LPC804M101JDH24.
+- U50 candidates (unverified): primary working hypothesis 4-output diff clock
+  generator NB3N51054DTR2G / 841S104EGILF (based on MI100 U5 capture showing
+  NB3N5 / 1054G; check Pin 12 = 475 ohm & planned I2C 0x69); alternatives
+  TCA9535PWR (0x20-0x27), TCA9548APWR (0x70-0x77), SN74LVC8T245PW,
+  SN74CBT3384APW, LPC804M101JDH24.
 - U60 (SC-70-5, unidentified): no measurement supports EEPROM/auth claims;
   0x50-0x57 is a planned probe range only. Unverified package-compatible
   candidates: 24AA02T-I/LT, SN74LVC1G125DCKR, TPS3801.
@@ -47,8 +47,9 @@ MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
   (Class A) asymmetric diode drop 0.397-0.402 V / 0.854-0.855 V with a
   pair-private ~1.54-1.56 kOhm branch (cross-pair reads OL); back (Class B)
   symmetric 0.271-0.277 V / 0.277-0.279 V, ~2.07 kOhm to GND, ~4.69-4.79
-  kOhm intra-pair and cross-pair, consistent with a possible shared internal rail. This
-  is consistent with the cross-face mating hypothesis (Card A front <-> Card B back).
+  kOhm intra-pair and cross-pair, consistent with a possible shared internal
+  rail. This is consistent with the cross-face mating hypothesis (Card A front
+  <-> Card B back).
 - No series xGMI capacitors have been identified on the card so far. Finite
   power-off readings alone cannot exclude them; coupling topology is unverified.
 - The grouping contains 68 candidate pairs. A two-link, 16-lane hypothesis
@@ -68,36 +69,38 @@ MI60 is listed as unverified; bridge P/Ns 102-D24301, 199-999762 and
 
 ## Files
 
-- README.md: full English research notes, electrical classification, FAQ.
+- README.md: concise English hub, routing table, Stage 0 summary, MI100 photos, roadmap.
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.md
-- README.zh-CN.md: Chinese version with identical facts.
+- README.zh-CN.md: concise Chinese hub with aligned facts.
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.zh-CN.md
 - pinout_230.csv: all 230 pins, 231 rows (1 header + 230 data rows).
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/pinout_230.csv
-- hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md: simplified illustrated
-  safety & test guide (ZH/EN) for the Rev 4.5 monolithic passive probe
-  reference (90x80x0.20 mm, KEY_X=60.00, K75<->S1=3.925 mm, L4 orthogonal
-  balance, 2x 5.30x13.00 mm back PI stiffeners) + CTRL_V12B assembly & ZIF
-  warnings. DO NOT BLIND-FAB expecting working 25 Gbps xGMI; no Gerbers
-  published. Old Rev 4.1 v1_fpc_bridge_wip schematic files removed from main.
+- docs/pairs.csv: 68 candidate main-array pairs (SIG_A / SIG_B).
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/pairs.csv
+- docs/NETS.md: draft schematic connection model and list of unknowns.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/NETS.md
+- docs/SIDEBAND.md: 12 sideband pins (k=1..12), measured values only.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/SIDEBAND.md
+- docs/CONNECTOR.md: target hardware IDs, SET023023101011 compatibility, audited rev. 6 specs, measurement conventions.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/CONNECTOR.md
+- docs/HYPOTHESES.md: unverified U40/U50/U60/Y40 hypotheses, falsification checks, open questions.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/HYPOTHESES.md
+- docs/FAQ.md: bilingual frequently asked questions.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/docs/FAQ.md
+- CHANGELOG.md: milestone & revision history.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CHANGELOG.md
+- CONTRIBUTING.md: photo guidelines, multimeter AC-cap probe tips, data discipline.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CONTRIBUTING.md
+- CITATION.cff: citation metadata for dataset/docs attribution.
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/CITATION.cff
+- hardware/v1-experimental-wip/README.md: V1 WIP test rig rationale, full Rev 4.5 EN/ZH visuals, schematic links (CERN-OHL-W-2.0, DO NOT FAB, no Gerbers).
+  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/hardware/v1-experimental-wip/README.md
+- hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md: simplified illustrated safety & test guide (ZH/EN) for Rev 4.5 + CTRL_V12B (v1_ctrl_testrig).
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md
-- hardware/v1-experimental-wip/: retained v1_ctrl_testrig KiCad 9 schematic
-  (.kicad_sch and .svg, ERC 0 errors, CERN-OHL-W-2.0; called CTRL_V12B in the
-  assembly map/guide, where SUB-3/4 = PA/PB) — NOT tested, no Gerbers.
-  https://github.com/gch762/mi50-xgmi-bridge-research/tree/main/hardware/v1-experimental-wip
-- docs/images/v1-rev45-*.png & v1-ctrl-v12b-assembly-map*.png: sanitized Rev 4.5
-  reference renders, warning card, U-bend/ZIF guide, and CTRL_V12B layout map
-  (both Chinese and English `-en.png` versions).
-- docs/images/v1-test-state1-sideband-probe-concept.jpg &
-  docs/images/v1-test-state2-dualcard-sweep-concept.jpg: early conceptual
-  diagrams (NOT real photos, NOT final Rev 4.5 geometry, NOT AMD CAD, blank IC
-  tops).
 - This file:
   https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/llms.txt
 - GitHub Pages mirror: https://gch762.github.io/mi50-xgmi-bridge-research/
-- Issues (help wanted): https://github.com/gch762/mi50-xgmi-bridge-research/issues
-- Contributing section:
-  https://github.com/gch762/mi50-xgmi-bridge-research/blob/main/README.md#how-you-can-help
+- Structured issue forms: https://github.com/gch762/mi50-xgmi-bridge-research/issues/new/choose
 
 ## Terms
 
