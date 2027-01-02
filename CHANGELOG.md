@@ -9,6 +9,7 @@ All notable dataset, documentation, and experimental hardware milestones for `mi
   - Shared KiCad 9 symbol library `MI50_xGMI_Reference.kicad_sym` with both 6-unit (`A–F`) and single-unit 230-pin symbols pre-linked to the Rev. 6 footprint.
   - Three open-and-edit KiCad 9 projects: `1-MI50` (single connector), `2-MI50` (dual-GPU bridge skeleton, intentionally unwired), and `4-MI50` (4-GPU Hive Ring skeleton, intentionally unwired).
 - Added standalone offline Excel workbook [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx), vector Print/Dark PDFs & `SHA256SUMS.txt` generator [`tools/build_release_assets.py`](tools/build_release_assets.py), and preview diagrams (`docs/images/mi50-set0230-footprint-rev6.png`, `docs/images/mi50-kicad-starter-preview.png`).
+- Added one-page engineering brief [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) and root `Project Status` matrix separating completed power-off work, in-transit V1 boards, pending power-off vs. powered low-speed checks, and unverified high-speed unknowns.
 
 ## 2027-01-02 — Repository Structure & Contributor UX Overhaul
 

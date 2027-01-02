@@ -14,6 +14,7 @@
 
 | 我想要…… | 从这里开始 |
 | :--- | :--- |
+| **1 分钟速览一页英文工程简报（已完成 vs. 待测/未知）** | [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) |
 | **下载 `v0.1.0-reference` KiCad 9 起步包 + 离线 PDF / Excel** | [**GitHub Releases**](https://github.com/gch762/mi50-xgmi-bridge-research/releases) · [`kicad/README.md`](kicad/README.md) · [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) |
 | 下载 230 脚完整断电二极管与电阻数据 | [`pinout_230.csv`](pinout_230.csv)（231 行） |
 | 按 68 组候选对绘制连接器符号骨架 | [`docs/pairs.csv`](docs/pairs.csv) · [`docs/NETS.md`](docs/NETS.md) |
@@ -24,6 +25,18 @@
 | 查看 WIP V1 探针方案与 Rev 4.5 防踩坑手册 *（勿投产）* | [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) · [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) |
 | 阅读常见问题与版本变更记录 | [`docs/FAQ.md`](docs/FAQ.md) · [`CHANGELOG.md`](CHANGELOG.md) |
 | 提供原厂桥照片、通断实测或数据勘误 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [填写 Issue 表单](https://github.com/gch762/mi50-xgmi-bridge-research/issues/new/choose) |
+
+---
+
+## 项目进度总表（已完成 vs. 待验证）
+
+| 阶段 | 当前状态 | 准确边界 |
+| :--- | :--- | :--- |
+| **断电 230 脚测绘与封装核对** | **已完成** | 230 脚断电万用表实测（[`pinout_230.csv`](pinout_230.csv)）、`SET023023101011` Rev. 6 封装交叉核对（[Issue #4](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4)）、[`v0.1.0-reference`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.1.0-reference) KiCad 9 未连线起步套件、ERC 0 错 `v1_ctrl_testrig` 原理图。 |
+| **V1 测试治具板（4L FPC + 2L 控制板）** | **在途制造中** | 样板已打样/运输中——**尚未收货、尚未装配、尚未上电**。 |
+| **断电台架复测** | **待测试** | 补齐主卡剩余 `L8–L21` / `S4–S13` / `k = 1–12` 精确电阻 + 样板到货后裸板通断绝缘（`Ω ≤ 2 Ω`）与 1:1 机械试装验收。 |
+| **带电低速功能验证** | **待测试** | 单卡带电测量 `k = 1–12` 直流电平与 `Class A/B` 偏置 + 逻辑分析仪被动抓取 `I²C`（计划探测 `0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57`）。 |
+| **高速 25G 桥接与 SI 验证** | **未验证 / 待决** | 通道顺序/极性、`68 vs. 64` 差异、串联 AC 电容位置、`U40`/`U50`/`U60`/`Y40` 真实身份与 25 Gbps 建链均**尚未验证**。 |
 
 ---
 

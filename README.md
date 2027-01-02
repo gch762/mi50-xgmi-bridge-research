@@ -14,6 +14,7 @@ Open, measurement-based reverse-engineering notes and a full 230-pin power-off e
 
 | I want to… | Start here |
 | :--- | :--- |
+| **Read a 1-page engineering summary (completed vs. open)** | [`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md) |
 | **Download the `v0.1.0-reference` KiCad 9 starter kit + offline PDFs** | [**GitHub Releases**](https://github.com/gch762/mi50-xgmi-bridge-research/releases) · [`kicad/README.md`](kicad/README.md) · [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) |
 | Download raw 230-pin diode & resistance readings | [`pinout_230.csv`](pinout_230.csv) (231 rows) |
 | Capture a schematic symbol for the 68 candidate pairs | [`docs/pairs.csv`](docs/pairs.csv) · [`docs/NETS.md`](docs/NETS.md) |
@@ -24,6 +25,18 @@ Open, measurement-based reverse-engineering notes and a full 230-pin power-off e
 | Review the WIP V1 test rig & Rev 4.5 safety guide *(do not fab)* | [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) · [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) |
 | Read the FAQ or revision history | [`docs/FAQ.md`](docs/FAQ.md) · [`CHANGELOG.md`](CHANGELOG.md) |
 | Contribute a photo, continuity check, or correction | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [Submit an Issue](https://github.com/gch762/mi50-xgmi-bridge-research/issues/new/choose) |
+
+---
+
+## Project Status (Completed vs. Pending Verification)
+
+| Phase | Status | Exact Scope |
+| :--- | :--- | :--- |
+| **Power-off 230-pin map & CAD audit** | **Completed** | 230-pin power-off multimeter readings ([`pinout_230.csv`](pinout_230.csv)), audited `SET023023101011` rev. 6 footprint ([Issue #4](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4)), [`v0.1.0-reference`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.1.0-reference) KiCad 9 unwired starter kit, ERC-clean `v1_ctrl_testrig` schematic. |
+| **V1 test-fixture PCBs (4L FPC + 2L ctrl)** | **In transit** | Prototype probe boards fabricated / in transit — **not yet received, assembled, or powered**. |
+| **Power-off bench checks** | **Pending** | Remaining `L8–L21` / `S4–S13` / `k = 1–12` resistance sweeps on card + incoming bare-board continuity (`Ω ≤ 2 Ω`) and mechanical fit verification. |
+| **Powered low-speed validation** | **Pending** | Single-card live `V_DC` checks on `k = 1–12` & `Class A/B` bias + passive `I²C` logic-analyzer capture (`0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57` planned). |
+| **High-speed 25G bridge & SI** | **Unverified** | Lane order / polarity, `68 vs. 64` pairs, AC coupling location, `U40`/`U50`/`U60`/`Y40` identities, and 25 Gbps link training remain **open**. |
 
 ---
 
