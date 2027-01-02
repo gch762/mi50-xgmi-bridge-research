@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "MI50_xGMI")(type "KiCad")(uri "${KIPRJMOD}/../MI50_xGMI.pretty")(options "")(descr "Audited Amphenol SET023023101011 rev. 6 footprint"))
+)

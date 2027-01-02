@@ -14,6 +14,7 @@ Open, measurement-based reverse-engineering notes and a full 230-pin power-off e
 
 | I want to… | Start here |
 | :--- | :--- |
+| **Download the `v0.1.0-reference` KiCad 9 starter kit + offline PDFs** | [**GitHub Releases**](https://github.com/gch762/mi50-xgmi-bridge-research/releases) · [`kicad/README.md`](kicad/README.md) · [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) |
 | Download raw 230-pin diode & resistance readings | [`pinout_230.csv`](pinout_230.csv) (231 rows) |
 | Capture a schematic symbol for the 68 candidate pairs | [`docs/pairs.csv`](docs/pairs.csv) · [`docs/NETS.md`](docs/NETS.md) |
 | Inspect the 12 sideband pins (`k = 1–12`, measured only) | [`docs/SIDEBAND.md`](docs/SIDEBAND.md) |
@@ -48,17 +49,21 @@ Every value in Stage 0 comes from power-off measurements on one owned MI50 (`215
 
 ---
 
-## For PCB Designers (start here)
+## For PCB Designers — KiCad 9 Starter Kit (`v0.1.0-reference`)
 
-This is a **Stage 0 measurement dataset**, not a release-ready bridge schematic.
+Open-and-edit **KiCad 9** connector starter projects (`1-MI50`, `2-MI50` bridge skeleton, `4-MI50` Hive Ring skeleton) with the audited **`SET023023101011` Rev. 6 footprint**, 6-unit & single-unit 230-pin symbols, standalone Excel workbook, and Print/Dark vector PDFs (`CERN-OHL-W-2.0`): [`kicad/README.md`](kicad/README.md) · [Download Release ZIP](https://github.com/gch762/mi50-xgmi-bridge-research/releases).
+
+| Audited `SET023023101011` Rev. 6 Footprint (`0.65 mm`, `75+40`) | 6-Unit KiCad 9 Reference Symbol Preview (Class A Front) |
+| :---: | :---: |
+| ![Audited SET023023101011 Rev. 6 PCB footprint](docs/images/mi50-set0230-footprint-rev6.png) | ![KiCad 9 6-unit reference symbol preview](docs/images/mi50-kicad-starter-preview.png) |
 
 | Usable now | Do not hard-wire yet |
 | :--- | :--- |
-| [`docs/pairs.csv`](docs/pairs.csv) — 68 candidate main-array pairs (`SIG_A` / `SIG_B`) | Lane order, TX/RX direction, `P/N` polarity |
-| [`pinout_230.csv`](pinout_230.csv) & [`docs/SIDEBAND.md`](docs/SIDEBAND.md) — measured electrical classes | Link 0 / Link 1 split and sideband signal names |
-| [`docs/CONNECTOR.md`](docs/CONNECTOR.md) — audited `SET023023101011` rev. 6 footprint (`0.65 mm`, `75 + 40`, `1.60 mm`; `0.60 mm` OCP/NVLink parts do **not** fit) | AC-coupling cap placement and `U40`/`U50`/`U60` identities |
+| [`kicad/`](kicad/) & [`docs/pairs.csv`](docs/pairs.csv) — audited `SET023023101011` Rev. 6 footprint, 230-pin symbols & 68 candidate pairs (`SIG_A` / `SIG_B`) | Lane order, TX/RX direction, `P/N` polarity |
+| [`pinout_230.csv`](pinout_230.csv), [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) & [`docs/SIDEBAND.md`](docs/SIDEBAND.md) — measured electrical classes | Link 0 / Link 1 split and sideband signal names |
+| [`docs/CONNECTOR.md`](docs/CONNECTOR.md) — audited `SET023023101011` rev. 6 specs (`0.65 mm`, `75 + 40`, `1.60 mm`; `0.60 mm` OCP/NVLink parts do **not** fit) | AC-coupling cap placement and `U40`/`U50`/`U60`/`Y40` identities |
 
-> **Current blockers before publishing a 6-layer KiCad bridge:** (1) lane order / swizzle and the `68 vs. 64` pair difference; (2) AC vs. DC coupling and the true roles of `U40` / `U50` / `U60` / `Y40`; (3) `k = 1–12` sideband voltages & protocol; (4) factory `D244` receptacle pitch and board outline.
+> **Current blockers before publishing a routed 6-layer KiCad bridge:** (1) lane order / swizzle and the `68 vs. 64` pair difference; (2) AC vs. DC coupling and the true roles of `U40` / `U50` / `U60` / `Y40`; (3) `k = 1–12` sideband voltages & protocol; (4) factory `D244` receptacle pitch and board outline.
 
 ---
 

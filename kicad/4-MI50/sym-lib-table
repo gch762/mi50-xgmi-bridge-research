@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "MI50_xGMI_Reference")(type "KiCad")(uri "${KIPRJMOD}/../MI50_xGMI_Reference.kicad_sym")(options "")(descr "MI50 xGMI 230-pin Stage 0 reference symbols"))
+)

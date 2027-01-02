@@ -2,6 +2,14 @@
 
 All notable dataset, documentation, and experimental hardware milestones for `mi50-xgmi-bridge-research`.
 
+## 2027-01-02 — `v0.1.0-reference` KiCad 9 Starter Kit, Audited Rev. 6 Footprint & Offline Workbook
+
+- Added [`kicad/`](kicad/) starter suite (`CERN-OHL-W-2.0`) generated deterministically by [`tools/build_kicad_starter.py`](tools/build_kicad_starter.py):
+  - Audited **`Amphenol_SET023023101011_230P_Rev6.kicad_mod`** (`0.40 × 1.50 mm` pads, `4.92 mm` outer span / `3.42 mm` row spacing, `3.925 mm` key gap, `Ø1.25 / Ø2.15 @ -34.05 / Ø1.35 @ (52.50, +1.00)` round NPTH pegs, `2.70 × 3.60 mm` right solder hold-down tab).
+  - Shared KiCad 9 symbol library `MI50_xGMI_Reference.kicad_sym` with both 6-unit (`A–F`) and single-unit 230-pin symbols pre-linked to the Rev. 6 footprint.
+  - Three open-and-edit KiCad 9 projects: `1-MI50` (single connector), `2-MI50` (dual-GPU bridge skeleton, intentionally unwired), and `4-MI50` (4-GPU Hive Ring skeleton, intentionally unwired).
+- Added standalone offline Excel workbook [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx), vector Print/Dark PDFs & `SHA256SUMS.txt` generator [`tools/build_release_assets.py`](tools/build_release_assets.py), and preview diagrams (`docs/images/mi50-set0230-footprint-rev6.png`, `docs/images/mi50-kicad-starter-preview.png`).
+
 ## 2027-01-02 — Repository Structure & Contributor UX Overhaul
 
 - Restructured `README.md` and `README.zh-CN.md` into concise hub landing pages with a quick-routing table (`Start with what you need`).

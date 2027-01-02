@@ -14,6 +14,7 @@
 
 | 我想要…… | 从这里开始 |
 | :--- | :--- |
+| **下载 `v0.1.0-reference` KiCad 9 起步包 + 离线 PDF / Excel** | [**GitHub Releases**](https://github.com/gch762/mi50-xgmi-bridge-research/releases) · [`kicad/README.md`](kicad/README.md) · [`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) |
 | 下载 230 脚完整断电二极管与电阻数据 | [`pinout_230.csv`](pinout_230.csv)（231 行） |
 | 按 68 组候选对绘制连接器符号骨架 | [`docs/pairs.csv`](docs/pairs.csv) · [`docs/NETS.md`](docs/NETS.md) |
 | 查看 12 根边带脚纯实测表（`k = 1–12`，不含推测） | [`docs/SIDEBAND.md`](docs/SIDEBAND.md) |
@@ -48,17 +49,21 @@
 
 ---
 
-## 给画板的人（先看这里）
+## 给画板的人 — KiCad 9 起步套件（`v0.1.0-reference`）
 
-目前是**阶段 0 实测数据集**，不是可直接打样的桥板原理图。
+已打包开箱即用的 **KiCad 9** 连接器起步工程（`1-MI50` 单卡、`2-MI50` 双卡空骨架、`4-MI50` 4 卡 Hive Ring 空骨架），内含核定 **`SET023023101011` Rev. 6 精确封装**、6 单元 / 单单元 230 脚符号库、离线 Excel 总表与浅色/暗色矢量 PDF（`CERN-OHL-W-2.0`）：[`kicad/README.md`](kicad/README.md) · [前往 Releases 一键下载](https://github.com/gch762/mi50-xgmi-bridge-research/releases)。
+
+| 已核定 `SET023023101011` Rev. 6 封装尺寸图（`0.65 mm`, `75+40`） | 6 单元 KiCad 9 符号预览（正面 Class A 主阵列） |
+| :---: | :---: |
+| ![已核定 SET023023101011 Rev. 6 封装](docs/images/mi50-set0230-footprint-rev6.png) | ![KiCad 9 6 单元符号预览](docs/images/mi50-kicad-starter-preview.png) |
 
 | 现在能用 | 现在不要画死 |
 | :--- | :--- |
-| [`docs/pairs.csv`](docs/pairs.csv) —— 68 组主阵列候选对（`SIG_A` / `SIG_B`） | 通道顺序、TX/RX 方向、`P/N` 极性 |
-| [`pinout_230.csv`](pinout_230.csv) 与 [`docs/SIDEBAND.md`](docs/SIDEBAND.md) —— 断电电气分类 | Link 0 / Link 1 划分与边带信号命名 |
-| [`docs/CONNECTOR.md`](docs/CONNECTOR.md) —— 已核对的 `SET023023101011` Rev. 6 封装（`0.65 mm`、`75 + 40`、`1.60 mm`；`0.60 mm` OCP/NVLink 母座**不兼容**） | 串联 AC 耦合电容位置与 `U40`/`U50`/`U60` 型号 |
+| [`kicad/`](kicad/) 与 [`docs/pairs.csv`](docs/pairs.csv) —— 核定 `SET023023101011` Rev. 6 封装、230 脚符号与 68 组候选对（`SIG_A` / `SIG_B`） | 通道顺序、TX/RX 方向、`P/N` 极性 |
+| [`pinout_230.csv`](pinout_230.csv)、[`workbook/MI50-xGMI-230P-Reference.xlsx`](workbook/MI50-xGMI-230P-Reference.xlsx) 与 [`docs/SIDEBAND.md`](docs/SIDEBAND.md) —— 断电电气分类 | Link 0 / Link 1 划分与边带信号命名 |
+| [`docs/CONNECTOR.md`](docs/CONNECTOR.md) —— 已核对的 `SET023023101011` Rev. 6 参数（`0.65 mm`、`75 + 40`、`1.60 mm`；`0.60 mm` OCP/NVLink 母座**不兼容**） | 串联 AC 耦合电容位置与 `U40`/`U50`/`U60`/`Y40` 型号 |
 
-> **发布 6 层 KiCad 硬桥前的 4 个卡点：**（1）主阵列线序/Swizzle 与 `68 vs. 64` 差异；（2）AC/DC 耦合方式及 `U40`/`U50`/`U60`/`Y40` 真实身份；（3）`k = 1–12` 边带电平与协议；（4）原厂 `D244` 母座中心距与 PCB 外形。
+> **发布已布线 6 层 KiCad 硬桥前的 4 个卡点：**（1）主阵列线序/Swizzle 与 `68 vs. 64` 差异；（2）AC/DC 耦合方式及 `U40`/`U50`/`U60`/`Y40` 真实身份；（3）`k = 1–12` 边带电平与协议；（4）原厂 `D244` 母座中心距与 PCB 外形。
 
 ---
 

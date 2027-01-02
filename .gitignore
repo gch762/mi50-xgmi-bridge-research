@@ -15,7 +15,9 @@ raw_photos/
 *.tmp
 *.bak
 
-# OS noise
+# OS & Python noise
+__pycache__/
+*.pyc
 .DS_Store
 Thumbs.db
 desktop.ini
