@@ -96,7 +96,11 @@ Author's own photographs of a sibling **MI100** bridge PCB (`CC BY-SA 4.0`). The
 
 ![MI50-R45-CLAMP V1.3 exploded CAD render](docs/images/v1-clamp-v13-exploded.png)
 
-*`MI50-R45-CLAMP V1.3` exploded CAD render (`48` valid solids, `0.0000 mm³` B-Rep clashes, `18` zero-support FDM STLs, `4×` 304 steel spines). **CAD & slicer verified only — print pending, unpowered / untested, not for permanent 25 Gbps builds.** Downloads: [`v0.2.0-clamp-v1.3-wip`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.2.0-clamp-v1.3-wip) · Dual water-cooled assembly render: [`v1-clamp-v13-watercooled-hero.png`](docs/images/v1-clamp-v13-watercooled-hero.png).*
+*`MI50-R45-CLAMP V1.3` exploded CAD render (`48` valid solids, `0.0000 mm³` B-Rep clashes, `18` zero-support FDM STLs, `4×` 304 steel spines). **CAD & slicer verified only — print pending, unpowered / untested, not for permanent 25 Gbps builds.** Downloads: [`v0.2.0-clamp-v1.3-wip`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.2.0-clamp-v1.3-wip).*
+
+![MI50-R45-CLAMP V1.3 dual water-cooled MI50 assembly CAD render](docs/images/v1-clamp-v13-watercooled-hero.png)
+
+*Dual identical water-cooled MI50 CAD mockup (`P = 24.0 mm`, `2× 80×40×12 mm` aluminum blocks modeled as clearance envelope; CAD B-Rep interference check only — **not yet printed, assembled, or powered**).*
 
 | Rev 4.5 Warning Card & 5 Hard Pitfalls | Rev 4.5 4-Layer Passive Probe Overview (`90 × 80 × 0.20 mm`) |
 | :---: | :---: |

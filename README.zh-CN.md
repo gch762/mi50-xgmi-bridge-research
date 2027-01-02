@@ -96,7 +96,11 @@
 
 ![MI50-R45-CLAMP V1.3 爆炸架构 CAD 渲染图](docs/images/v1-clamp-v13-exploded.png)
 
-*`MI50-R45-CLAMP V1.3` 爆炸架构 CAD 渲染图（`48` 实体、`0.0000 mm³` B-Rep 干涉、`18` 份零支撑 FDM STL、`4×` 304 不锈钢脊条）。**仅完成 CAD 与切片核验——待首件打印、未上电/未实测，不适合直接作为长期 25 Gbps 装机方案。** 下载：[`v0.2.0-clamp-v1.3-wip`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.2.0-clamp-v1.3-wip) · 双水冷装配四视图：[`v1-clamp-v13-watercooled-hero.png`](docs/images/v1-clamp-v13-watercooled-hero.png)。*
+*`MI50-R45-CLAMP V1.3` 爆炸架构 CAD 渲染图（`48` 实体、`0.0000 mm³` B-Rep 干涉、`18` 份零支撑 FDM STL、`4×` 304 不锈钢脊条）。**仅完成 CAD 与切片核验——待首件打印、未上电/未实测，不适合直接作为长期 25 Gbps 装机方案。** 下载：[`v0.2.0-clamp-v1.3-wip`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.2.0-clamp-v1.3-wip)。*
+
+![MI50-R45-CLAMP V1.3 双水冷 MI50 装配 CAD 渲染图](docs/images/v1-clamp-v13-watercooled-hero.png)
+
+*双同款水冷 MI50 CAD 装配四视图（`P = 24.0 mm`，含 `2× 80×40×12 mm` 铝水冷头包络参考；图中“零干涉实测”仅指 **CAD B-Rep 静态干涉检查**，**尚未打印、未装机、未上电**）。*
 
 | Rev 4.5 警示卡与 5 大硬风险 | Rev 4.5 四层无源探针总览（`90 × 80 × 0.20 mm`） |
 | :---: | :---: |
