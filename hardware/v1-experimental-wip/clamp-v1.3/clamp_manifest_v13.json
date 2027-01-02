@@ -1,0 +1,589 @@
+﻿{
+  "status": "PASS",
+  "project": "MI50-R45-CLAMP-V1.3",
+  "card_pitch_mm": 24.0,
+  "total_printable_parts": 18,
+  "total_est_petg_mass_g_full_kit": 188.2,
+  "assemblies": {
+    "dual_card_p24": "step/MI50_R45_DualCard_Clamp_V13_P24.step",
+    "single_card_probe": "step/MI50_R45_SingleCard_Clamp_V13.step"
+  },
+  "parts": [
+    {
+      "name": "01_Outer_Jaw_Beam",
+      "print_qty_dual_mode": 2,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 9758,
+      "volume_mm3": 12906.6,
+      "est_petg_mass_g_each": 16.39,
+      "assy_bbox_mm": {
+        "x": [
+          -67.5,
+          43.4
+        ],
+        "y": [
+          -11.0,
+          5.8
+        ],
+        "z": [
+          -20.0,
+          -5.6
+        ]
+      },
+      "print_bed_size_mm": [
+        110.9,
+        16.8,
+        14.4
+      ],
+      "step": "step/01_Outer_Jaw_Beam.step",
+      "stl": "stl_print_ready/01_Outer_Jaw_Beam.stl",
+      "note": "Print x2 identical; 45-deg gable steel channels (+0.40 mm Z), 0.20 mm sacrificial bridges; ZERO supports."
+    },
+    {
+      "name": "02A_Floating_Shoe_Long75",
+      "print_qty_dual_mode": 2,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 4350,
+      "volume_mm3": 1662.93,
+      "est_petg_mass_g_each": 2.11,
+      "assy_bbox_mm": {
+        "x": [
+          -51.0,
+          -1.15
+        ],
+        "y": [
+          -5.25,
+          0.05
+        ],
+        "z": [
+          -9.4,
+          -2.6
+        ]
+      },
+      "print_bed_size_mm": [
+        49.85,
+        5.3,
+        6.8
+      ],
+      "step": "step/02A_Floating_Shoe_Long75.step",
+      "stl": "stl_print_ready/02A_Floating_Shoe_Long75.stl",
+      "note": "Print x2 (Dual)/x1 (Single); 1.10 mm side walls, 0.95 mm 45-deg conical screw seats, open U-channel; ZERO supports."
+    },
+    {
+      "name": "02B_Floating_Shoe_Short40",
+      "print_qty_dual_mode": 2,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 2928,
+      "volume_mm3": 897.8,
+      "est_petg_mass_g_each": 1.14,
+      "assy_bbox_mm": {
+        "x": [
+          1.15,
+          28.35
+        ],
+        "y": [
+          -5.25,
+          0.05
+        ],
+        "z": [
+          -9.4,
+          -2.6
+        ]
+      },
+      "print_bed_size_mm": [
+        27.2,
+        5.3,
+        6.8
+      ],
+      "step": "step/02B_Floating_Shoe_Short40.step",
+      "stl": "stl_print_ready/02B_Floating_Shoe_Short40.stl",
+      "note": "Print x2 (Dual)/x1 (Single); 1.10 mm side walls, 0.95 mm 45-deg conical screw seats, open U-channel; ZERO supports."
+    },
+    {
+      "name": "03_SingleCard_Anvil_Backplate",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 3796,
+      "volume_mm3": 24487.3,
+      "est_petg_mass_g_each": 31.1,
+      "assy_bbox_mm": {
+        "x": [
+          -58.2,
+          43.4
+        ],
+        "y": [
+          -11.0,
+          12.0
+        ],
+        "z": [
+          2.6,
+          18.2
+        ]
+      },
+      "print_bed_size_mm": [
+        101.6,
+        23.0,
+        15.6
+      ],
+      "step": "step/03_SingleCard_Anvil_Backplate.step",
+      "stl": "stl_print_ready/03_SingleCard_Anvil_Backplate.stl",
+      "note": "Print x1 (Single); 45-deg gable steel channels, 0.20 mm sacrificial bridges, full SMD & VRM relief; ZERO supports."
+    },
+    {
+      "name": "04_DualCard_CenterCore_P24",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 2508,
+      "volume_mm3": 43784.7,
+      "est_petg_mass_g_each": 55.61,
+      "assy_bbox_mm": {
+        "x": [
+          -57.6,
+          46.5
+        ],
+        "y": [
+          -8.5,
+          25.2
+        ],
+        "z": [
+          1.3,
+          22.7
+        ]
+      },
+      "print_bed_size_mm": [
+        104.1,
+        21.4,
+        33.7
+      ],
+      "step": "step/04_DualCard_CenterCore_P24.step",
+      "stl": "stl_print_ready/04_DualCard_CenterCore_P24.stl",
+      "note": "Print x1 (Dual); open-top 45-deg dovetail U-tower (0 cantilevers!) + exact 45-deg side bevels; ZERO supports."
+    },
+    {
+      "name": "04F_Wedge_Tower_Cap",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 670,
+      "volume_mm3": 604.27,
+      "est_petg_mass_g_each": 0.77,
+      "assy_bbox_mm": {
+        "x": [
+          32.8,
+          46.5
+        ],
+        "y": [
+          16.1,
+          25.2
+        ],
+        "z": [
+          5.6,
+          18.4
+        ]
+      },
+      "print_bed_size_mm": [
+        13.7,
+        12.8,
+        9.1
+      ],
+      "step": "step/04F_Wedge_Tower_Cap.step",
+      "stl": "stl_print_ready/04F_Wedge_Tower_Cap.stl",
+      "note": "NEW V1.3! Print x1 (Dual); 45-deg slide-in dovetail cap + integral 09B upper Y-guide; 0.0% overhang, ZERO supports."
+    },
+    {
+      "name": "04B_End_Datum_Spacer_C0_Left",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 144,
+      "volume_mm3": 275.06,
+      "est_petg_mass_g_each": 0.35,
+      "assy_bbox_mm": {
+        "x": [
+          -57.2,
+          -45.5
+        ],
+        "y": [
+          -6.0,
+          0.9
+        ],
+        "z": [
+          -6.5,
+          3.5
+        ]
+      },
+      "print_bed_size_mm": [
+        11.7,
+        10.0,
+        6.9
+      ],
+      "step": "step/04B_End_Datum_Spacer_C0_Left.step",
+      "stl": "stl_print_ready/04B_End_Datum_Spacer_C0_Left.stl",
+      "note": "Print x1 (Card 0 Left, 1 notch); 1.00 mm M3 walls, teardrop bore, 1.00 mm tab; ZERO supports."
+    },
+    {
+      "name": "04C_End_Datum_Spacer_C0_Right",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 136,
+      "volume_mm3": 319.21,
+      "est_petg_mass_g_each": 0.41,
+      "assy_bbox_mm": {
+        "x": [
+          23.0,
+          36.5
+        ],
+        "y": [
+          -6.0,
+          0.9
+        ],
+        "z": [
+          -6.5,
+          3.5
+        ]
+      },
+      "print_bed_size_mm": [
+        13.5,
+        10.0,
+        6.9
+      ],
+      "step": "step/04C_End_Datum_Spacer_C0_Right.step",
+      "stl": "stl_print_ready/04C_End_Datum_Spacer_C0_Right.stl",
+      "note": "Print x1 (Card 0 Right, 1 notch); teardrop bore, 1.00 mm tab; ZERO supports."
+    },
+    {
+      "name": "04D_End_Datum_Spacer_C1_Left",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 152,
+      "volume_mm3": 271.61,
+      "est_petg_mass_g_each": 0.34,
+      "assy_bbox_mm": {
+        "x": [
+          -57.2,
+          -45.5
+        ],
+        "y": [
+          -6.0,
+          0.9
+        ],
+        "z": [
+          20.5,
+          30.5
+        ]
+      },
+      "print_bed_size_mm": [
+        11.7,
+        10.0,
+        6.9
+      ],
+      "step": "step/04D_End_Datum_Spacer_C1_Left.step",
+      "stl": "stl_print_ready/04D_End_Datum_Spacer_C1_Left.stl",
+      "note": "Print x1 (Card 1 Left, 2 notches); 1.00 mm M3 walls, teardrop bore; ZERO supports."
+    },
+    {
+      "name": "04E_End_Datum_Spacer_C1_Right",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 152,
+      "volume_mm3": 314.41,
+      "est_petg_mass_g_each": 0.4,
+      "assy_bbox_mm": {
+        "x": [
+          23.0,
+          36.5
+        ],
+        "y": [
+          -6.0,
+          0.9
+        ],
+        "z": [
+          20.5,
+          30.5
+        ]
+      },
+      "print_bed_size_mm": [
+        13.5,
+        10.0,
+        6.9
+      ],
+      "step": "step/04E_End_Datum_Spacer_C1_Right.step",
+      "stl": "stl_print_ready/04E_End_Datum_Spacer_C1_Right.stl",
+      "note": "Print x1 (Card 1 Right, 2 notches); teardrop bore; ZERO supports."
+    },
+    {
+      "name": "05_ZIF_PA_PB_Cradle_42deg",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 436,
+      "volume_mm3": 3666.25,
+      "est_petg_mass_g_each": 4.66,
+      "assy_bbox_mm": {
+        "x": [
+          -83.994,
+          -59.5
+        ],
+        "y": [
+          -10.2,
+          24.8
+        ],
+        "z": [
+          -26.811,
+          -5.215
+        ]
+      },
+      "print_bed_size_mm": [
+        24.49,
+        21.6,
+        35.0
+      ],
+      "step": "step/05_ZIF_PA_PB_Cradle_42deg.step",
+      "stl": "stl_print_ready/05_ZIF_PA_PB_Cradle_42deg.stl",
+      "note": "Print x1 (Single)/x1-2 (Dual); 42-deg zero-strain PA/PB cradle, solid foot; ZERO supports."
+    },
+    {
+      "name": "06_Card_Pitch_Standoff_P24",
+      "print_qty_dual_mode": 2,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 656,
+      "volume_mm3": 887.82,
+      "est_petg_mass_g_each": 1.13,
+      "assy_bbox_mm": {
+        "x": [
+          41.87,
+          50.53
+        ],
+        "y": [
+          -9.75,
+          -2.25
+        ],
+        "z": [
+          0.8,
+          23.2
+        ]
+      },
+      "print_bed_size_mm": [
+        8.66,
+        7.5,
+        22.4
+      ],
+      "step": "step/06_Card_Pitch_Standoff_P24.step",
+      "stl": "stl_print_ready/06_Card_Pitch_Standoff_P24.stl",
+      "note": "Print x2 (add Brim); MT31 (+46.2, -6.0) AF=7.50 mm, 22.40 mm net gap; ZERO supports."
+    },
+    {
+      "name": "07_FDM_Fit_Calibration_Coupon",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 5812,
+      "volume_mm3": 9557.52,
+      "est_petg_mass_g_each": 12.14,
+      "assy_bbox_mm": {
+        "x": [
+          -0.0,
+          76.0
+        ],
+        "y": [
+          -2.0,
+          28.0
+        ],
+        "z": [
+          0.0,
+          5.2
+        ]
+      },
+      "print_bed_size_mm": [
+        76.0,
+        30.0,
+        5.2
+      ],
+      "step": "step/07_FDM_Fit_Calibration_Coupon.step",
+      "stl": "stl_print_ready/07_FDM_Fit_Calibration_Coupon.stl",
+      "note": "Print FIRST (15 min): tests pin, sacrificial bridge nut, 3x10 bar, 0.85 mm flexure & 1.8/1.2 mm FPC slots; ZERO supports."
+    },
+    {
+      "name": "08A_Flexure_XStage_Outer",
+      "print_qty_dual_mode": 2,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 2424,
+      "volume_mm3": 13633.51,
+      "est_petg_mass_g_each": 17.31,
+      "assy_bbox_mm": {
+        "x": [
+          -43.0,
+          45.5
+        ],
+        "y": [
+          -6.0,
+          57.0
+        ],
+        "z": [
+          -28.05,
+          -20.05
+        ]
+      },
+      "print_bed_size_mm": [
+        88.5,
+        63.0,
+        8.0
+      ],
+      "step": "step/08A_Flexure_XStage_Outer.step",
+      "stl": "stl_print_ready/08A_Flexure_XStage_Outer.stl",
+      "note": "V1.3 Rebuilt! Print x1/x2 identical; 4:1 true-vertex V-pivot (true SF=2.47x), 1.725 mm nut walls, tip-to-tip zero pointer; ZERO supports."
+    },
+    {
+      "name": "08B_Gripper_Arm_C0",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 378,
+      "volume_mm3": 1868.1,
+      "est_petg_mass_g_each": 2.37,
+      "assy_bbox_mm": {
+        "x": [
+          24.7,
+          39.0
+        ],
+        "y": [
+          6.2,
+          39.8
+        ],
+        "z": [
+          -23.0,
+          0.35
+        ]
+      },
+      "print_bed_size_mm": [
+        23.35,
+        33.6,
+        14.3
+      ],
+      "step": "step/08B_Gripper_Arm_C0.step",
+      "stl": "stl_print_ready/08B_Gripper_Arm_C0.stl",
+      "note": "V1.3 Rebuilt! Print x1 (C0); 1.20 mm open silicone-pinch C-slot, 1.425 mm nut roof, teardrop bores; ZERO supports."
+    },
+    {
+      "name": "08C_Gripper_Arm_C1",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 378,
+      "volume_mm3": 1868.1,
+      "est_petg_mass_g_each": 2.37,
+      "assy_bbox_mm": {
+        "x": [
+          24.7,
+          39.0
+        ],
+        "y": [
+          6.2,
+          39.8
+        ],
+        "z": [
+          23.65,
+          47.0
+        ]
+      },
+      "print_bed_size_mm": [
+        23.35,
+        33.6,
+        14.3
+      ],
+      "step": "step/08C_Gripper_Arm_C1.step",
+      "stl": "stl_print_ready/08C_Gripper_Arm_C1.stl",
+      "note": "V1.3 Rebuilt! Print x1 (C1 mirror); 1.20 mm open C-slot, 1.425 mm nut roof, teardrop bores; ZERO supports."
+    },
+    {
+      "name": "09A_Inner_Wedge_Actuator",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 236,
+      "volume_mm3": 883.73,
+      "est_petg_mass_g_each": 1.12,
+      "assy_bbox_mm": {
+        "x": [
+          32.55,
+          46.0
+        ],
+        "y": [
+          9.0,
+          18.8
+        ],
+        "z": [
+          7.0,
+          17.0
+        ]
+      },
+      "print_bed_size_mm": [
+        13.45,
+        9.8,
+        10.0
+      ],
+      "step": "step/09A_Inner_Wedge_Actuator.step",
+      "stl": "stl_print_ready/09A_Inner_Wedge_Actuator.stl",
+      "note": "V1.3 Rebuilt! Print x1 (Dual); open-top (+Z) nut pocket with 1.225 mm walls + teardrop bore; 0.0% overhang, ZERO supports."
+    },
+    {
+      "name": "09B_Inner_FPC_Gripper_Slider",
+      "print_qty_dual_mode": 1,
+      "solid_count": 1,
+      "brep_valid": true,
+      "stl_watertight": true,
+      "stl_faces": 92,
+      "volume_mm3": 282.51,
+      "est_petg_mass_g_each": 0.36,
+      "assy_bbox_mm": {
+        "x": [
+          28.2,
+          36.75
+        ],
+        "y": [
+          11.65,
+          15.85
+        ],
+        "z": [
+          -0.35,
+          24.35
+        ]
+      },
+      "print_bed_size_mm": [
+        8.55,
+        24.7,
+        4.2
+      ],
+      "step": "step/09B_Inner_FPC_Gripper_Slider.step",
+      "stl": "stl_print_ready/09B_Inner_FPC_Gripper_Slider.stl",
+      "note": "V1.3 Rebuilt! Print x1 (Dual); 1.80 mm silicone-wedge FPC slots (zero fusion!), >=1.05 mm walls, +0.85 mm stroke clearance; ZERO supports."
+    }
+  ]
+}

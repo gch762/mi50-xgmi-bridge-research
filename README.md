@@ -22,7 +22,7 @@ Open, measurement-based reverse-engineering notes and a full 230-pin power-off e
 | Browse `Ctrl+F` searchable vector pin maps | [Pins 1–58](docs/pinmap-001-058.svg) · [59–116](docs/pinmap-059-116.svg) · [117–174](docs/pinmap-117-174.svg) · [175–230](docs/pinmap-175-230.svg) · [GitHub Pages](https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps) |
 | Check `SET023023101011` connector & rev. 6 footprint specs | [`docs/CONNECTOR.md`](docs/CONNECTOR.md) |
 | Read unverified `U40`/`U50`/`U60`/`Y40` hypotheses & blockers | [`docs/HYPOTHESES.md`](docs/HYPOTHESES.md) |
-| Review the WIP V1 test rig & Rev 4.5 safety guide *(do not fab)* | [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) · [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) |
+| Review the WIP V1 test rig, **why FPC**, reliability & V1.3 clamp *(do not fab)* | [`docs/FPC_RATIONALE_AND_RELIABILITY.md`](docs/FPC_RATIONALE_AND_RELIABILITY.md) · [`hardware/v1-experimental-wip/clamp-v1.3/README.md`](hardware/v1-experimental-wip/clamp-v1.3/README.md) · [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) |
 | Read the FAQ or revision history | [`docs/FAQ.md`](docs/FAQ.md) · [`CHANGELOG.md`](CHANGELOG.md) |
 | Contribute a photo, continuity check, or correction | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [Submit an Issue](https://github.com/gch762/mi50-xgmi-bridge-research/issues/new/choose) |
 
@@ -33,7 +33,7 @@ Open, measurement-based reverse-engineering notes and a full 230-pin power-off e
 | Phase | Status | Exact Scope |
 | :--- | :--- | :--- |
 | **Power-off 230-pin map & CAD audit** | **Completed** | 230-pin power-off multimeter readings ([`pinout_230.csv`](pinout_230.csv)), audited `SET023023101011` rev. 6 footprint ([Issue #4](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4)), [`v0.1.0-reference`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.1.0-reference) KiCad 9 unwired starter kit, ERC-clean `v1_ctrl_testrig` schematic. |
-| **V1 test-fixture PCBs (4L FPC + 2L ctrl)** | **In transit** | Prototype probe boards fabricated / in transit — **not yet received, assembled, or powered**. |
+| **V1 test-fixture PCBs (4L FPC + 2L ctrl)** | **In transit** | Prototype probe boards fabricated / in transit — **not yet received, assembled, or powered**. Companion **V1.3** FDM clamp is **CAD & slicer verified (`print pending`)** ([rationale & reliability](docs/FPC_RATIONALE_AND_RELIABILITY.md)). |
 | **Power-off bench checks** | **Pending** | Remaining `L8–L21` / `S4–S13` / `k = 1–12` resistance sweeps on card + incoming bare-board continuity (`Ω ≤ 2 Ω`) and mechanical fit verification. |
 | **Powered low-speed validation** | **Pending** | Single-card live `V_DC` checks on `k = 1–12` & `Class A/B` bias + passive `I²C` logic-analyzer capture (`0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57` planned). |
 | **High-speed 25G bridge & SI** | **Unverified** | Lane order / polarity, `68 vs. 64` pairs, AC coupling location, `U40`/`U50`/`U60`/`Y40` identities, and 25 Gbps link training remain **open**. |
@@ -98,7 +98,7 @@ Author's own photographs of a sibling **MI100** bridge PCB (`CC BY-SA 4.0`). The
 | :---: | :---: |
 | ![DO NOT BLIND-FAB warning card](docs/images/v1-rev45-do-not-fab-warning-en.png) | ![Rev 4.5 4-layer overview](docs/images/v1-fpc-rev45-layers-en.png) |
 
-Full rationale, all 6 EN/ZH reference diagrams, schematic previews, and safety instructions live in [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) and [`hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md).
+Full rationale (**why FPC**, reliability & future-build verdict), V1.3 zero-support FDM clamp (`v0.2.0-clamp-v1.3-wip`), all 6 EN/ZH reference diagrams, schematic previews, and safety instructions live in [`docs/FPC_RATIONALE_AND_RELIABILITY.md`](docs/FPC_RATIONALE_AND_RELIABILITY.md), [`hardware/v1-experimental-wip/clamp-v1.3/README.md`](hardware/v1-experimental-wip/clamp-v1.3/README.md), [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md), and [`hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md).
 
 ---
 

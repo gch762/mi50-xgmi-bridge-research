@@ -2,6 +2,13 @@
 
 All notable dataset, documentation, and experimental hardware milestones for `mi50-xgmi-bridge-research`.
 
+## 2027-01-02 — `v0.2.0-clamp-v1.3-wip` FPC Rationale, Reliability Analysis & Zero-Support FDM Clamp V1.3
+
+- Added bilingual engineering analysis [`docs/FPC_RATIONALE_AND_RELIABILITY.md`](docs/FPC_RATIONALE_AND_RELIABILITY.md) explaining **why V1 uses a clamped 4L FPC**, the full reliability boundary (verified CAD/analytic/slicer metrics vs. unprinted mechanical risks & 25 Gbps SI redlines), and a clear verdict on **future builds / community replication** (recommended for Stage 1/2 bench probing & fit-checks; **not** for permanent 25 Gbps chassis deployment).
+- Added sanitized [`hardware/v1-experimental-wip/clamp-v1.3/`](hardware/v1-experimental-wip/clamp-v1.3/README.md) (`MI50-R45-CLAMP-V1.3`, `CAD & Slicer Verified · Print Pending`): generic DIN BOM (`BOM_V13.csv`), audit JSONs, and sanitized parametric CadQuery/VTK scripts (`CERN-OHL-W-2.0`).
+- Unified 4 minor spec/caption discrepancies in the published copy (`M3×16` Z-jackscrews, `M3×70` dual-card tie-bolts, `0.891% / SF = 2.47×` exact Euler-Bernoulli coupling-link strain, `Ø1.30` coaxial vs. `Ø1.25` card-only pins) and cleared the Section B-B legend overlap across 6 curated renders in `docs/images/v1-clamp-v13-*.png`.
+- Published Pre-release `v0.2.0-clamp-v1.3-wip` (18 watertight STLs ZIP, dual/single-card STEP assemblies ZIP, 1080p PBR exploded demo MP4, `SHA256SUMS.txt`).
+
 ## 2027-01-02 — `v0.1.0-reference` KiCad 9 Starter Kit, Audited Rev. 6 Footprint & Offline Workbook
 
 - Added [`kicad/`](kicad/) starter suite (`CERN-OHL-W-2.0`) generated deterministically by [`tools/build_kicad_starter.py`](tools/build_kicad_starter.py):

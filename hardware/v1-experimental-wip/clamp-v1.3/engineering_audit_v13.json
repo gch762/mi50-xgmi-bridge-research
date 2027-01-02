@@ -1,0 +1,58 @@
+{
+  "version": "MI50-R45-CLAMP-V1.3",
+  "z_axis_5pt_tuning": {
+    "screw_spec": "5x M3x16 (per jaw) + captive M3 hex nuts + 45-deg conical seats",
+    "advance_per_eighth_turn_mm": 0.0625
+  },
+  "x_axis_4to1_outer_flexure_08A_exact_euler_bernoulli": {
+    "pivot_type": "True-vertex 90-deg orthogonal V-pivot (2x 12.05x0.85x8.00 mm blades, d_offset=0.75 mm)",
+    "L_in_mm": 56.0,
+    "L_out_mm": 14.0,
+    "nominal_reduction_ratio": 4.0,
+    "effective_dx_per_m3_turn_mm": 0.1161,
+    "effective_dx_per_quarter_turn_mm": 0.029,
+    "effective_dx_per_eighth_turn_mm": 0.0145,
+    "stroke_around_nominal_mm": [
+      -0.4,
+      0.4
+    ],
+    "turns_to_nominal_from_relaxed": 3.2,
+    "pivot_axial_stiffness_N_per_mm": 1241.5,
+    "pivot_max_sway_mm": 0.0034,
+    "exact_max_strain_parallelogram_pct": 0.797,
+    "exact_max_strain_v_pivot_pct": 0.881,
+    "exact_max_strain_coupling_link_pct": 0.891,
+    "petg_yield_strain_pct": 2.2,
+    "true_min_fatigue_safety_factor": 2.47,
+    "preload_force_at_nominal_N": 2.11,
+    "max_m3_screw_input_force_N": 2.12,
+    "parasitic_y_shift_mm": 0.018
+  },
+  "x_axis_5to1_inner_wedge_09": {
+    "mechanism": "Bidirectional 1:5 oblique cam (09A+09B) in open-top dovetail U-tower (04+04F) + 1.80 mm silicone-wedge grip",
+    "angle_deg": 11.31,
+    "dx_per_m3_turn_mm": 0.1,
+    "dx_per_quarter_turn_mm": 0.025,
+    "stroke_mm": [
+      -0.5,
+      0.5
+    ],
+    "self_locking": true
+  },
+  "mechanics_and_bow": {
+    "total_clamping_force_per_side_N": 57.5,
+    "dual_3x10_304_steel_center_bow_mm": 0.00529,
+    "dual_3x10_6061_alu_center_bow_mm": 0.01481,
+    "stiffness_gain_vs_naive_petg_x": 128.5
+  },
+  "ubend_mvalley_P24": {
+    "inner_L_plunge_mm": 1.564,
+    "inner_R_over_t": 18.5,
+    "min_arch_air_gap_exact_mm": 1.493
+  },
+  "si_12p5ghz_stub": {
+    "quarter_wave_mm": 3.2,
+    "twin_ridge_residual_stub_mm": 0.4,
+    "residual_pct_of_qwave": 12.5
+  }
+}

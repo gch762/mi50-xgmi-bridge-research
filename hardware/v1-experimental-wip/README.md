@@ -24,6 +24,8 @@ These hardware schematics and notes are licensed separately under **`CERN-OHL-W-
 
 | File | Description | KiCad 9.0.8 ERC |
 | :--- | :--- | :--- |
+| [`../../docs/FPC_RATIONALE_AND_RELIABILITY.md`](../../docs/FPC_RATIONALE_AND_RELIABILITY.md) | **Why clamped 4L FPC + honest reliability & future-build viability matrix (EN/ZH)**, with V1.3 water-cooled hero, exploded, SOP, slice-audit & X-stage renders. | Docs / PNGs |
+| [`clamp-v1.3/README.md`](clamp-v1.3/README.md) | **`MI50-R45-CLAMP-V1.3`** true `0.4 mm` zero-support FDM clamp (`48/26` solids, `0` clash, `18/18` watertight STLs, **`print pending`**): sanitized BOM, print settings, parametric CadQuery scripts, audit JSONs & Pre-release link (`v0.2.0-clamp-v1.3-wip`). | CAD Verified |
 | [`BUILD_TEST_GUIDE.md`](BUILD_TEST_GUIDE.md) | **START HERE — Simplified illustrated safety & test guide (ZH/EN)** for **Rev 4.5** monolithic passive probe (`90 × 80 × 0.20 mm`, `KEY_X = 60.00 mm`, `K75↔S1 = 3.925 mm`, balanced orthogonal `L4`, `2×` separate `5.30 × 13.00 mm` `0.10 mm` back PI stiffeners) + **`CTRL_V12B`** cut-lane / `C19269355` bottom-contact ZIF warnings. **Do NOT blind-fab expecting 25 Gbps xGMI.** | Docs / PNGs |
 | [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg) | 2-layer `1.60 mm` FR-4 4-in-1 bench control & debug rig (`100 × 100 mm`, referred to as **`CTRL_V12B`** in the assembly map / guide, where `SUB-3/4` = `PA/PB`): `4× 12P` bottom-contact flip-lock ZIF breakouts (`SUB-1`), unconfirmed `U50` clock-gen placeholder + `4×` universal termination banks (`0 Ω/33 Ω`, `DNP/49.9 Ω`, `100 nF/0 Ω`), `U40` 3.3 V LDO + safe `1 kΩ / 10 kΩ` `PRSNT#` pull-down header, `U60` (`DNP`), `SUB-2` universal `TSSOP-24` breakout (`DNP`), and `SUB-3/4` `12P` logic-analyzer probe strips. | `0` errors, `0` warnings |
 
@@ -80,6 +82,8 @@ These hardware schematics and notes are licensed separately under **`CERN-OHL-W-
 
 ### 文件清单（独立许可证 `CERN-OHL-W-2.0`）
 
+- **[`../../docs/FPC_RATIONALE_AND_RELIABILITY.md`](../../docs/FPC_RATIONALE_AND_RELIABILITY.md)**：**为什么用 FPC、真实可靠性评估与未来/他人装机可行性（中英双语）**，含双水冷 `P = 24.0 mm` 外观、爆炸图、6 步装夹与切片核验图。
+- **[`clamp-v1.3/README.md`](clamp-v1.3/README.md)**：**`MI50-R45-CLAMP-V1.3` 纯 `0.4 mm` 零支撑 FDM 压具**（`48/26` 实体 0 干涉、`18/18` 水密 STL，**待首件打印**）：脱敏 BOM、打印参数、参数化源码、审计 JSON 与 Pre-release 下载。
 - **[`BUILD_TEST_GUIDE.md`](BUILD_TEST_GUIDE.md)**：**优先必看——Rev 4.5 简化图文防踩坑手册**（包含 5 大硬风险、四层与缺口/软尾/弯折图、U 弯跨面方向、`C19269355` 底接防反图与 `CTRL_V12B` 分阶段测试流程）。
 - [`v1_ctrl_testrig.kicad_sch`](v1_ctrl_testrig.kicad_sch) / [`v1_ctrl_testrig.svg`](v1_ctrl_testrig.svg)：2 层 `1.60 mm` FR-4 四合一电控测试板原理图（`100 × 100 mm`，即装配图与手册中的 **`CTRL_V12B`**，其中 **`SUB-3/4` = `PA/PB`**；KiCad `9.0.8` ERC `0` 错误、`0` 警告）。
 

@@ -22,7 +22,7 @@
 | 用 `Ctrl+F` 检索矢量分段引脚图 | [1–58 脚](docs/pinmap-001-058.svg) · [59–116 脚](docs/pinmap-059-116.svg) · [117–174 脚](docs/pinmap-117-174.svg) · [175–230 脚](docs/pinmap-175-230.svg) · [GitHub Pages](https://gch762.github.io/mi50-xgmi-bridge-research/#pinmaps) |
 | 核对 `SET023023101011` 母座兼容性与 Rev. 6 封装尺寸 | [`docs/CONNECTOR.md`](docs/CONNECTOR.md) |
 | 查阅未验证的 `U40`/`U50`/`U60`/`Y40` 假设与卡点 | [`docs/HYPOTHESES.md`](docs/HYPOTHESES.md) |
-| 查看 WIP V1 探针方案与 Rev 4.5 防踩坑手册 *（勿投产）* | [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) · [`BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md) |
+| 查看 **为何用 FPC、可靠性/装机评估**、V1 探针与 V1.3 压具 *（勿投产）* | [`docs/FPC_RATIONALE_AND_RELIABILITY.md`](docs/FPC_RATIONALE_AND_RELIABILITY.md) · [`hardware/v1-experimental-wip/clamp-v1.3/README.md`](hardware/v1-experimental-wip/clamp-v1.3/README.md) · [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) |
 | 阅读常见问题与版本变更记录 | [`docs/FAQ.md`](docs/FAQ.md) · [`CHANGELOG.md`](CHANGELOG.md) |
 | 提供原厂桥照片、通断实测或数据勘误 | [`CONTRIBUTING.md`](CONTRIBUTING.md) · [填写 Issue 表单](https://github.com/gch762/mi50-xgmi-bridge-research/issues/new/choose) |
 
@@ -33,7 +33,7 @@
 | 阶段 | 当前状态 | 准确边界 |
 | :--- | :--- | :--- |
 | **断电 230 脚测绘与封装核对** | **已完成** | 230 脚断电万用表实测（[`pinout_230.csv`](pinout_230.csv)）、`SET023023101011` Rev. 6 封装交叉核对（[Issue #4](https://github.com/gch762/mi50-xgmi-bridge-research/issues/4)）、[`v0.1.0-reference`](https://github.com/gch762/mi50-xgmi-bridge-research/releases/tag/v0.1.0-reference) KiCad 9 未连线起步套件、ERC 0 错 `v1_ctrl_testrig` 原理图。 |
-| **V1 测试治具板（4L FPC + 2L 控制板）** | **在途制造中** | 样板已打样/运输中——**尚未收货、尚未装配、尚未上电**。 |
+| **V1 测试治具板（4L FPC + 2L 控制板）** | **在途制造中** | 样板已打样/运输中——**尚未收货、尚未装配、尚未上电**。配套 **V1.3** 零支撑 FDM 压具已完成 **CAD 与切片核验（待首件打印）**（[FPC 选型与可靠性评估](docs/FPC_RATIONALE_AND_RELIABILITY.md)）。 |
 | **断电台架复测** | **待测试** | 补齐主卡剩余 `L8–L21` / `S4–S13` / `k = 1–12` 精确电阻 + 样板到货后裸板通断绝缘（`Ω ≤ 2 Ω`）与 1:1 机械试装验收。 |
 | **带电低速功能验证** | **待测试** | 单卡带电测量 `k = 1–12` 直流电平与 `Class A/B` 偏置 + 逻辑分析仪被动抓取 `I²C`（计划探测 `0x69` / `0x20–0x27` / `0x70–0x77` / `0x50–0x57`）。 |
 | **高速 25G 桥接与 SI 验证** | **未验证 / 待决** | 通道顺序/极性、`68 vs. 64` 差异、串联 AC 电容位置、`U40`/`U50`/`U60`/`Y40` 真实身份与 25 Gbps 建链均**尚未验证**。 |
@@ -98,7 +98,7 @@
 | :---: | :---: |
 | ![DO NOT BLIND-FAB 警示卡](docs/images/v1-rev45-do-not-fab-warning.png) | ![Rev 4.5 四层总览](docs/images/v1-fpc-rev45-layers.png) |
 
-设计取舍、全套 6 张中英文参考图、原理图预览与防踩坑指引已集中归档在 [`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) 与 [`hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md)。
+设计取舍（**为何用 FPC、可靠性与能否用于未来装机**）、V1.3 零支撑 FDM 压具（`v0.2.0-clamp-v1.3-wip`）、全套 6 张中英文参考图、原理图预览与防踩坑指引见 [`docs/FPC_RATIONALE_AND_RELIABILITY.md`](docs/FPC_RATIONALE_AND_RELIABILITY.md)、[`hardware/v1-experimental-wip/clamp-v1.3/README.md`](hardware/v1-experimental-wip/clamp-v1.3/README.md)、[`hardware/v1-experimental-wip/README.md`](hardware/v1-experimental-wip/README.md) 与 [`hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md`](hardware/v1-experimental-wip/BUILD_TEST_GUIDE.md)。
 
 ---
 

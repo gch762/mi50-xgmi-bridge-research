@@ -1,0 +1,16 @@
+Item,Category,Part_Name,Generic_Specification,Single_Card_Qty,Dual_Card_Qty,Recommended_Buy,Est_Unit_CNY,Est_Subtotal_CNY,Notes
+1,Anti-bow spine,304 stainless steel flat bar,3x10x100 mm pre-cut bar (6061 aluminum optional),4,4 (reused),4,2.0,8.0,Slides into 45-deg gable channels on 01/03 (+0.40 mm Z clearance; 5.29 um center bow vs 14.81 um alu)
+2,Precision key pin,HSS twist drill bit (primary pin),Dia 1.30 mm x 38 mm (use smooth shank end only),1,2,2,1.2,2.4,Coaxial datum lock + hand-ream 04 pin bores (never insert cutting flutes into GPU notch)
+3,Precision key pin,HSS twist drill bit (secondary/ream),Dia 1.25 mm and Dia 1.35 mm (1 each),2 (opt),2 (opt),1 each,1.2,2.4,Dia 1.25 mm locks card at Y=-5.25 freeing FPC for X-tuning; Dia 1.35 mm for light reaming
+4,Compliant pad + wedge,Solid industrial silicone sheet (no foam),2.0 mm thick Shore 65A-70A solid silicone 100x100 mm,2L+2S+1 pad,4L+4S+4 pads,1 sheet,3.5,3.5,Cut 2.9x49.0 / 2.9x26.4 mm main strips + two 2.0x2.0x4.0 mm strips for 09B 1.80 mm slot + ~0.8 mm tip pads for 08B/C
+5,Fastener,M3x10 socket head cap screw,DIN 912 304 stainless steel,2,4,10,0.10,1.0,05 PA/PB cradle mounting + 08B/08C 1.20 mm open C-slot light pinch screw
+6,Fastener,M3x12 socket head cap screw,DIN 912 304 stainless steel,1,2,10,0.10,1.0,Fastens 08B/08C gripper arms to 08A flexure carriage (1.725 mm nut wall)
+7,Fastener,M3x16 socket head cap screw,DIN 912 304 stainless steel,7,14,20,0.12,2.4,5x Z-axis jackscrews per jaw (14.4 mm jaw + 45-deg cone seats) + 08A flexure mounting to 01 jaw
+8,Fastener,M3x20 socket head cap screw,DIN 912 304 stainless steel,1,3,5,0.15,0.8,08A 4:1 outer X-tuning lead screw + 09A 5:1 inner oblique-cam screw (with 04F thrust nut)
+9,Fastener,M3x30 socket head cap screw,DIN 912 304 stainless steel,0,2,5,0.20,1.0,Dual-card MT31 (+46.2 -6.0) pitch lock with 06 standoff
+10,Fastener,M3x45 socket head cap screw,DIN 912 304 stainless steel (M3x40 ok w/o washer),2,0,4,0.25,1.0,Single-card main end tie-bolts (38.2 mm total stack)
+11,Fastener,M3x70 socket head cap screw,DIN 912 304 stainless steel,0,2,4,0.40,1.6,Dual-card P=24.0 mm main end tie-bolts (64.0 mm total stack with washers)
+12,Fastener,M3 hex nut,DIN 934 304 stainless steel (AF 5.5 mm x 2.4 mm),13,28,50,0.04,2.0,All captive pockets + 04F anti-backlash lower thrust nut
+13,Fastener,M3 flat washer,DIN 125 304 stainless steel (M3x7x0.5 mm),4,9,20,0.03,0.6,Distributes load under main tie-bolts MT31 and 04F screw head
+14,Tool,2.5 mm hex L-key + Dia 3.2 mm bit/blade,Standard 2.5 mm Allen key,1 set,1 set,1 set,1.5,1.5,Single wrench tunes all Z/X screws; clear 0.20 mm sacrificial bridges in 01/03/08A
+15,Filament,PETG (bench) or ABS/ASA/PETG-CF (warm),1.75 mm filament (0.4 mm nozzle zero supports; no brittle PLA),~92 g,188.2 g,~220 g,0.04/g,8.8,PETG for cold-bench bring-up; use ABS/ASA/PETG-CF for structural parts under warm sustained runs

@@ -1,0 +1,369 @@
+{
+  "dual_card_assembly_audit": {
+    "file": "MI50_R45_DualCard_Clamp_V13_P24.step",
+    "solid_count": 48,
+    "invalid_solids": [],
+    "interference_count": 0,
+    "interferences": [],
+    "critical_clearances_mm": {
+      "FPC_Inner <-> FPC_Outer": 1.4888,
+      "FPC_Inner <-> 04_CenterCore_P24": 0.2991,
+      "04_CenterCore_P24 <-> 04F_Wedge_Tower_Cap": 0.2,
+      "04F_Wedge_Tower_Cap <-> 09A_Inner_Wedge": 0.2,
+      "04F_Wedge_Tower_Cap <-> 09B_Inner_Slider": 0.25,
+      "08B_Gripper_C0 <-> FPC_Outer": 0.05,
+      "08B_Gripper_C0 <-> FPC_Inner": 0.45,
+      "08B_Gripper_C0 <-> 09B_Inner_Slider": 0.65,
+      "08C_Gripper_C1 <-> FPC_Outer": 0.05,
+      "08C_Gripper_C1 <-> FPC_Inner": 0.45,
+      "08C_Gripper_C1 <-> 09B_Inner_Slider": 0.65,
+      "09A_Inner_Wedge <-> 09B_Inner_Slider": 0.1765,
+      "09B_Inner_Slider <-> FPC_Inner": 0.05,
+      "09B_Inner_Slider <-> FPC_Outer": 0.4256,
+      "09B_Inner_Slider <-> 04_CenterCore_P24": 0.25,
+      "01_OuterJaw_Z37 <-> MI50_VRM_Keepout_Z28": 0.5,
+      "04_CenterCore_P24 <-> MI50_SMD_Keepout_Z2": 1.2369,
+      "04_CenterCore_P24 <-> MI50_VRM_Keepout_Z4": 3.0,
+      "04_CenterCore_P24 <-> 06_PitchStandoff_MT31": 3.5249,
+      "REF_PA_Board <-> MI50_Card_Z0": 1.3137,
+      "05_ZIF_PA_Cradle <-> MI50_Card_Z0": 4.4149,
+      "MI50_Card_Z0 <-> KeyPin_D130_Z-6": 0.05,
+      "FPC_Outer <-> KeyPin_D130_Z-6": 0.3759,
+      "FPC_Inner <-> KeyPin_D130_Z-6": 0.3759,
+      "06_PitchStandoff_MT31 <-> 01_OuterJaw_Z-13": 6.4
+    },
+    "kinematic_full_stroke_checks": [
+      {
+        "stage": "09A+09B_inner_wedge",
+        "dy_mm": -2.5,
+        "dx_mm": 0.5,
+        "max_overlap_mm3": 0.0,
+        "pass": true
+      },
+      {
+        "stage": "09A+09B_inner_wedge",
+        "dy_mm": 2.5,
+        "dx_mm": -0.5,
+        "max_overlap_mm3": 0.0,
+        "pass": true
+      },
+      {
+        "stage": "08B+08C_outer_flexure_stroke",
+        "dx_from_relaxed_mm": -0.4,
+        "max_overlap_mm3": 0.0,
+        "pass": true
+      },
+      {
+        "stage": "08B+08C_outer_flexure_stroke",
+        "dx_from_relaxed_mm": -0.8,
+        "max_overlap_mm3": 0.0,
+        "pass": true
+      }
+    ]
+  },
+  "single_card_assembly_audit": {
+    "file": "MI50_R45_SingleCard_Clamp_V13.step",
+    "solid_count": 26,
+    "invalid_solids": [],
+    "interference_count": 0,
+    "interferences": [],
+    "critical_clearances_mm": {
+      "08B_Gripper_C0 <-> FPC_Outer": 0.05,
+      "03_SingleCard_Anvil <-> MI50_VRM_Keepout_Z4": 0.5,
+      "03_SingleCard_Anvil <-> MI50_SMD_Keepout_Z2": 1.4,
+      "REF_PA_Board <-> MI50_Card_Z0": 1.3137,
+      "05_ZIF_PA_Cradle <-> MI50_Card_Z0": 4.4149
+    },
+    "kinematic_full_stroke_checks": []
+  },
+  "fdm_stl_strict_slicer_audit": [
+    {
+      "stl": "01_Outer_Jaw_Beam.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        110.9,
+        16.8,
+        14.4
+      ],
+      "bed_area_mm2": 1663.6,
+      "overhang_gt48deg_pct": 1.49,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 4
+    },
+    {
+      "stl": "02A_Floating_Shoe_Long75.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        49.85,
+        5.3,
+        6.8
+      ],
+      "bed_area_mm2": 226.3,
+      "overhang_gt48deg_pct": 1.18,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 3
+    },
+    {
+      "stl": "02B_Floating_Shoe_Short40.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        27.2,
+        5.3,
+        6.8
+      ],
+      "bed_area_mm2": 118.6,
+      "overhang_gt48deg_pct": 1.22,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 2
+    },
+    {
+      "stl": "03_SingleCard_Anvil_Backplate.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        101.6,
+        23.0,
+        15.6
+      ],
+      "bed_area_mm2": 2127.1,
+      "overhang_gt48deg_pct": 1.57,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 4
+    },
+    {
+      "stl": "04_DualCard_CenterCore_P24.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        104.1,
+        21.4,
+        33.7
+      ],
+      "bed_area_mm2": 1428.6,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "04B_End_Datum_Spacer_C0_Left.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        11.7,
+        10.0,
+        6.9
+      ],
+      "bed_area_mm2": 60.8,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "04C_End_Datum_Spacer_C0_Right.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        13.5,
+        10.0,
+        6.9
+      ],
+      "bed_area_mm2": 69.8,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "04D_End_Datum_Spacer_C1_Left.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        11.7,
+        10.0,
+        6.9
+      ],
+      "bed_area_mm2": 62.2,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "04E_End_Datum_Spacer_C1_Right.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        13.5,
+        10.0,
+        6.9
+      ],
+      "bed_area_mm2": 69.8,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "04F_Wedge_Tower_Cap.stl",
+      "watertight": true,
+      "z_min_mm": -0.0,
+      "bed_xyz_mm": [
+        13.7,
+        12.8,
+        9.1
+      ],
+      "bed_area_mm2": 166.3,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "05_ZIF_PA_PB_Cradle_42deg.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        24.49,
+        21.6,
+        35.0
+      ],
+      "bed_area_mm2": 249.1,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "06_Card_Pitch_Standoff_P24.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        8.66,
+        7.5,
+        22.4
+      ],
+      "bed_area_mm2": 39.6,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "07_FDM_Fit_Calibration_Coupon.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        76.0,
+        30.0,
+        5.2
+      ],
+      "bed_area_mm2": 1809.0,
+      "overhang_gt48deg_pct": 1.38,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 3
+    },
+    {
+      "stl": "08A_Flexure_XStage_Outer.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        88.5,
+        63.0,
+        8.0
+      ],
+      "bed_area_mm2": 1695.6,
+      "overhang_gt48deg_pct": 0.4,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 2
+    },
+    {
+      "stl": "08B_Gripper_Arm_C0.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        23.35,
+        33.6,
+        14.3
+      ],
+      "bed_area_mm2": 318.5,
+      "overhang_gt48deg_pct": 1.14,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "08C_Gripper_Arm_C1.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        23.35,
+        33.6,
+        14.3
+      ],
+      "bed_area_mm2": 318.5,
+      "overhang_gt48deg_pct": 1.14,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "09A_Inner_Wedge_Actuator.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        13.45,
+        9.8,
+        10.0
+      ],
+      "bed_area_mm2": 131.8,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    },
+    {
+      "stl": "09B_Inner_FPC_Gripper_Slider.stl",
+      "watertight": true,
+      "z_min_mm": 0.0,
+      "bed_xyz_mm": [
+        8.55,
+        24.7,
+        4.2
+      ],
+      "bed_area_mm2": 67.3,
+      "overhang_gt48deg_pct": 0.0,
+      "floating_islands": 0,
+      "floating_midair_holes_z": [],
+      "unsupported_cantilevers": [],
+      "enclosed_sacrificial_bridges": 0
+    }
+  ]
+}
